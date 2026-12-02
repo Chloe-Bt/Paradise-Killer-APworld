@@ -2,7 +2,7 @@ print("[AP] mod loaded")
 require("archipelago")
 require("functions")
 
-local DEBUG     = false
+local DEBUG     = true
 UEHelpers       = require("UEHelpers")
 ConsoleAr       = nil
 

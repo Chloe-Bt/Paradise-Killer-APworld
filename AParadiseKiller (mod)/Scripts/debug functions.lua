@@ -1,4 +1,5 @@
 UEHelpers       = require("UEHelpers")
+local JSON      = require("json")
 
 RegisterKeyBind(Key.ONE, { ModifierKey.CONTROL }, function()
     print("[AParadiseKiller] activated")
@@ -18,6 +19,124 @@ RegisterKeyBind(Key.TWO, { ModifierKey.CONTROL }, function()
         print("[Respawn] Restored default threshold")
     end)
 end)
+
+RegisterKeyBind(Key.THREE, { ModifierKey.CONTROL }, function()
+    InventoryItemDataByName = {}
+
+    function BuildInventoryItemDataLookup(ItemDataType)
+        local objects = FindAllOf("InventoryItemData")
+        objects = TableConcat(objects, FindAllOf("VendingMachineItemData"))
+        objects = TableConcat(objects, FindAllOf("MusicTrackItemData"))
+        objects = TableConcat(objects, FindAllOf("LocationItemData"))
+
+        local count = 0
+
+        for _, obj in pairs(objects) do
+            local ok, internalName, itemName, itemDescription = pcall(function()
+                local className = obj:GetClass():GetFName():ToString()
+
+                if className ~= ItemDataType then
+                    return nil
+                end
+
+                local name = obj:GetFName():ToString()
+
+                local nameStruct = obj:GetPropertyValue("ItemName"):ToString()
+                local descriptionStruct = obj:GetPropertyValue("ItemDescription"):ToString()
+                
+                return name, nameStruct, descriptionStruct
+            end)
+            if ok and internalName then
+                print("Internal name: " .. tostring(internalName))
+                print("Item name: " .. tostring(itemName))
+                print("Description: " .. tostring(itemDescription))
+
+                InventoryItemDataByName[internalName] = {
+                    name = itemName,
+                    description = itemDescription
+                }
+                count = count + 1
+            end
+        end
+
+        print("Found " .. tostring(count) .. " inventory items.")
+        print(JSON:encode(InventoryItemDataByName))
+    end
+
+    function GetInventoryItemData(itemName)
+        return InventoryItemDataByName[itemName]
+    end
+
+    BuildInventoryItemDataLookup("VendingMachineItemData")
+end)
+
+RegisterKeyBind(Key.FOUR, { ModifierKey.CONTROL }, function()
+    local item = StaticFindObject("/Game/Assets/Inventory/ItemData/Collectables/Drinks/Collectable_Drink_Acid2.Collectable_Drink_Acid2")
+
+    if item then
+        print(1)
+        item:SetPropertyValue("MaximumNumberThatCanBeOwned", 3)
+        item:SetPropertyValue("VendingMachinePosition", FName("A2"))
+    end
+
+    local item = StaticFindObject("/Game/Assets/Collections/ItemData/Drinks/DrinkItems/Drink_Acid.Drink_Acid")
+
+    if item then
+        print(2)
+        item:SetPropertyValue("MaximumNumberThatCanBeOwned", 3)
+    end
+
+    local machine = FindFirstOf("VendingMachine_Blueprint_C")
+
+    local function InspectObject(label, object)
+        if not object then
+            print(label, "NOT FOUND")
+            return
+        end
+
+        print("==========", label, "==========")
+        print("Object:", object:GetFullName())
+        print("Class:", object:GetClass():GetFullName())
+
+        object:GetClass():ForEachProperty(function(property)
+            local name = property:GetFName():ToString()
+            local propertyType = property:GetClass():GetFName():ToString()
+
+            print(name, "|", propertyType)
+        end)
+    end
+
+    if machine then
+        InspectObject("STORE", machine:GetPropertyValue("Store"))
+        InspectObject("INVENTORY", machine:GetPropertyValue("Inventory"))
+    end
+end)
+
+RegisterKeyBind(Key.FIVE, { ModifierKey.CONTROL }, function()
+    local condition = StaticFindObject(
+        "/Game/Dialogue/Scripts/VendingMachines/Vending_Machine_Generic.Vending_Machine_Generic:DialogueCondition_CollectionItem_0"
+    )
+
+    if condition then
+        local class = condition:GetClass():GetSuperStruct()
+        local parent = class:GetSuperStruct()
+
+        print("Grandparent:", parent:GetFName():ToString())
+
+        parent:ForEachFunction(function(fn)
+            print("Function:", fn:GetFName():ToString())
+        end)
+
+        parent:ForEachProperty(function(prop)
+            print(
+                "Property:",
+                prop:GetFName():ToString(),
+                prop:GetClass():GetFName():ToString()
+            )
+        end)
+    end
+end)
+
 
 RegisterKeyBind(Key.EIGHT, { ModifierKey.CONTROL }, function()
     local item = StaticFindObject(
@@ -65,7 +184,7 @@ RegisterKeyBind(Key.NINE, { ModifierKey.CONTROL }, function()
     
 end)
 
-RegisterKeyBind(Key.THREE, { ModifierKey.CONTROL }, function()
+RegisterKeyBind(Key.SIX, { ModifierKey.CONTROL }, function()
     RegisterHook(
         "/Script/ParadiseKiller.ItemMonitorComponent:OnInventoryItemGained",
         function(Context, affectedActor, itemId)
