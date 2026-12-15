@@ -9,7 +9,6 @@ from .Groups import item_name_groups, location_name_groups
 from .Items import ParadiseKillerItem
 from . import Locations, Regions, Rules, Options
 
-
 class ParadiseKillerWeb(WebWorld):
     theme = "jungle"
     setup_en = Tutorial(
@@ -55,6 +54,17 @@ class ParadiseKillerWorld(World):
     game = "Paradise Killer"
     web = ParadiseKillerWeb()
 
+    ut_can_gen_without_yaml = True
+
+    '''
+    tracker_world: ClassVar[dict[str, Any]] = {
+        "map_page_folder": "tracker",
+        "external_pack_key": "ut_pack_path",
+        "map_page_maps": "maps/maps.json",
+        "map_page_locations": "locations/locations.json"
+    }
+    '''
+
     options_dataclass = ParadiseKillerOptions
     options: ParadiseKillerOptions
 
@@ -68,13 +78,6 @@ class ParadiseKillerWorld(World):
     
     item_name_groups = item_name_groups
     location_name_groups = location_name_groups
-    
-    def generate_early(self):
-        match self.options.goal.value:
-            case self.options.goal.option_lady_soda_dies:
-                self.options.enable_nebula_drinks.value = True
-            case self.options.goal.option_lady_whisky_dies:
-                self.options.enable_whisky_bottles.value = True
     
     def create_regions(self) -> None:
         regions = Regions.create_regions(self, self.options)
@@ -92,7 +95,7 @@ class ParadiseKillerWorld(World):
         return "Blood Crystal"
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        slot_data = {
+        return {
             "goal":                         self.options.goal.value,
             "number_nebula_drinks":         self.options.number_nebula_drinks.value,
             "number_whisky_bottles":        self.options.number_whisky_bottles.value,
@@ -111,7 +114,35 @@ class ParadiseKillerWorld(World):
             "enable_demon_translator":      self.options.enable_demon_translator.value,
             "enable_mapping_requirements":  self.options.enable_mapping_requirements.value,
         }
-        return slot_data
 
     def set_rules(self) -> None:
         Rules.set_rules(self.multiworld, self, self.player, self.options)
+
+
+
+    # Code from the Universal Tracker github repository for yaml-less generation.
+    @staticmethod
+    def interpret_slot_data(slot_data: dict[str, Any]) -> dict[str, Any]:
+        # Trigger a regen in UT
+        return slot_data
+
+    def generate_early(self) -> None:
+        re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
+        if re_gen_passthrough and self.game in re_gen_passthrough:
+            # Get the passed through slot data from the real generation
+            slot_data: dict[str, Any] = re_gen_passthrough[self.game]
+            slot_options: dict[str, Any] = slot_data.get("options", {})
+            
+            # Set all your options here instead of getting them from the yaml
+            for key, value in slot_options.items():
+                opt: Optional[Option] = getattr(self.options, key, None)
+                if opt is not None:
+                    # You can also set .value directly but that won't work if you have OptionSets
+                    setattr(self.options, key, opt.from_any(value))
+
+        match self.options.goal.value:
+            case self.options.goal.option_lady_soda_dies:
+                self.options.enable_nebula_drinks.value = True
+            case self.options.goal.option_lady_whisky_dies:
+                self.options.enable_whisky_bottles.value = True
+    
