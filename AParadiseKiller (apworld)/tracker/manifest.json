@@ -1,0 +1,13 @@
+{
+
+    "name": "Paradise Killer tracker pack",
+    "game_name": "Paradise Killer",
+    "author": "Caffeinated Moth",
+    "package_uid": "pk",
+    "package_version": "0.0.3",
+    "platform": "pc",
+    "platform_override": "ap",
+    "versions_url": "",
+    "min_poptracker_version": "0.23.1",
+    "target_poptracker_version": "0.31.0"
+}
