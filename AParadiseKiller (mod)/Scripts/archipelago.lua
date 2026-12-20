@@ -4,6 +4,7 @@ local items_handling = 7
 
 ---@type APClient
 local ap = nil
+
 local checked_locations = {}
 local lastIndex = -1
 local goal = nil
