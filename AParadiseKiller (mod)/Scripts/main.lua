@@ -33,6 +33,7 @@ end)
 
 RegisterConsoleCommandHandler("/disconnect", function(FullCommand, userInput, Ar)
     disconnect()
+    RestartCurrentMod()
 
     return true
 end)
