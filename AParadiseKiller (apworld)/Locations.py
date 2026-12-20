@@ -58,6 +58,7 @@ def create_locations(world: World, regions: Dict[str, Region], options: Paradise
             loc_data.id,
             region
         )
+        
         if loc_data.rule:
             add_rule(
                 loc,
