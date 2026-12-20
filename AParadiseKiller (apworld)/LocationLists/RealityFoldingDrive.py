@@ -1,23 +1,5 @@
-#Reality Folding Drive
-RFD_ID_TO_NAME = {}
-ALL_RFD = list(RFD_ID_TO_NAME.keys())
-
 from dataclasses import dataclass, field
 from typing import Callable
-
-
-
-def get_enabled_locations(enabled_settings: set[str]):
-    return [
-        loc for loc in RFD_LOCATIONS
-        if loc.enabled_if <= enabled_settings
-    ]
-
-def get_location_ids(enabled_settings: set[str]):
-    return [
-        loc.id
-        for loc in get_enabled_locations(enabled_settings)
-    ]
 
 
 

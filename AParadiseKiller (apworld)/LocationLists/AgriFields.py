@@ -3,20 +3,6 @@ from typing import Callable
 
 
 
-def get_enabled_locations(enabled_settings: set[str]):
-    return [
-        loc for loc in AF_LOCATIONS
-        if loc.enabled_if <= enabled_settings
-    ]
-
-def get_location_ids(enabled_settings: set[str]):
-    return [
-        loc.id
-        for loc in get_enabled_locations(enabled_settings)
-    ]
-
-
-
 @dataclass(frozen=True)
 class LocationData:
     id: int
@@ -33,7 +19,6 @@ class LocationData:
 
     # Optional categorization tags
     tags: set[str] = field(default_factory=set)
-
 
 
 
