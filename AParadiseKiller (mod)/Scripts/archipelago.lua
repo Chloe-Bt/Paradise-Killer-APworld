@@ -36,16 +36,22 @@ function connect(server, slot, password)
 
         ap:ConnectUpdate(nil, {"Lua-APClientPP"})
         
-        goal = slot_data.goal
+        goal = slot_data.options.goal
         if goal == 0 then
-            goal_requirement = slot_data.number_nebula_drinks
+            goal_requirement = slot_data.options.number_nebula_drinks
         elseif goal == 1 then
-            goal_requirement = slot_data.number_whisky_bottles
+            goal_requirement = slot_data.options.number_whisky_bottles
         end
 
         ChangeDialogueName(ap:get_slot())
-        RegisterDeathlink()
         BuildInventoryItemDataLookup()
+
+        RegisterDeathlink()
+        if slot_data.options.death_link == 1 then
+            ToggleDeathlink()
+        end
+        
+        -- DynamicRegionReader()
     end
 
     function on_slot_refused(reasons)
