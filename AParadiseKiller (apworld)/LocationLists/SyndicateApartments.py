@@ -36,24 +36,10 @@ class LocationData:
 
 
 
-# Syndicate Apartments Locations IDs
-SA_NB_1 = 2401
-
-SA_R_1  = 2402
-SA_R_2  = 2403
-SA_R_3  = 2404
-SA_R_4  = 2405
-SA_R_5  = 2406
-SA_R_6  = 2407
-
-SA_SK_1 = 2408
-
-
-
 # Syndicate Apartments Locations
 SA_LOCATIONS = [
     LocationData(
-        id = SA_NB_1,
+        id = 2401,
         name = "Syndicate Apartments: Nebula Drink (Parasol)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -66,37 +52,37 @@ SA_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = SA_R_1,
+        id = 2402,
         name = "Syndicate Apartments: Maddening Rare Plant",
         tags = {"Relic"},
     ),
     LocationData(
-        id = SA_R_2,
+        id = 2403,
         name = "Syndicate Apartments: Aromatic Mushrooms",
         tags = {"Relic"},
     ),
     LocationData(
-        id = SA_R_3,
+        id = 2404,
         name = "Syndicate Apartments: Ill-Fated Pleading Letter",
         tags = {"Relic"},
     ),
     LocationData(
-        id = SA_R_4,
+        id = 2405,
         name = "Syndicate Apartments: Ultimate Tea",
         tags = {"Relic"},
     ),
     LocationData(
-        id = SA_R_5,
+        id = 2406,
         name = "Syndicate Apartments: Well Loved Secateurs",
         tags = {"Relic"},
     ),
     LocationData(
-        id = SA_R_6,
+        id = 2407,
         name = "Syndicate Apartments: Polite Luxury Chocolates",
         tags = {"Relic"},
     ),
     LocationData(
-        id = SA_SK_1,
+        id = 2408,
         name = "Syndicate Apartments: Starlight Skin (Dead Nebula)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},

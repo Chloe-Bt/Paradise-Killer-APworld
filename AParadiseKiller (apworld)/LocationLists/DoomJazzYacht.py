@@ -36,15 +36,10 @@ class LocationData:
 
 
 
-# Doom Jazz's Yacht Locations IDs
-DJY_KI_1 = 1201
-
-
-
 # Doom Jazz's Yacht Locations
 DJY_LOCATIONS = [
     LocationData(
-        id = DJY_KI_1,
+        id = 1201,
         name = "Doom Jazz's Yacht: Vampire Report",
         tags = {"Key Item"},
     ),

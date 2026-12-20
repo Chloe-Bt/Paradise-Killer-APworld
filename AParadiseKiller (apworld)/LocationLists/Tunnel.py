@@ -36,32 +36,21 @@ class LocationData:
 
 
 
-# Tunnel Locations IDs
-T_IM_1 = 2701
-
-T_R_1  = 2702
-
-T_S_1  = 2703
-
-T_C_1  = 2704
-
-
-
 # Tunnel Locations
 T_LOCATIONS = [
     LocationData(
-        id = T_IM_1,
+        id = 2701,
         name = "Tunnel: Island Sequence Momento 012",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = T_R_1,
+        id = 2702,
         name = "Tunnel: Despairing Diary",
         tags = {"Relic"},
     ),
     LocationData(
-        id = T_S_1,
+        id = 2703,
         name = "Tunnel: Shinji",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -71,7 +60,7 @@ T_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = T_C_1,
+        id = 2704,
         name = "Tunnel: Carving (Cosmic Deceit)",
         enabled_if = lambda options: options.enable_shrines,
         tags = {"Carving"},

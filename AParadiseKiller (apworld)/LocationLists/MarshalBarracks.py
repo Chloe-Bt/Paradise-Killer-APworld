@@ -39,15 +39,10 @@ class LocationData:
 
 
 
-# Marshal Barracks Locations IDs
-MB_C_1 = 1501
-
-
-
 # Marshal Barracks Locations
 MB_LOCATIONS = [
     LocationData(
-        id = MB_C_1,
+        id = 1501,
         name = "Marshal Barracks: Carving (New Night)",
         enabled_if = lambda options: options.enable_shrines,
         tags = {"Carving"},

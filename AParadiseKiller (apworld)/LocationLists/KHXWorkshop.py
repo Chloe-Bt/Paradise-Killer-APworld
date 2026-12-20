@@ -36,27 +36,16 @@ class LocationData:
 
 
 
-# K. HX's Workshop Locations IDs
-KHX_RCT_1 = 1401
-
-KHX_ND_1  = 1402
-
-KHX_SK_1  = 1403
-
-KHX_WB_1  = 1404
-
-
-
 # K. HX's Workshop Locations
 KHX_LOCATIONS = [
     LocationData(
-        id = KHX_RCT_1,
+        id = 1401,
         name = "K. HX's Workshop: Radio Control Tower (About That...)",
         enabled_if = lambda options: options.enable_music_tracks,
         tags = {"Radio Control Tower"},
     ),
     LocationData(
-        id = KHX_ND_1,
+        id = 1402,
         name = "K. HX's Workshop: Nebula Drink (Angel Nebula)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -69,13 +58,13 @@ KHX_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = KHX_SK_1,
+        id = 1403,
         name = "K. HX's Workshop: Starlight Skin (Symbols of Medication)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = KHX_WB_1,
+        id = 1404,
         name = "K. HX's Workshop: Whisky Bottle (No Warning Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles

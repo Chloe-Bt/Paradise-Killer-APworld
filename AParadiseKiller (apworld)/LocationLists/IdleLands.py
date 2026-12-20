@@ -36,41 +36,30 @@ class LocationData:
 
 
 
-# Idle Lands Locations IDs
-IL_S_1   = 101
-
-IL_R_1   = 102
-IL_R_2   = 103
-IL_R_3   = 104
-
-IL_SU_1  = 105
-
-
-
 # Idle Lands Locations
 IL_LOCATIONS = [
     LocationData(
-        id = IL_S_1,
+        id = 101,
         name="Idle Lands: Shinji (bedroom)",
         tags = {"Shinji"},
     ),
     LocationData(
-        id = IL_R_1,
+        id = 102,
         name="Idle Lands: Wistful Photo",
         tags = {"Relic"},
     ),
     LocationData(
-        id = IL_R_2,
+        id = 103,
         name="Idle Lands: Dulled Perculator",
         tags = {"Relic"},
     ),
     LocationData(
-        id = IL_R_3,
+        id = 104,
         name="Idle Lands: Well-read Book",
         tags = {"Relic"},
     ),
     LocationData(
-        id = IL_SU_1,
+        id = 105,
         name="Idle Lands: Starlight Upgrade (Goat)",
         tags = {"Starlight Upgrade"},
     ),

@@ -30,134 +30,72 @@ class LocationData:
 
 
 
-# Citizen Housing Locations IDs
-CH_IM_1  = 501
-CH_IM_2  = 502
-CH_IM_3  = 503
-CH_IM_4  = 504
-CH_IM_5  = 505
-CH_IM_6  = 506
-CH_IM_7  = 507
-
-CH_CR_1  = 508
-CH_CR_2  = 509
-
-CH_KI_1  = 510
-CH_KI_2  = 511
-CH_KI_3  = 512
-#CH_KI_4  = 513
-#CH_KI_5  = 514
-
-CH_RCT_1 = 515
-CH_RCT_2 = 516
-
-CH_ND_1  = 517
-CH_ND_2  = 518
-CH_ND_3  = 519
-
-CH_Q_1   = 520
-
-CH_R_1   = 521
-CH_R_2   = 522
-CH_R_3   = 523
-CH_R_4   = 524
-CH_R_5   = 525
-CH_R_6   = 526
-CH_R_7   = 527
-CH_R_8   = 528
-CH_R_9   = 529
-CH_R_10  = 530
-
-CH_S_1   = 531
-CH_S_2   = 532
-CH_S_3   = 533
-CH_S_4   = 534
-CH_S_5   = 535
-#CH_S_6   = 536 wrong count?
-#CH_S_7   = 537 wrong count?
-
-CH_C_1   = 538
-CH_C_2   = 539
-
-CH_SK_1  = 540
-CH_SK_2  = 541
-CH_SK_3  = 542
-CH_SK_4  = 543
-CH_SK_5  = 544
-CH_SK_6  = 545
-
-CH_WB_1  = 546
-CH_WB_2  = 547
-CH_WB_3  = 548
-
-
-
 # Citizen Housing Locations
 CH_LOCATIONS = [
     LocationData(
-        id = CH_IM_1,
+        id = 501,
         name = "Citizen Housing: Island Sequence Momento 005",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CH_IM_2,
+        id = 502,
         name = "Citizen Housing: Island Sequence Momento 006",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CH_IM_3,
+        id = 503,
         name = "Citizen Housing: Island Sequence Momento 015",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CH_IM_4,
+        id = 504,
         name = "Citizen Housing: Island Sequence Momento 018",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CH_IM_5,
+        id = 505,
         name = "Citizen Housing: Island Sequence Momento 022",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CH_IM_6,
+        id = 506,
         name = "Citizen Housing: Island Sequence Momento 023",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CH_IM_7,
+        id = 507,
         name = "Citizen Housing: Island Sequence Momento 024",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CH_CR_1,
+        id = 508,
         name = "Citizen Housing: Blue Crest (Behind Convenience Store)",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = CH_CR_2,
+        id = 509,
         name = "Citizen Housing: Blue Crest (In River)",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = CH_KI_1,
+        id = 510,
         name = "Citizen Housing: Dog Treats",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = CH_KI_2,
+        id = 511,
         name = "Citizen Housing: Creased Employee Card",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = CH_KI_3,
+        id = 512,
         name = "Citizen Housing: Pile Bunker Gauntlets",
         rule = lambda state, options, player: (
             state.has("Starlight Upgrade: Worship", player)
@@ -166,19 +104,19 @@ CH_LOCATIONS = [
         tags = {"Key Item"},
     ),
     LocationData(
-        id = CH_RCT_1,
+        id = 515,
         name = "Citizen Housing: Radio Control Tower (8th Street Rose)",
         enabled_if = lambda options: options.enable_music_tracks,
         tags = {"Radio Control Tower"},
     ),
     LocationData(
-        id = CH_RCT_2,
+        id = 516,
         name = "Citizen Housing: Radio Control Tower (House of Bliss)",
         enabled_if = lambda options: options.enable_music_tracks,
         tags = {"Radio Control Tower"},
     ),
     LocationData(
-        id = CH_ND_1,
+        id = 517,
         name = "Citizen Housing: Nebula Drink (Sanitea)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -191,7 +129,7 @@ CH_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = CH_ND_2,
+        id = 518,
         name = "Citizen Housing: Nebula Drink (Crystal Sparkling Water)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -204,7 +142,7 @@ CH_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = CH_ND_3,
+        id = 519,
         name = "Citizen Housing: Nebula Drink (O.O.O.)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -217,63 +155,63 @@ CH_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = CH_Q_1,
+        id = 520,
         name = "Citizen Housing: Give Dog Treats to Bear",
         rule = lambda state, options, player: state.has("Dog Treats", player),
         tags = {"Quest"},
     ),
     LocationData(
-        id = CH_R_1,
+        id = 521,
         name = "Citizen Housing: Inaccurate Alarm Clock",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_R_2,
+        id = 522,
         name = "Citizen Housing: Coveted Loyalty Card",
         tags = {"Relic"},
     ),
     LocationData(
-        id =CH_R_3 ,
+        id =523 ,
         name = "Citizen Housing: Obsequious Love Letter",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_R_4,
+        id = 524,
         name = "Citizen Housing: Duplicated Rotten Eggs",
         tags = {"Relic"},
     ),
     LocationData(
-        id =CH_R_5 ,
+        id =525 ,
         name = "Citizen Housing: Fashionable Dead Nebula Phone Charm",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_R_6,
+        id = 526,
         name = "Citizen Housing: Idiotic Loyalty Levels",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_R_7,
+        id = 527,
         name = "Citizen Housing: Wretched CD",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_R_8,
+        id = 528,
         name = "Citizen Housing: Unavoidable Pain Pills",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_R_9,
+        id = 529,
         name = "Citizen Housing: Glittering Sequin Ward",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_R_10,
+        id = 530,
         name = "Citizen Housing: Shameful Fake Golden Crown",
         tags = {"Relic"},
     ),
     LocationData(
-        id = CH_S_1,
+        id = 531,
         name = "Citizen Housing: Shinji (river behind park)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -283,7 +221,7 @@ CH_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = CH_S_2,
+        id = 532,
         name = "Citizen Housing: Shinji (two-storey apartment leading to Mountain Gorge)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -293,7 +231,7 @@ CH_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = CH_S_3,
+        id = 533,
         name = "Citizen Housing: Shinji (ladders atop deep factory)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -303,7 +241,7 @@ CH_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = CH_S_4,
+        id = 534,
         name = "Citizen Housing: Shinji (Atop a house oposite of Dead Zone)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -313,7 +251,7 @@ CH_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = CH_S_5,
+        id = 535,
         name = "Citizen Housing: Shinji (Leading to Dead Zone)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -323,55 +261,55 @@ CH_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = CH_C_1,
+        id = 538,
         name = "Citizen Housing: Carving (Endless Moon)",
         enabled_if = lambda options: options.enable_shrines,
         tags = {"Carving"},
     ),
     LocationData(
-        id = CH_C_2,
+        id = 539,
         name = "Citizen Housing: Carving (Nightmare Revival)",
         enabled_if = lambda options: options.enable_shrines,
         tags = {"Carving"},
     ),
     LocationData(
-        id = CH_SK_1,
+        id = 540,
         name = "Citizen Housing: Starlight Skin (Blissful Sky)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = CH_SK_2,
+        id = 541,
         name = "Citizen Housing: Starlight Skin (Vibing)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = CH_SK_3,
+        id = 542,
         name = "Citizen Housing: Starlight Skin (Mysterious Carp)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = CH_SK_4,
+        id = 543,
         name = "Citizen Housing: Starlight Skin (Hallowed Bamboo)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = CH_SK_5,
+        id = 544,
         name = "Citizen Housing: Starlight Skin (Escape to the City)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = CH_SK_6,
+        id = 545,
         name = "Citizen Housing: Starlight Skin (The Day Breaks)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = CH_WB_1,
+        id = 546,
         name = "Citizen Housing: Whisky Bottle (An Answer Lost Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles
@@ -384,7 +322,7 @@ CH_LOCATIONS = [
         tags = {"Whisky Bottle"},
     ),
     LocationData(
-        id = CH_WB_2,
+        id = 547,
         name = "Citizen Housing: Whisky Bottle (Chaos Domain Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles
@@ -397,7 +335,7 @@ CH_LOCATIONS = [
         tags = {"Whisky Bottle"},
     ),
     LocationData(
-        id = CH_WB_3,
+        id = 548,
         name = "Citizen Housing: Whisky Bottle (A Gothic Second Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles

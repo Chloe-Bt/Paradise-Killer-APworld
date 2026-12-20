@@ -36,36 +36,22 @@ class LocationData:
 
 
 
-# Idle Lands Locations IDs
-DZ_IM_1  = 901
-DZ_IM_2  = 902
-
-DZ_ND_1  = 903
-
-DZ_S_1   = 904
-
-DZ_C_1   = 905
-
-DZ_WB_1  = 906
-
-
-
 # Dead Zone Locations
 DZ_LOCATIONS = [
     LocationData(
-        id = DZ_IM_1,
+        id = 901,
         name = "Dead Zone: Island Sequence Momento 016",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = DZ_IM_2,
+        id = 902,
         name = "Dead Zone: Island Sequence Momento 017",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = DZ_ND_1,
+        id = 903,
         name = "Dead Zone: Nebula Drink (Blood Fountain)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -78,7 +64,7 @@ DZ_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = DZ_S_1,
+        id = 904,
         name = "Dead Zone: Shinji",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -88,14 +74,14 @@ DZ_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = DZ_C_1,
+        id = 905,
         name = "Dead Zone: Carving (Dying from Sadness)",
         enabled_if = lambda options: options.enable_shrines,
         rule = lambda state, options, player: state.has("Blue Crest", player),
         tags = {"Carving"},
     ),
     LocationData(
-        id = DZ_WB_1,
+        id = 906,
         name = "Dead Zone: Whisky Bottle (Winning Devil Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles

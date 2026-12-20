@@ -36,27 +36,20 @@ class LocationData:
 
 
 
-# Desolation Cell Locations IDs
-DC_KI_1 = 1101
-DC_R_1  = 1102
-DC_SK_1 = 1103
-
-
-
 # Desolation Cell Locations
 DC_LOCATIONS = [
     LocationData(
-        id = DC_KI_1,
+        id = 1101,
         name = "Desolation Cell: Henry's Safe Key",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = DC_R_1,
+        id = 1102,
         name = "Desolation Cell: Chivalrous War",
         tags = {"Relic"},
     ),
     LocationData(
-        id = DC_SK_1,
+        id = 1103,
         name = "Desolation Cell: Starlight Skin (Bridge to Nowhere)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},

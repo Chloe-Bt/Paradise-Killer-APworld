@@ -40,50 +40,27 @@ class LocationData:
 
 
 
-# Reality Folding Drive Locations IDs
-RFD_Q_1   = 2101
-
-RFD_IM_1  = 2102
-
-RFD_KI_1  = 2103
-
-#RFD_RCT_1 = 2104
-
-RFD_ND_1  = 2105
-RFD_ND_2  = 2106
-
-RFD_S_1   = 2107
-RFD_S_2   = 2108
-
-RFD_SK_1  = 2109
-RFD_SK_2  = 2110
-RFD_SK_3  = 2111
-
-RFD_SU_1  = 2112
-
-RFD_WB_1  = 2113
-
 # Reality Folding Drive Locations
 RFD_LOCATIONS = [
     LocationData(
-        id = RFD_Q_1,
+        id = 2101,
         name = "Reality Folding Drive: Complete Ghost Quest (Wayward Ghost)",
         rule = lambda state, options, player: state.has("Creased Employee Card", player),
         tags = {"Quest"},
     ),
     LocationData(
-        id = RFD_IM_1,
+        id = 2102,
         name = "Reality Folding Drive: Island Sequence Momento 011",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = RFD_KI_1,
+        id = 2103,
         name = "Reality Folding Drive: Lyrics",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = RFD_ND_1,
+        id = 2105,
         name = "Reality Folding Drive: Nebula Drink (Provocative Flower)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -96,7 +73,7 @@ RFD_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = RFD_ND_2,
+        id = 2106,
         name = "Reality Folding Drive: Deader Nebula",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -109,7 +86,7 @@ RFD_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = RFD_S_1,
+        id = 2107,
         name = "Reality Folding Drive: Shinji (Under concrete bridge)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -119,7 +96,7 @@ RFD_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = RFD_S_2,
+        id = 2108,
         name = "Reality Folding Drive: Shinji (on roof RFD)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -130,31 +107,31 @@ RFD_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = RFD_SK_1,
+        id = 2109,
         name = "Reality Folding Drive: Starlight Skin (Symbols of the Witness)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = RFD_SK_2,
+        id = 2110,
         name = "Reality Folding Drive: Starlight Skin (Symbol of a Bar Master)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = RFD_SK_3,
+        id = 2111,
         name = "Reality Folding Drive: Starlight Skin (Transmission Tower)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = RFD_SU_1,
+        id = 2112,
         name = "Reality Folding Drive: Starlight Upgrade (Pyramids)",
         rule = lambda state, options, player: state.has("Locker Code", player),
         tags = {"Starlight Upgrade"},
     ),
     LocationData(
-        id = RFD_WB_1,
+        id = 2113,
         name = "Reality Folding Drive: Whisky Bottle (Mikami's Masterpiece 4 Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles

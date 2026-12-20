@@ -36,41 +36,12 @@ class LocationData:
 
 
 
-# Agri Fields Locations IDs
-AF_IM_1  = 201
-
-AF_KI_1  = 202
-AF_KI_2  = 203
-AF_KI_3  = 204
-AF_KI_4  = 205
-
-AF_RCT_1 = 206
-AF_ND_1  = 207
-
-AF_Q_1   = 208
-AF_Q_2   = 209
-
-AF_RC_1  = 210
-
-AF_R_1   = 211
-AF_R_2   = 212
-
-AF_S_1   = 213
-AF_S_2   = 214
-
-AF_SK_1  = 215
-AF_SK_2  = 216
-AF_SK_3  = 217
-
-AF_WB_1  = 218
-
-
 
 # Agri Fields Locations
 AF_LOCATIONS = [
     #Island Momentos
     LocationData(
-        id = AF_IM_1,
+        id = 201,
         name="Agri Fields: Island Sequence Momento 010",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
@@ -78,29 +49,29 @@ AF_LOCATIONS = [
 
     # Key Items
     LocationData(
-        id = AF_KI_1,
+        id = 202,
         name="Agri Fields: Protest Letter",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = AF_KI_2,
+        id = 203,
         name="Agri Fields: Valve Handle 1",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = AF_KI_3,
+        id = 204,
         name="Agri Fields: Valve Handle 2",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = AF_KI_4,
+        id = 205,
         name="Agri Fields: Valve Handle 3",
         tags = {"Key Item"},
     ),
 
     # Radio Control Tower
     LocationData(
-        id = AF_RCT_1,
+        id = 206,
         name="Agri Fields: Radio Control Tower (Go! Go! Style)",
         enabled_if = lambda options: options.enable_music_tracks,
         tags = {"Radio Control Tower"},
@@ -108,7 +79,7 @@ AF_LOCATIONS = [
 
     # Nebula Drink
     LocationData(
-        id = AF_ND_1,
+        id = 207,
         name="Agri Fields: Nebula Drink (Bizarre Lychee)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -123,7 +94,7 @@ AF_LOCATIONS = [
 
     #Recording
     LocationData(
-        id = AF_RC_1,
+        id = 210,
         name="Agri Fields: Recording 004",
         enabled_if = lambda options: options.enable_recordings,
         tags = {"Recording"},
@@ -131,7 +102,7 @@ AF_LOCATIONS = [
 
     #Whisky Bottle
     LocationData(
-        id = AF_WB_1,
+        id = 218,
         name="Agri Fields: Whisky Bottle (Seven Spies Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles
@@ -146,13 +117,13 @@ AF_LOCATIONS = [
 
     # Quests
     LocationData(
-        id = AF_Q_1,
+        id = 208,
         name="Agri Fields: Watering the Agri Fields",
         rule = lambda state, options, player: state.has("Valve Handle", player, 3),
         tags = {"Quest"},
     ),
     LocationData(
-        id = AF_Q_2,
+        id = 209,
         name="Agri Fields: Activate the Comms Tower",
         rule = lambda state, options, player: (
             state.has("Starlight Upgrade: Goat", player)
@@ -163,20 +134,20 @@ AF_LOCATIONS = [
     
     # Relics
     LocationData(
-        id = AF_R_1,
+        id = 211,
         name="Agri Fields: Covetable Workers Reward",
         tags = {"Relic"},
     ),
 
     LocationData(
-        id = AF_R_2,
+        id = 212,
         name="Agri Fields: Proud Pin Badge",
         tags = {"Relic"},
     ),
 
     # Shinji
     LocationData(
-        id = AF_S_1,
+        id = 213,
         name="Agri Fields: Shinji (crop patch)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -186,7 +157,7 @@ AF_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = AF_S_2,
+        id = 214,
         name="Agri Fields: Shinji (comms tower)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -198,19 +169,19 @@ AF_LOCATIONS = [
     
     # Starlight Skins
     LocationData(
-        id = AF_SK_1,
+        id = 215,
         name="Agri Fields: Starlight Skin (Loquacious Jellyfish)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = AF_SK_2,
+        id = 216,
         name="Agri Fields: Starlight Skin (Fortified Desert)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = AF_SK_3,
+        id = 217,
         name="Agri Fields: Starlight Skin (Wonderful Skyline)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},

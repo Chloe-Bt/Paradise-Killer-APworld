@@ -36,48 +36,28 @@ class LocationData:
 
 
 
-
-# Mountain Gorge Locations IDs
-MG_IM_1  = 1601
-MG_IM_2  = 1602
-
-MG_RCT_1 = 1603
-
-MG_ND_1  = 1604
-
-MG_RC_1  = 1605
-MG_RC_2  = 1606
-
-MG_S_1   = 1607
-MG_S_2   = 1608
-MG_S_3   = 1609
-MG_S_4   = 1610
-
-MG_WB_1  = 1611
-
-
 # Mountain Gorge Locations
 MG_LOCATIONS = [
     LocationData(
-        id = MG_IM_1,
+        id = 1601,
         name = "Mountain Gorge: Island Sequence Momento 013",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = MG_IM_2,
+        id = 1602,
         name = "Mountain Gorge: Island Sequence Momento 021",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = MG_RCT_1,
+        id = 1603,
         name = "Mountain Gorge: Radio Control Tower (Midori Eyes)",
         enabled_if = lambda options: options.enable_music_tracks,
         tags = {"Radio Control Tower"},
     ),
     LocationData(
-        id = MG_ND_1,
+        id = 1604,
         name = "Mountain Gorge: Nebula Drink (Dead Moon)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -90,19 +70,19 @@ MG_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = MG_RC_1,
+        id = 1605,
         name = "Mountain Gorge: Recording 001",
         enabled_if = lambda options: options.enable_recordings,
         tags = {"Recording"},
     ),
     LocationData(
-        id = MG_RC_2,
+        id = 1606,
         name = "Mountain Gorge: Recording 002",
         enabled_if = lambda options: options.enable_recordings,
         tags = {"Recording"},
     ),
     LocationData(
-        id = MG_S_1,
+        id = 1607,
         name = "Mountain Gorge: Shinji (large Silent Goat statue)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -112,7 +92,7 @@ MG_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = MG_S_2,
+        id = 1608,
         name = "Mountain Gorge: Shinji (Below Foot Bath)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -122,7 +102,7 @@ MG_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = MG_S_3,
+        id = 1609,
         name = "Mountain Gorge: Shinji (lower foundations)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -132,7 +112,7 @@ MG_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = MG_S_4,
+        id = 1610,
         name = "Mountain Gorge: Shinji (rocky cliffs overlooking path)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -142,7 +122,7 @@ MG_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = MG_WB_1,
+        id = 1611,
         name = "Mountain Gorge: Whisky Bottle (Dead Man's Ambitious Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles

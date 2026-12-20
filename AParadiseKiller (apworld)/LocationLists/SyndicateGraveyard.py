@@ -40,24 +40,10 @@ class LocationData:
 
 
 
-# Syndicate Graveyard Locations IDs
-SG_KI_1 = 2501
-SG_KI_2 = 2502
-
-SG_ND_1 = 2503
-
-SH_R_1  = 2504
-
-SH_S_1  = 2505
-
-SH_SK_1 = 2506
-
-
-
 # Syndicate Graveyard Locations
 SG_LOCATIONS = [
     LocationData(
-        id = SG_KI_1,
+        id = 2501,
         name = "Syndicate Graveyard: Eyes Kiwami's Blood Vial",
         rule = lambda state, options, player: (
             state.has("Starlight Upgrade: Worship", player)
@@ -66,13 +52,13 @@ SG_LOCATIONS = [
         tags = {"Key Item"},
     ),
     LocationData(
-        id = SG_KI_2,
+        id = 2502,
         name = "Syndicate Graveyard: Grace Bloodlines' Blood Vial",
         rule = lambda state, options, player: state.has("Starlight Upgrade: Cosmos", player),
         tags = {"Key Item"},
     ),
     LocationData(
-        id = SG_ND_1,
+        id = 2503,
         name = "Syndicate Graveyard: Nebula Drink (The Elusive Chocolate)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -85,12 +71,12 @@ SG_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = SH_R_1,
+        id = 2504,
         name = "Syndicate Graveyard: Vintage Watch",
         tags = {"Relic"},
     ),
     LocationData(
-        id = SH_S_1,
+        id = 2505,
         name = "Syndicate Graveyard: Shinji",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -100,7 +86,7 @@ SG_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = SH_SK_1,
+        id = 2506,
         name = "Syndicate Graveyard: Starlight Skin (Symbols of Secrets)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},

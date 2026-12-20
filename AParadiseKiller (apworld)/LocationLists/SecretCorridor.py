@@ -36,20 +36,15 @@ class LocationData:
 
 
 
-# Secret Corridor Locations IDs
-SC_KI_1 = 2301
-SC_KI_2 = 2302
-
-
 # Secret Corridor Locations
 SC_LOCATIONS = [
     LocationData(
-        id = SC_KI_1,
+        id = 2301,
         name="Secret Corridor: Corridor Key",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = SC_KI_2,
+        id = 2302,
         name="Secret Corridor: Dainonigate's Blood Sample",
         tags = {"Key Item"},
     ),

@@ -36,26 +36,16 @@ class LocationData:
 
 
 
-
-# Court House Locations IDs
-CHC_IM_1  = 701
-
-CHC_S_1   = 702
-
-CHC_SK_1  = 703
-
-
-
 # Court House Locations
 CHC_LOCATIONS = [
     LocationData(
-        id = CHC_IM_1,
+        id = 701,
         name = "Court House: Island Sequence Momento 020",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = CHC_S_1,
+        id = 702,
         name = "Court House: Shinji",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -65,7 +55,7 @@ CHC_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = CHC_SK_1,
+        id = 703,
         name = "Court House: Starlight Skin (Symbols of Justice)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},

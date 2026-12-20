@@ -36,30 +36,21 @@ class LocationData:
 
 
 
-# Paradise Gates Locations IDs
-PG_KI_1 = 1901
-
-PG_C_1  = 1902
-
-PG_W_1  = 1903
-
-
-
 # Paradise Gates Locations
 PG_LOCATIONS = [
     LocationData(
-        id = PG_KI_1,
+        id = 1901,
         name = "Paradise Gates: Death Scream Device",
         tags = {"Key Item"},
     ),
     LocationData(
-        id = PG_C_1,
+        id = 1902,
         name = "Paradise Gates: Carving (Zealous)",
         enabled_if = lambda options: options.enable_shrines,
         tags = {"Carving"},
     ),
     LocationData(
-        id = PG_W_1,
+        id = 1903,
         name = "Paradise Gates: Whisky Bottle (Hair Trigger Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles

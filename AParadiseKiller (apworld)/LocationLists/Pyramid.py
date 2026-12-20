@@ -36,15 +36,10 @@ class LocationData:
 
 
 
-# Pyramid Locations IDs
-P_S_1 = 2001
-
-
-
 # Pyramid Locations
 P_LOCATIONS = [
     LocationData(
-        id = P_S_1,
+        id = 2001,
         name = "Pyramid: Shinji",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (

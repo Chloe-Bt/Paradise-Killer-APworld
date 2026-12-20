@@ -36,40 +36,10 @@ class LocationData:
 
 
 
-# Agri Fields Locations IDs
-B_Q_1   = 301
-B_Q_4   = 304
-
-B_IM_1  = 305
-
-B_RDC_1 = 306
-
-B_ND_1  = 307
-B_ND_2  = 308
-
-B_RC_1  = 309
-
-B_R_1   = 310
-B_R_2   = 311
-
-B_S_1   = 312
-B_S_2   = 313
-
-B_C_1   = 314
-
-B_SK_1  = 315
-B_SK_2  = 316
-B_SK_3  = 317
-B_SK_4  = 318
-
-B_WB_1  = 319
-
-
-
 # Beach Locations
 B_LOCATIONS = [
     LocationData(
-        id = B_Q_1,
+        id = 301,
         name = "Beach: Complete Ghost Quest (Horrified Ghost)",
         rule = lambda state, options, player: (
             state.has("Vampire Report", player)
@@ -77,7 +47,7 @@ B_LOCATIONS = [
         tags = {"Quest"},
     ),
     LocationData(
-        id = B_Q_4,
+        id = 304,
         name = "Beach: Activate Obelish Control Panel",
         rule = lambda state, options, player: (
             state.has("Starlight Upgrade: Cosmos", player)
@@ -86,19 +56,19 @@ B_LOCATIONS = [
         tags = {"Quest"},
     ),
     LocationData(
-        id = B_IM_1,
+        id = 305,
         name = "Beach: Island Sequence Momento 019",
         enabled_if = lambda options: options.enable_island_momentos,
         tags = {"Island Momento"},
     ),
     LocationData(
-        id = B_RDC_1,
+        id = 306,
         name = "Beach: Radio Control Tower (Headlights on the Shore)",
         enabled_if = lambda options: options.enable_music_tracks,
         tags = {"Radio Control Tower"},
     ),
     LocationData(
-        id = B_ND_1,
+        id = 307,
         name="Beach: Nubula Drink (Pillar Flower)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -111,7 +81,7 @@ B_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = B_ND_2,
+        id = 308,
         name="Beach: Nebula Drink (Power of Goat Soda)",
         enabled_if = lambda options: (
             options.enable_nebula_drinks
@@ -124,23 +94,23 @@ B_LOCATIONS = [
         tags = {"Nebula Drink"},
     ),
     LocationData(
-        id = B_RC_1,
+        id = 309,
         name="Beach: Recording 005",
         enabled_if = lambda options: options.enable_recordings,
         tags = {"Recording"},
     ),
     LocationData(
-        id = B_R_1,
+        id = 310,
         name="Beach: Quivering Jellyfish",
         tags = {"Relic"},
     ),
     LocationData(
-        id = B_R_2,
+        id = 311,
         name="Beach: Playful Stones",
         tags = {"Relic"},
     ),
     LocationData(
-        id = B_S_1,
+        id = 312,
         name="Beach: Shinji (beach)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -150,7 +120,7 @@ B_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = B_S_2,
+        id = 313,
         name="Beach: Shinji (up on the cliffs)",
         enabled_if = lambda options: options.enable_shinji_locations,
         rule = lambda state, options, player: (
@@ -160,31 +130,31 @@ B_LOCATIONS = [
         tags = {"Shinji"},
     ),
     LocationData(
-        id = B_C_1,
+        id = 314,
         name="Beach: Carving (Lost Pain)",
         enabled_if = lambda options: options.enable_shrines,
         tags = {"Carving"},
     ),
     LocationData(
-        id = B_SK_1,
+        id = 315,
         name="Beach: Starlight Skin (Aspirational View)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = B_SK_2,
+        id = 316,
         name="Beach: Starlight Skin (Ancient Text)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = B_SK_3,
+        id = 317,
         name="Beach: Starlight Skin (Tropical Starlight)",
         enabled_if = lambda options: options.enable_starlight_skins,
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = B_SK_4,
+        id = 318,
         name="Beach: Starlight Skin (End of Day)",
         enabled_if = lambda options: options.enable_starlight_skins,
         rule = lambda state, options, player: (
@@ -194,7 +164,7 @@ B_LOCATIONS = [
         tags = {"Starlight Skin"},
     ),
     LocationData(
-        id = B_WB_1,
+        id = 319,
         name="Beach: Whisky Bottle (Code Whisky)",
         enabled_if = lambda options: (
             options.enable_whisky_bottles

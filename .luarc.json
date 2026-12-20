@@ -4,5 +4,8 @@
     "workspace.preloadFileSize": 5000,
     "diagnostics.disable": [
         "missing-parameter"
-    ]
+    ],
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "workspace.library": ["../../api/lua/definition"],
+    "runtime.version": "Lua 5.4"
 }
