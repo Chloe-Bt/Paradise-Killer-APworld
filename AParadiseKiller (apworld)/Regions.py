@@ -8,8 +8,7 @@ from .ItemLists.Keys import *
 from .ItemLists.Upgrades import *
 
 def create_regions(world, options: ParadiseKillerOptions):
-    regions: Dict[str, Region] = \
-        {
+    regions: Dict[str, Region] = {
             "Menu":                 Region("Menu", world.player, world.multiworld),
             "Agri Fields":          Region("Agri Fields", world.player, world.multiworld),
             "Beach":                Region("Beach", world.player, world.multiworld),
@@ -43,7 +42,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Agri Fields
     key_item_name = KEY_ID_TO_NAME[KEY_AF]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-AF", regions["Overworld"], regions["Agri Fields"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -52,7 +51,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Beach
     key_item_name = KEY_ID_TO_NAME[KEY_B]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-B", regions["Overworld"], regions["Beach"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -61,7 +60,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Citizen Apartments
     key_item_name = KEY_ID_TO_NAME[KEY_CA]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-CA", regions["Overworld"], regions["Citizen Apartments"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -70,7 +69,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Citizen Housing
     key_item_name = KEY_ID_TO_NAME[KEY_CH]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-CH", regions["Overworld"], regions["Citizen Housing"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -79,7 +78,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Council Building
     key_item_name = KEY_ID_TO_NAME[KEY_CB]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-CB", regions["Overworld"], regions["Council Building"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -88,7 +87,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Court House
     key_item_name = KEY_ID_TO_NAME[KEY_CHC]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-CHC", regions["Overworld"], regions["Court House"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -97,7 +96,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Danchi
     key_item_name = KEY_ID_TO_NAME[KEY_D]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-D", regions["Overworld"], regions["Danchi"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -106,7 +105,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Dead Zone
     key_item_name = KEY_ID_TO_NAME[KEY_DZ]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-DZ", regions["Overworld"], regions["Dead Zone"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -115,7 +114,7 @@ def create_regions(world, options: ParadiseKillerOptions):
     
     # Deep Factory Entrance
     key_item_name = KEY_ID_TO_NAME[KEY_DFE]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-DFE", regions["Overworld"], regions["Deep Factory Entrance"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -124,7 +123,7 @@ def create_regions(world, options: ParadiseKillerOptions):
     
     # Desolation Cell
     key_item_name = KEY_ID_TO_NAME[KEY_DC]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-DC", regions["Overworld"], regions["Desolation Cell"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -133,7 +132,7 @@ def create_regions(world, options: ParadiseKillerOptions):
     
     # Doom Jazz's Yacht
     key_item_name = KEY_ID_TO_NAME[KEY_DJY]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-DJY", regions["Overworld"], regions["Doom Jazz's Yacht"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -142,7 +141,7 @@ def create_regions(world, options: ParadiseKillerOptions):
     
     # Gardens
     key_item_name = KEY_ID_TO_NAME[KEY_G]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-G", regions["Overworld"], regions["Gardens"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -153,10 +152,11 @@ def create_regions(world, options: ParadiseKillerOptions):
     key_item_name = UPGRADE_ID_TO_NAME[SU_GOAT]
     connect(world.player, "IL-to-O", regions["Idle Lands"], regions["Overworld"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
+    connect(world.player, "O-to-IL", regions["Overworld"], regions["Idle Lands"])
 
     # K. HX's Workshop
     key_item_name = KEY_ID_TO_NAME[KEY_KHX]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-KHX", regions["Overworld"], regions["K. HX's Workshop"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -165,7 +165,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Marshal Barracks
     key_item_name = KEY_ID_TO_NAME[KEY_MB]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-MB", regions["Overworld"], regions["Marshal Barracks"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -175,7 +175,7 @@ def create_regions(world, options: ParadiseKillerOptions):
     
     # Mountain Gorge
     key_item_name = KEY_ID_TO_NAME[KEY_MG]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-MG", regions["Overworld"], regions["Mountain Gorge"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -184,7 +184,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Opulent Ziggurat
     key_item_name = KEY_ID_TO_NAME[KEY_OZ]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-OZ", regions["Overworld"], regions["Opulent Ziggurat"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -193,7 +193,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Paradise Gates
     key_item_name = KEY_ID_TO_NAME[KEY_PG]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-PG", regions["Overworld"], regions["Paradise Gates"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -202,7 +202,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Pyramid
     key_item_name = KEY_ID_TO_NAME[KEY_P]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-P", regions["Overworld"], regions["Pyramid"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -211,7 +211,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Reality Folding Drive
     key_item_name = KEY_ID_TO_NAME[KEY_RFD]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-RFD", regions["Overworld"], regions["Reality Folding Drive"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -226,7 +226,7 @@ def create_regions(world, options: ParadiseKillerOptions):
     
     # Syndicate Apartments
     key_item_name = KEY_ID_TO_NAME[KEY_SA]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-SA", regions["Overworld"], regions["Syndicate Apartments"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -235,7 +235,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Syndicate Graveyard
     key_item_name = KEY_ID_TO_NAME[KEY_SG]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-SG", regions["Overworld"], regions["Syndicate Graveyard"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
@@ -244,7 +244,7 @@ def create_regions(world, options: ParadiseKillerOptions):
 
     # Syndicate HQ
     key_item_name = KEY_ID_TO_NAME[KEY_SHQ]
-    if options.enable_mapping_requirements == 1:
+    if options.enable_mapping_requirements.value == 1:
         connect(world.player, "O-to-SHQ", regions["Overworld"], regions["Syndicate HQ"],
             lambda state, ki=key_item_name: state.has(ki, world.player))
     else:
