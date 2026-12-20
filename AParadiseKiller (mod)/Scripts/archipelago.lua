@@ -23,10 +23,6 @@ function connect(server, slot, password)
 
     function on_socket_disconnected()
         LogToConsole("[AP] Socket disconnected")
-
-        UnregisterDeathlink()
-        UnregisterInventory()
-        lastIndex = -1
     end
 
     function on_room_info()
