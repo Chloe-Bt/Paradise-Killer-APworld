@@ -50,10 +50,63 @@
 | PG               | Paradise Gates        | 19xy                 |
 | P                | Pyramid               | 20xy                 |
 | RFD              | Reality Folding Drive | 21xy                 |
-| SB               | Secret Bunker         | 22xy                 |
 | SC               | Secret Corridor       | 23xy                 |
+| S                | Space                 | 28xy                 |
 | SA               | Syndicate Apartments  | 24xy                 |
 | SG               | Syndicate Graveyard   | 25xy                 |
 | SHQ              | Syndicate HQ          | 26xy                 |
 | T                | Tunnel                | 27xy                 |
+
+# Internal area names
+| **Area name**         | **Internal area name**                      |
+|-----------------------|---------------------------------------------|
+| Idle Lands            | WorldAreaVolume_IdleLands                   |
+| Agri Fields           | WorldAreaVolume_Farm                        |
+| Beach                 | WorldAreaVolume_Beach_DanchiSide            |
+|                       | WorldAreaVolume_Beach_Main                  |
+| Citizen Apartments    | WorldAreaVolume_Apartments                  |
+|                       | WorldAreaVolume_Apartments_Aditional_1      |
+|                       | WorldAreaVolume_ApartmentsAdditional_2      |
+| Citizen Housing       | WorldAreaVolume_ZeroStreet                  |
+|                       | WorldAreaVolume_ZeroStreet_DeadZoneEntrance |
+|                       | WorldAreaVolume_ZeroStreet_elevator         |
+|                       | WorldAreaVolume_ZeroStreet_SamsBar          |
+|                       | WorldAreaVolume_ZeroStreet_Side             |
+|                       | WorldAreaVolume_ZeroStreet_Thin             |
+| Council Building      | WorldAreaVolume_Council                     |
+| Court House           | WorldAreaVolume_Judge                       |
+| Danchi                | WorldAreaVolume_Danchi                      |
+| Dead Zone             | WorldAreaVolume_DeadZone                    |
+|                       | WorldAreaVolume_DEadZone_Airlock            |
+|                       | WorldAreaVolume_DeadZone_AirLock_Secondary  |
+|                       | WorldAreaVolume_DeadZone_Roof               |
+|                       | WorldAreaVolume_SamsTunnel                  |
+| Deep Factory Entrance | WorldAreaVolume_Factory                     |
+| Desolation Cell       | WorldAreaVolume_Prison                      |
+| Doom Jazz's Yacht     | WorldAreaVolume_DoomJazz                    |
+| Gardens               | WorldAreaVolume_Gardens_Main                |
+| K. HX's Workshop      | WorldAreaVolume_KHX                         |
+| Marshal Barracks      | WorldAreaVolume_Barracks                    |
+| Mountain Gorge        | WorldAreaVolume_MountainGorge               |
+|                       | WorldAreaVolume_MountainGorge_Base          |
+| Opulent Ziggurat      | WorldAreaVolume_Temple                      |
+| Paradise Gates        | WorldAreaVolume_ParadiseGates               |
+| Pyramid               | WorldAreaVolume_CryingGrudge                |
+| Reality Folding Drive | WorldAreaVolume_PowerStation                |
+| Secret Corridor       | WorldAreaVolume_Dainonigate                 |
+|                       | WorldAreaVolume_Corridors                   |
+| Syndicate Apartments  | WorldAreaVolume_SyndicateApartments         |
+| Syndicate Graveyard   | WorldAreaVolume_Graveyard                   |
+| Syndicate HQ          | WorldAreaVolume_SyndicateHQ                 |
+| Mountain Tunnel       | WorldAreaVolume_MountainTunnel              |
+| Space                 | WorldAreaVolume_Labyrinth                   |
+
+
+
+
+
+
+
+
+
 
