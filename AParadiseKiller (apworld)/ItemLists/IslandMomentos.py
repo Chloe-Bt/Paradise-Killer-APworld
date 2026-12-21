@@ -18,131 +18,103 @@ class ItemData:
 
 
 
-# Island Momentos Items ID's
-IM_001 = 501
-IM_002 = 502
-IM_003 = 503
-IM_004 = 504
-IM_005 = 505
-IM_006 = 506
-IM_007 = 507
-IM_008 = 508
-IM_009 = 509
-IM_010 = 510
-IM_011 = 511
-IM_012 = 512
-IM_013 = 513
-IM_014 = 514
-IM_015 = 515
-IM_016 = 516
-IM_017 = 517
-IM_018 = 518
-IM_019 = 519
-IM_020 = 520
-IM_021 = 521
-IM_022 = 522
-IM_023 = 523
-IM_024 = 524
-
-
-
 # Crests Items
 IM_ITEMS = [
     ItemData(
-        id=IM_001,
+        id=501,
         name="Island Sequence Momento 001",
     ),
     ItemData(
-        id=IM_002,
+        id=502,
         name="Island Sequence Momento 002",
     ),
     ItemData(
-        id=IM_003,
+        id=503,
         name="Island Sequence Momento 003",
     ),
     ItemData(
-        id=IM_004,
+        id=504,
         name="Island Sequence Momento 004",
     ),
     ItemData(
-        id=IM_005,
+        id=505,
         name="Island Sequence Momento 005",
     ),
     ItemData(
-        id=IM_006,
+        id=506,
         name="Island Sequence Momento 006",
     ),
     ItemData(
-        id=IM_007,
+        id=507,
         name="Island Sequence Momento 007",
     ),
     ItemData(
-        id=IM_008,
+        id=508,
         name="Island Sequence Momento 008",
     ),
     ItemData(
-        id=IM_009,
+        id=509,
         name="Island Sequence Momento 009",
     ),
     ItemData(
-        id=IM_010,
+        id=510,
         name="Island Sequence Momento 010",
     ),
     ItemData(
-        id=IM_011,
+        id=511,
         name="Island Sequence Momento 011",
     ),
     ItemData(
-        id=IM_012,
+        id=512,
         name="Island Sequence Momento 012",
     ),
     ItemData(
-        id=IM_013,
+        id=513,
         name="Island Sequence Momento 013",
     ),
     ItemData(
-        id=IM_014,
+        id=514,
         name="Island Sequence Momento 014",
     ),
     ItemData(
-        id=IM_015,
+        id=515,
         name="Island Sequence Momento 015",
     ),
     ItemData(
-        id=IM_016,
+        id=516,
         name="Island Sequence Momento 016",
     ),
     ItemData(
-        id=IM_017,
+        id=517,
         name="Island Sequence Momento 017",
     ),
     ItemData(
-        id=IM_018,
+        id=518,
         name="Island Sequence Momento 018",
     ),
     ItemData(
-        id=IM_019,
+        id=519,
         name="Island Sequence Momento 019",
     ),
     ItemData(
-        id=IM_020,
+        id=520,
         name="Island Sequence Momento 020",
         classification = ItemClassification.progression
     ),
     ItemData(
-        id=IM_021,
+        id=521,
         name="Island Sequence Momento 021",
     ),
     ItemData(
-        id=IM_022,
+        id=522,
         name="Island Sequence Momento 022",
     ),
     ItemData(
-        id=IM_023,
+        id=523,
         name="Island Sequence Momento 023",
     ),
     ItemData(
-        id=IM_024,
+        id=524,
         name="Island Sequence Momento 024",
     ),
 ]

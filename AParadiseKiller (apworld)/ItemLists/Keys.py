@@ -19,144 +19,114 @@ class ItemData:
 
 
 # Keys Items ID's
-KEY_AF      = 301
-KEY_B       = 302
-KEY_CA      = 303
-KEY_CH      = 304
-KEY_CB      = 305
-KEY_CHC     = 306
-KEY_D       = 307
-KEY_DFE     = 308
-KEY_G       = 309
-KEY_KHX     = 310
-KEY_MG      = 311
-KEY_OZ      = 312
-KEY_PG      = 313
-KEY_P       = 314
-KEY_RFD     = 315
-KEY_SA      = 316
-KEY_SG      = 317
-KEY_SHQ     = 318
-KEY_DJY     = 319
-KEY_DC      = 320
-KEY_MB      = 321
-KEY_DZ      = 322
-
-SKEY_DT     = 330
-SKEY_SL     = 331
-SKEY_AL     = 332
-
-
-
-# Keys Items ID's
 KEY_ITEMS = [
     ItemData(
-        id=KEY_AF,
+        id=301,
         name="Farming Supplies (unlock the Agri Fields area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_B,
+        id=302,
         name="Beach Towel (unlock the Beach area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_CA,
+        id=303,
         name="Appartement Key (unlock the Citizen Apartments area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_CH,
+        id=304,
         name="House Key (unlock the Citizen Housing area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_CB,
+        id=305,
         name="Syndicate Pamphlet (unlock the Council Building area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_CHC,
+        id=306,
         name="Letter of Jury Duty (unlock the Court House area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_D,
+        id=307,
         name="Fishing Rod (unlock the Danchi area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_DFE,
+        id=308,
         name="Employee Card (unlock the Deep Factory Entrance area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_G,
+        id=309,
         name="Gardening Supplies (unlock the Gardens area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_KHX,
+        id=310,
         name="HX's Spare Keys (unlock the K. HX's Workshop area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_MG,
+        id=311,
         name="Goat, no not that goat (unlock the Mountain Gorge area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_OZ,
+        id=312,
         name="Holy Scriptures (unlock the Opulent Ziggurat area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_PG,
+        id=313,
         name="The Great Key (unlock the Paradise Gates area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_P,
+        id=314,
         name="Jetsky (unlock the Pyramid area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_RFD,
+        id=315,
         name="Hard Hat (unlock the Reality Folding Drive area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_DJY,
+        id=319,
         name="Yacht License (unlock the Doom Jazz's Yacht area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_SA,
+        id=316,
         name="Master Key (unlock the Syndicate Apartments area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_SG,
+        id=317,
         name="Syndicate Tear (unlock the Syndicate Graveyard area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_SHQ,
+        id=318,
         name="Control Room Access (unlock the Syndicate HQ area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_DC,
+        id=320,
         name="Prison Pass (unlock the Desolation Cell area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_MB,
+        id=321,
         name="Ensignia (unlock the Marshal Barracks area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
-        id=KEY_DZ,
+        id=322,
         name="Gas Mask (unlock the Dead Zone area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
@@ -165,17 +135,17 @@ KEY_ITEMS = [
     
     
     ItemData(
-        id=SKEY_DT,
+        id=330,
         name="Demon Translator (unlocks Shinji locations)",
         enabled_if=lambda options: options.enable_shinji_locations,
     ),
     ItemData(
-        id=SKEY_SL,
+        id=331,
         name="Soda License (unlock ability to buy soda cans)",
         enabled_if=lambda options: options.enable_soda_license,
     ),
     ItemData(
-        id=SKEY_AL,
+        id=332,
         name="Alcohol License (unlock ability to get whisky bottles)",
         enabled_if=lambda options: options.enable_alcohol_license,
     ),

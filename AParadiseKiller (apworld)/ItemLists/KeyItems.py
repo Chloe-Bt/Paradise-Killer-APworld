@@ -80,6 +80,3 @@ KI_NAME_TO_ID = {
     item.name: item.id
     for item in KI_ITEMS
 }
-
-
-

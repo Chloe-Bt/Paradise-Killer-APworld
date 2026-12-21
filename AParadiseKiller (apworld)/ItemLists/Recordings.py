@@ -4,6 +4,7 @@ from typing import Callable
 from BaseClasses import ItemClassification
 
 
+
 @dataclass(frozen=True)
 class ItemData:
     id: int
@@ -16,40 +17,31 @@ class ItemData:
     tags: set[str] = field(default_factory=lambda: {"Recording"})
 
 
-# Recordings Items ID's
-REC_001 = 801
-REC_002 = 802
-REC_003 = 803
-REC_004 = 804
-REC_005 = 805
-REC_013 = 806
-
-
 
 # Recordings Items
 RECORDING_ITEMS = [
     ItemData(
-        id=REC_001,
+        id=801,
         name="Recording 001",
     ),
     ItemData(
-        id=REC_002,
+        id=802,
         name="Recording 002",
     ),
     ItemData(
-        id=REC_003,
+        id=803,
         name="Recording 003",
     ),
     ItemData(
-        id=REC_004,
+        id=804,
         name="Recording 004",
     ),
     ItemData(
-        id=REC_005,
+        id=805,
         name="Recording 005",
     ),
     ItemData(
-        id=REC_013,
+        id=806,
         name="Recording 013",
     ),
 ]

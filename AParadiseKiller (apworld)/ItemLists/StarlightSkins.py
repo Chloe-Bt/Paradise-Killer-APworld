@@ -4,6 +4,8 @@ from typing import Callable
 from BaseClasses import ItemClassification
 
 
+
+
 @dataclass(frozen=True)
 class ItemData:
     id: int
@@ -14,9 +16,6 @@ class ItemData:
     classification: ItemClassification = ItemClassification.filler
     enabled_if: Callable = lambda options: options.enable_starlight_skins
     tags: set[str] = field(default_factory=lambda: {"Starlight Skins"})
-
-
-# Starlight Skins Items ID's
 
 
 

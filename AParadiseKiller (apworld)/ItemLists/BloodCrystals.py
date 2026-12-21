@@ -5,8 +5,6 @@ from BaseClasses import ItemClassification
 
 
 
-
-
 @dataclass(frozen=True)
 class ItemData:
     id: int
@@ -17,11 +15,6 @@ class ItemData:
     classification: ItemClassification = ItemClassification.useful
     enabled_if: Callable | None = None
     tags: set[str] = field(default_factory=lambda: {"Blood Crystal"})
-
-
-
-# Blood Crystal Items ID's
-BC_0   = 1000
 
 
 

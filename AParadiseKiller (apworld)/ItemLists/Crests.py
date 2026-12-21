@@ -18,37 +18,30 @@ class ItemData:
 
 
 
-# Crests Items ID's
-CREST_BLUE   = 601
-CREST_YELLOW = 602
-CREST_GREEN  = 603
-CREST_RED    = 604
-VALVE        = 605
-
 # Crests Items
 CREST_ITEMS = [
     ItemData(
-        id=CREST_BLUE,
+        id=601,
         name="Blue Crest",
         copies = 2,
     ),
     ItemData(
-        id=CREST_YELLOW,
+        id=602,
         name="Yellow Crest",
         copies = 2,
     ),
     ItemData(
-        id=CREST_GREEN,
+        id=603,
         name="Green Crest",
         copies = 2,
     ),
     ItemData(
-        id=CREST_RED,
+        id=604,
         name="Red Crest",
         copies = 10,
     ),
     ItemData(
-        id=VALVE,
+        id=605,
         name="Valve Handle",
         copies = 3,
     ),
