@@ -1,7 +1,12 @@
 from BaseClasses import MultiWorld, CollectionState
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, override
 
 from . import Items, ParadiseKillerOptions
 from ..generic.Rules import add_rule
+
+from rule_builder.rules import Rule
+
 
 def set_rules(multiworld: MultiWorld, world, player: int, options: ParadiseKillerOptions):
     set_goal(multiworld, world, player, options)
@@ -46,3 +51,25 @@ def has_required_relationships(state, world, player):
             count += 1
             
     return count >= required_count
+
+@dataclass
+class GlitchedLogic(Rule["ParadiseKillerWorld"], game="Paradise Killer"):
+    class Resolved(Rule.Resolved):
+        glitches_item_name: str
+        player: int
+        skip_cache = True
+
+        @override
+        def _evaluate(self, state: CollectionState) -> bool:
+            return state.has(self.glitches_item_name, self.player)
+
+        @override
+        def item_dependencies(self):
+            return {self.glitches_item_name: {id(self)}}
+
+    @override
+    def _instantiate(self, world: "ParadiseKillerWorld") -> "GlitchedLogic.Resolved":
+        return GlitchedLogic.Resolved(
+            glitches_item_name=world.glitches_item_name,
+            player=world.player,
+        )

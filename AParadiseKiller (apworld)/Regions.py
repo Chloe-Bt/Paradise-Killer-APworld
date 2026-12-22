@@ -8,6 +8,7 @@ from . import Items
 from .ItemLists.Keys import *
 from .ItemLists.Upgrades import *
 
+from .Rules import GlitchedLogic
 
 def create_regions(world, options: ParadiseKillerOptions):
     regions: Dict[str, Region] = {
@@ -178,7 +179,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         regions["Citizen Housing"],
         regions["Dead Zone Tunnel"],
         rule=(Has("LLD Upgrade: Double Jump") | Has("LLD Upgrade: Air Dash"))
-        | (Has("Glitched Logic")),
+        | (GlitchedLogic()),
     )
 
     # From 'Council Building'
@@ -260,7 +261,7 @@ def create_regions(world, options: ParadiseKillerOptions):
             if world.options.enable_mapping_requirements
             else True_()
         )
-        & Has("Glitched Logic"),
+        & GlitchedLogic(),
     )
 
     # From 'Danchi'
@@ -368,7 +369,7 @@ def create_regions(world, options: ParadiseKillerOptions):
             else True_()
         )
         & (
-            Has("Glitched Logic") | (Has("LLD Upgrade: Double Jump") & Has("LLD Upgrade: Air Dash"))
+            GlitchedLogic() | (Has("LLD Upgrade: Double Jump") & Has("LLD Upgrade: Air Dash"))
         ),
     )
 
@@ -810,7 +811,7 @@ def create_regions(world, options: ParadiseKillerOptions):
             else True_()
         )
         & Has("LLD Upgrade: Air Dash")
-        & Has("Glitched Logic"),
+        & GlitchedLogic(),
     )
     world.create_entrance(
         regions["Syndicate HQ"],
