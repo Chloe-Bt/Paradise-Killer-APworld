@@ -1,4 +1,4 @@
-from typing import ClassVar, Dict, Mapping, Any
+from typing import ClassVar, Dict, Mapping, Any, TYPE_CHECKING
 
 from BaseClasses import Tutorial, ItemClassification as ItemClass, Item
 from worlds.AutoWorld import World, WebWorld
@@ -28,7 +28,8 @@ class ParadiseKillerWeb(WebWorld):
             Options.MaxLevelRelationships
         ]),
         OptionGroup("Deathlink", [
-            Options.DeathLink
+            Options.DeathLink,
+            Options.DeathLinkNoAccess
         ]),
         OptionGroup("Gameplay", [
             Options.EnableNebulaDrinks,
@@ -55,6 +56,7 @@ class ParadiseKillerWorld(World):
     web = ParadiseKillerWeb()
 
     ut_can_gen_without_yaml = True
+    glitches_item_name = "Glitched Logic"
 
     '''
     tracker_world: ClassVar[dict[str, Any]] = {
@@ -101,6 +103,7 @@ class ParadiseKillerWorld(World):
                 "number_nebula_drinks": self.options.number_nebula_drinks.value,
                 "number_whisky_bottles": self.options.number_whisky_bottles.value,
                 "death_link": self.options.death_link.value,
+                "death_link_no_access": self.options.death_link_no_access.value,
                 "enable_nebula_drinks": self.options.enable_nebula_drinks.value,
                 "enable_whisky_bottles": self.options.enable_whisky_bottles.value,
                 "enable_shinji_locations": self.options.enable_shinji_locations.value,

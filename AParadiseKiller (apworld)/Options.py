@@ -153,6 +153,15 @@ class EnableMappingRequirement(DefaultOnToggle):
 
 
 
+#Deathlink
+class DeathLinkNoAccess(Toggle):
+    """
+    When both 'death_link' and 'enable_mapping_requirements' are enabled.
+    It will send an deathlink into the general archipelago upon entering a region you do not have access to.
+    """
+    display_name = "Death Link No Access"
+
+
 @dataclass
 class ParadiseKillerOptions(PerGameCommonOptions):
     goal:                        Goal
@@ -162,6 +171,7 @@ class ParadiseKillerOptions(PerGameCommonOptions):
     max_lvl_relationship:        MaxLevelRelationships
     
     death_link:                  DeathLink
+    death_link_no_access:        DeathLinkNoAccess
 
     enable_nebula_drinks:        EnableNebulaDrinks
     enable_whisky_bottles:       EnableWhiskyBottles
