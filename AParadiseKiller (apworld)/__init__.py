@@ -1,6 +1,6 @@
 from typing import ClassVar, Dict, Mapping, Any, TYPE_CHECKING
 
-from BaseClasses import Tutorial, ItemClassification as ItemClass, Item
+from BaseClasses import Tutorial, Item, ItemClassification as ItemClass
 from worlds.AutoWorld import World, WebWorld
 
 from .Options import ParadiseKillerOptions, OptionGroup
@@ -85,10 +85,6 @@ class ParadiseKillerWorld(World):
         regions = Regions.create_regions(self, self.options)
         Locations.create_locations(self, regions, self.options)
         self.multiworld.regions.extend(regions.values())
-
-    def create_item(self, name: str) -> Item:
-        item_id = self.item_name_to_id[name]
-        return ParadiseKillerItem(name, ItemClass.progression, item_id, self.player)
 
     def create_items(self) -> None:
         Items.populate_item_pool(self, self.options)
