@@ -9,7 +9,7 @@ class LocationData:
     name: str
 
     # Optional metadata
-    region: str = "Tunnel"
+    region: str = "Mountain Gorge Tunnel"
 
     # YAML/settings requirements
     enabled_if: Callable | None = None
