@@ -80,7 +80,6 @@
 |                       | WorldAreaVolume_DEadZone_Airlock            |
 |                       | WorldAreaVolume_DeadZone_AirLock_Secondary  |
 |                       | WorldAreaVolume_DeadZone_Roof               |
-|                       | WorldAreaVolume_SamsTunnel                  |
 | Deep Factory Entrance | WorldAreaVolume_Factory                     |
 | Desolation Cell       | WorldAreaVolume_Prison                      |
 | Doom Jazz's Yacht     | WorldAreaVolume_DoomJazz                    |
@@ -89,15 +88,17 @@
 | Marshal Barracks      | WorldAreaVolume_Barracks                    |
 | Mountain Gorge        | WorldAreaVolume_MountainGorge               |
 |                       | WorldAreaVolume_MountainGorge_Base          |
+| Mountain Gorge Tunnel | WorldAreaVolume_MountainTunnel              |
 | Opulent Ziggurat      | WorldAreaVolume_Temple                      |
 | Paradise Gates        | WorldAreaVolume_ParadiseGates               |
 | Pyramid               | WorldAreaVolume_CryingGrudge                |
 | Reality Folding Drive | WorldAreaVolume_PowerStation                |
-| Secret Corridor       | WorldAreaVolume_Dainonigate                 |
-|                       | WorldAreaVolume_Corridors                   |
+| Secret Bunker         | WorldAreaVolume_Dainonigate                 |
+| Secret Corridor       | WorldAreaVolume_Corridors                   |
 | Syndicate Apartments  | WorldAreaVolume_SyndicateApartments         |
 | Syndicate Graveyard   | WorldAreaVolume_Graveyard                   |
 | Syndicate HQ          | WorldAreaVolume_SyndicateHQ                 |
+| Tunnel                | WorldAreaVolume_SamsTunnel                  |
 | Mountain Tunnel       | WorldAreaVolume_MountainTunnel              |
 | Space                 | WorldAreaVolume_Labyrinth                   |
 
