@@ -82,5 +82,5 @@ location_name_groups = {
     "Syndicate Apartments":     set(SA_ID_TO_NAME.values()),
     "Syndicate Graveyard":      set(SG_ID_TO_NAME.values()),
     "Syndicate HQ":             set(SHQ_ID_TO_NAME.values()),
-    "Tunnel":                   set(T_ID_TO_NAME.values()),
+    "Mountain Gorge Tunnel":    set(T_ID_TO_NAME.values()),
 }
