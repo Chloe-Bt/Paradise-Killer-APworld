@@ -1,272 +1,834 @@
 from typing import Callable, Optional, Dict
 
 from BaseClasses import Region, Entrance
+from rule_builder.rules import Has, CanReachRegion, True_, Rule
 from . import ParadiseKillerOptions
 from . import Items
 
 from .ItemLists.Keys import *
 from .ItemLists.Upgrades import *
 
+
 def create_regions(world, options: ParadiseKillerOptions):
     regions: Dict[str, Region] = {
-            "Menu":                 Region("Menu", world.player, world.multiworld),
-            "Agri Fields":          Region("Agri Fields", world.player, world.multiworld),
-            "Beach":                Region("Beach", world.player, world.multiworld),
-            "Citizen Apartments":   Region("Citizen Apartments", world.player, world.multiworld),
-            "Citizen Housing":      Region("Citizen Housing", world.player, world.multiworld),
-            "Council Building":     Region("Council Building", world.player, world.multiworld),
-            "Court House":          Region("Court House", world.player, world.multiworld),
-            "Danchi":               Region("Danchi", world.player, world.multiworld),
-            "Dead Zone":            Region("Dead Zone", world.player, world.multiworld),
-            "Deep Factory Entrance":Region("Deep Factory Entrance", world.player, world.multiworld),
-            "Desolation Cell":      Region("Desolation Cell", world.player, world.multiworld),
-            "Doom Jazz's Yacht":    Region("Doom Jazz's Yacht", world.player, world.multiworld),
-            "Gardens":              Region("Gardens", world.player, world.multiworld),
-            "Idle Lands":           Region("Idle Lands", world.player, world.multiworld),
-            "K. HX's Workshop":     Region("K. HX's Workshop", world.player, world.multiworld),
-            "Marshal Barracks":     Region("Marshal Barracks", world.player, world.multiworld),
-            "Mountain Gorge":       Region("Mountain Gorge", world.player, world.multiworld),
-            "Opulent Ziggurat":     Region("Opulent Ziggurat", world.player, world.multiworld),
-            "Overworld":            Region("Overworld", world.player, world.multiworld),
-            "Paradise Gates":       Region("Paradise Gates", world.player, world.multiworld),
-            "Pyramid":              Region("Pyramid", world.player, world.multiworld),
-            "Reality Folding Drive":Region("Reality Folding Drive", world.player, world.multiworld),
-            "Secret Corridor":      Region("Secret Corridor", world.player, world.multiworld),
-            "Syndicate Apartments": Region("Syndicate Apartments", world.player, world.multiworld),
-            "Syndicate Graveyard":  Region("Syndicate Graveyard", world.player, world.multiworld),
-            "Syndicate HQ":         Region("Syndicate HQ", world.player, world.multiworld),
-            "Tunnel":               Region("Tunnel", world.player, world.multiworld),
-        }
+        "Menu": Region("Menu", world.player, world.multiworld),
+        "Agri Fields": Region("Agri Fields", world.player, world.multiworld),
+        "Beach": Region("Beach", world.player, world.multiworld),
+        "Citizen Apartments": Region("Citizen Apartments", world.player, world.multiworld),
+        "Citizen Housing": Region("Citizen Housing", world.player, world.multiworld),
+        "Council Building": Region("Council Building", world.player, world.multiworld),
+        "Court House": Region("Court House", world.player, world.multiworld),
+        "Danchi": Region("Danchi", world.player, world.multiworld),
+        "Dead Zone": Region("Dead Zone", world.player, world.multiworld),
+        "Dead Zone Tunnel": Region("Dead Zone Tunnel", world.player, world.multiworld),
+        "Deep Factory Entrance": Region("Deep Factory Entrance", world.player, world.multiworld),
+        "Desolation Cell": Region("Desolation Cell", world.player, world.multiworld),
+        "Doom Jazz's Yacht": Region("Doom Jazz's Yacht", world.player, world.multiworld),
+        "Gardens": Region("Gardens", world.player, world.multiworld),
+        "Idle Lands": Region("Idle Lands", world.player, world.multiworld),
+        "K. HX's Workshop": Region("K. HX's Workshop", world.player, world.multiworld),
+        "Marshal Barracks": Region("Marshal Barracks", world.player, world.multiworld),
+        "Mountain Gorge": Region("Mountain Gorge", world.player, world.multiworld),
+        "Mountain Gorge Tunnel": Region("Mountain Gorge Tunnel", world.player, world.multiworld),
+        "Opulent Ziggurat": Region("Opulent Ziggurat", world.player, world.multiworld),
+        "Paradise Gates": Region("Paradise Gates", world.player, world.multiworld),
+        "Pyramid": Region("Pyramid", world.player, world.multiworld),
+        "Reality Folding Drive": Region("Reality Folding Drive", world.player, world.multiworld),
+        "Secret Bunker": Region("Secret Bunker", world.player, world.multiworld),
+        "Secret Corridor": Region("Secret Corridor", world.player, world.multiworld),
+        "Space": Region("Space", world.player, world.multiworld),
+        "Syndicate Apartments": Region("Syndicate Apartments", world.player, world.multiworld),
+        "Syndicate Graveyard": Region("Syndicate Graveyard", world.player, world.multiworld),
+        "Syndicate HQ": Region("Syndicate HQ", world.player, world.multiworld),
+    }
 
-    connect(world.player, "menu-to-IL", regions["Menu"], regions["Idle Lands"])
+    world.create_entrance(regions["Menu"], regions["Idle Lands"], rule=None)
 
-    # Agri Fields
-    key_item_name = KEY_ID_TO_NAME[KEY_AF]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-AF", regions["Overworld"], regions["Agri Fields"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-AF", regions["Overworld"], regions["Agri Fields"])
-    connect(world.player, "AF-to-O", regions["Agri Fields"], regions["Overworld"])
+    # From 'Beach'
+    world.create_entrance(
+        regions["Beach"],
+        regions["Agri Fields"],
+        rule=(
+            Has("Farming Supplies (unlock the Agri Fields area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Beach"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Beach"],
+        regions["Danchi"],
+        rule=(
+            Has("Fishing Rod (unlock the Danchi area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Beach
-    key_item_name = KEY_ID_TO_NAME[KEY_B]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-B", regions["Overworld"], regions["Beach"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-B", regions["Overworld"], regions["Beach"])
-    connect(world.player, "B-to-O", regions["Beach"], regions["Overworld"])
+    # From 'Citizen Apartments'
+    world.create_entrance(
+        regions["Citizen Apartments"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Citizen Apartments"],
+        regions["Danchi"],
+        rule=(
+            Has("Fishing Rod (unlock the Danchi area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Citizen Apartments"],
+        regions["Desolation Cell"],
+        rule=(
+            Has("Prison Pass (unlock the Desolation Cell area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & (Has("Starlight Upgrade: Goat")),
+    )
+    world.create_entrance(
+        regions["Citizen Apartments"],
+        regions["Gardens"],
+        rule=(
+            Has("Gardening Supplies (unlock the Gardens area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Citizen Apartments"],
+        regions["Syndicate Apartments"],
+        rule=(
+            Has("Master Key (unlock the Syndicate Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Citizen Apartments
-    key_item_name = KEY_ID_TO_NAME[KEY_CA]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-CA", regions["Overworld"], regions["Citizen Apartments"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-CA", regions["Overworld"], regions["Citizen Apartments"])
-    connect(world.player, "CA-to-O", regions["Citizen Apartments"], regions["Overworld"])
+    # From 'Citizen Housing'
+    world.create_entrance(
+        regions["Citizen Housing"],
+        regions["Beach"],
+        rule=(
+            Has("Beach Towel (unlock the Beach area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Citizen Housing"],
+        regions["Danchi"],
+        rule=(
+            Has("Fishing Rod (unlock the Danchi area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Citizen Housing"],
+        regions["Citizen Apartments"],
+        rule=(
+            Has("Apartement Key (unlock the Citizen Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Citizen Housing"],
+        regions["Mountain Gorge"],
+        rule=(
+            Has("Goat, no not that goat (unlock the Mountain Gorge area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Citizen Housing"],
+        regions["Mountain Gorge Tunnel"],
+        rule=Has("Starlight Upgrade: Cosmos"),
+    )
+    world.create_entrance(
+        regions["Citizen Housing"],
+        regions["Dead Zone"],
+        rule=(
+            Has("Gas Mask (unlock the Dead Zone area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("Starlight Upgrade: Pyramids")
+        & Has("Starlight Upgrade: Cosmos"),
+    )
+    world.create_entrance(
+        regions["Citizen Housing"],
+        regions["Dead Zone Tunnel"],
+        rule=(Has("LLD Upgrade: Double Jump") | Has("LLD Upgrade: Air Dash"))
+        | (Has("Glitched Logic")),
+    )
 
-    # Citizen Housing
-    key_item_name = KEY_ID_TO_NAME[KEY_CH]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-CH", regions["Overworld"], regions["Citizen Housing"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-CH", regions["Overworld"], regions["Citizen Housing"])
-    connect(world.player, "CH-to-O", regions["Citizen Housing"], regions["Overworld"])
+    # From 'Council Building'
+    world.create_entrance(
+        regions["Council Building"],
+        regions["Doom Jazz's Yacht"],
+        rule=(
+            Has("Yacht License (unlock the Doom Jazz's Yacht area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Council Building"],
+        regions["Gardens"],
+        rule=(
+            Has("Gardening Supplies (unlock the Gardens area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Council Building"],
+        regions["Space"],
+        rule=(Has("Space Helmet")),
+    )
+    world.create_entrance(
+        regions["Council Building"],
+        regions["Syndicate HQ"],
+        rule=(
+            Has("Control Room Access (unlock the Syndicate HQ area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Council Building
-    key_item_name = KEY_ID_TO_NAME[KEY_CB]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-CB", regions["Overworld"], regions["Council Building"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-CB", regions["Overworld"], regions["Council Building"])
-    connect(world.player, "CB-to-O", regions["Council Building"], regions["Overworld"])
+    # From 'Court House'
+    world.create_entrance(
+        regions["Court House"],
+        regions["Deep Factory Entrance"],
+        rule=(
+            Has("Employee Card (unlock the Deep Factory Entrance area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Court House"],
+        regions["Mountain Gorge"],
+        rule=(
+            Has("Goat, no not that goat (unlock the Mountain Gorge area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Court House"],
+        regions["Marshal Barracks"],
+        rule=(
+            Has("Ensignia (unlock the Marshal Barracks area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Court House"],
+        regions["Syndicate HQ"],
+        rule=(
+            Has("Control Room Access (unlock the Syndicate HQ area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Court House"],
+        regions["Doom Jazz's Yacht"],
+        rule=(
+            Has("Yacht License (unlock the Doom Jazz's Yacht area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("Glitched Logic"),
+    )
 
-    # Court House
-    key_item_name = KEY_ID_TO_NAME[KEY_CHC]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-CHC", regions["Overworld"], regions["Court House"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-CHC", regions["Overworld"], regions["Court House"])
-    connect(world.player, "CHC-to-O", regions["Court House"], regions["Overworld"])
+    # From 'Danchi'
+    world.create_entrance(
+        regions["Danchi"],
+        regions["Beach"],
+        rule=(
+            Has("Beach Towel (unlock the Beach area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Danchi"],
+        regions["Citizen Apartments"],
+        rule=(
+            Has("Apartement Key (unlock the Citizen Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Danchi"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Danchi
-    key_item_name = KEY_ID_TO_NAME[KEY_D]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-D", regions["Overworld"], regions["Danchi"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-D", regions["Overworld"], regions["Danchi"])
-    connect(world.player, "D-to-O", regions["Danchi"], regions["Overworld"])
+    # From 'Dead Zone'
+    world.create_entrance(
+        regions["Dead Zone"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Dead Zone"],
+        regions["Dead Zone Tunnel"],
+        rule=None,
+    )
 
-    # Dead Zone
-    key_item_name = KEY_ID_TO_NAME[KEY_DZ]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-DZ", regions["Overworld"], regions["Dead Zone"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-DZ", regions["Overworld"], regions["Dead Zone"])
-    connect(world.player, "DZ-to-O", regions["Dead Zone"], regions["Overworld"])
-    
-    # Deep Factory Entrance
-    key_item_name = KEY_ID_TO_NAME[KEY_DFE]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-DFE", regions["Overworld"], regions["Deep Factory Entrance"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-DFE", regions["Overworld"], regions["Deep Factory Entrance"])
-    connect(world.player, "DFE-to-O", regions["Deep Factory Entrance"], regions["Overworld"])
-    
-    # Desolation Cell
-    key_item_name = KEY_ID_TO_NAME[KEY_DC]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-DC", regions["Overworld"], regions["Desolation Cell"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-DC", regions["Overworld"], regions["Desolation Cell"])
-    connect(world.player, "DC-to-O", regions["Desolation Cell"], regions["Overworld"])
-    
-    # Doom Jazz's Yacht
-    key_item_name = KEY_ID_TO_NAME[KEY_DJY]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-DJY", regions["Overworld"], regions["Doom Jazz's Yacht"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-DJY", regions["Overworld"], regions["Doom Jazz's Yacht"])
-    connect(world.player, "DJY-to-O", regions["Doom Jazz's Yacht"], regions["Overworld"])
-    
-    # Gardens
-    key_item_name = KEY_ID_TO_NAME[KEY_G]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-G", regions["Overworld"], regions["Gardens"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-G", regions["Overworld"], regions["Gardens"])
-    connect(world.player, "G-to-O", regions["Gardens"], regions["Overworld"])
+    # From 'Dead Zone Tunnel'
+    world.create_entrance(
+        regions["Dead Zone Tunnel"],
+        regions["Dead Zone"],
+        rule=(
+            Has("Gas Mask (unlock the Dead Zone area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Dead Zone Tunnel"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("Starlight Upgrade: Pyramids")
+        & Has("Starlight Upgrade: Cosmos"),
+    )
 
-    # Idle Lands
-    key_item_name = UPGRADE_ID_TO_NAME[SU_GOAT]
-    connect(world.player, "IL-to-O", regions["Idle Lands"], regions["Overworld"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    connect(world.player, "O-to-IL", regions["Overworld"], regions["Idle Lands"])
+    # From 'Deep Factory Entrance'
+    world.create_entrance(
+        regions["Deep Factory Entrance"],
+        regions["Court House"],
+        rule=(
+            Has("Letter of Jury Duty (unlock the Court House area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("LLD Upgrade: Air Dash"),
+    )
+    world.create_entrance(
+        regions["Deep Factory Entrance"],
+        regions["Mountain Gorge"],
+        rule=(
+            Has("Goat, no not that goat (unlock the Mountain Gorge area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Deep Factory Entrance"],
+        regions["Reality Folding Drive"],
+        rule=(
+            Has("Hard Hat (unlock the Reality Folding Drive area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Deep Factory Entrance"],
+        regions["Doom Jazz's Yacht"],
+        rule=(
+            Has("Yacht License (unlock the Doom Jazz's Yacht area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & (
+            Has("Glitched Logic") | (Has("LLD Upgrade: Double Jump") & Has("LLD Upgrade: Air Dash"))
+        ),
+    )
 
-    # K. HX's Workshop
-    key_item_name = KEY_ID_TO_NAME[KEY_KHX]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-KHX", regions["Overworld"], regions["K. HX's Workshop"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-KHX", regions["Overworld"], regions["K. HX's Workshop"])
-    connect(world.player, "KHX-to-O", regions["K. HX's Workshop"], regions["Overworld"])
+    # From 'Desolation Cell'
+    world.create_entrance(
+        regions["Desolation Cell"],
+        regions["Citizen Apartments"],
+        rule=(
+            Has("Apartement Key (unlock the Citizen Apartments area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("Starlight Upgrade: Goat"),
+    )
 
-    # Marshal Barracks
-    key_item_name = KEY_ID_TO_NAME[KEY_MB]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-MB", regions["Overworld"], regions["Marshal Barracks"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-MB", regions["Overworld"], regions["Marshal Barracks"])
-    connect(world.player, "MB-to-O", regions["Marshal Barracks"], regions["Overworld"])
+    # From 'Doom Jazz's Yacht'
+    world.create_entrance(
+        regions["Doom Jazz's Yacht"],
+        regions["Pyramid"],
+        rule=(
+            Has("Jetsky (unlock the Pyramid area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Doom Jazz's Yacht"],
+        regions["Syndicate HQ"],
+        rule=(
+            Has("Control Room Access (unlock the Syndicate HQ area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Doom Jazz's Yacht"],
+        regions["Deep Factory Entrance"],
+        rule=(
+            Has("Employee Card (unlock the Deep Factory Entrance area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("LLD Upgrade: Double Jump")
+        & Has("LLD Upgrade: Air Dash"),
+    )
 
-    
-    # Mountain Gorge
-    key_item_name = KEY_ID_TO_NAME[KEY_MG]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-MG", regions["Overworld"], regions["Mountain Gorge"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-MG", regions["Overworld"], regions["Mountain Gorge"])
-    connect(world.player, "MG-to-O", regions["Mountain Gorge"], regions["Overworld"])
+    # From 'Gardens'
+    world.create_entrance(
+        regions["Gardens"],
+        regions["Syndicate HQ"],
+        rule=(
+            Has("Control Room Access (unlock the Syndicate HQ area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Gardens"],
+        regions["Syndicate Apartments"],
+        rule=(
+            Has("Master Key (unlock the Syndicate Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Gardens"],
+        regions["Citizen Apartments"],
+        rule=(
+            Has("Apartement Key (unlock the Citizen Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Opulent Ziggurat
-    key_item_name = KEY_ID_TO_NAME[KEY_OZ]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-OZ", regions["Overworld"], regions["Opulent Ziggurat"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-OZ", regions["Overworld"], regions["Opulent Ziggurat"])
-    connect(world.player, "OZ-to-O", regions["Opulent Ziggurat"], regions["Overworld"])
+    # From 'Idle Lands'
+    world.create_entrance(
+        regions["Idle Lands"],
+        regions["Paradise Gates"],
+        rule=(
+            Has("The Great Key (unlock the Paradise Gates area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Paradise Gates
-    key_item_name = KEY_ID_TO_NAME[KEY_PG]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-PG", regions["Overworld"], regions["Paradise Gates"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-PG", regions["Overworld"], regions["Paradise Gates"])
-    connect(world.player, "PG-to-O", regions["Paradise Gates"], regions["Overworld"])
+    # From 'K. HX's Workshop'
+    world.create_entrance(
+        regions["K. HX's Workshop"],
+        regions["Mountain Gorge"],
+        rule=(
+            Has("Goat, no not that goat (unlock the Mountain Gorge area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["K. HX's Workshop"],
+        regions["Agri Fields"],
+        rule=(
+            Has("Farming Supplies (unlock the Agri Fields area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["K. HX's Workshop"],
+        regions["Beach"],
+        rule=(
+            Has("Beach Towel (unlock the Beach area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Pyramid
-    key_item_name = KEY_ID_TO_NAME[KEY_P]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-P", regions["Overworld"], regions["Pyramid"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-P", regions["Overworld"], regions["Pyramid"])
-    connect(world.player, "P-to-O", regions["Pyramid"], regions["Overworld"])
+    # From 'Marshal Barracks'
+    world.create_entrance(
+        regions["Marshal Barracks"],
+        regions["Mountain Gorge"],
+        rule=(
+            Has("Goat, no not that goat (unlock the Mountain Gorge area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Marshal Barracks"],
+        regions["Court House"],
+        rule=(
+            Has("Letter of Jury Duty (unlock the Court House area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Marshal Barracks"],
+        regions["Syndicate HQ"],
+        rule=(
+            Has("Control Room Access (unlock the Syndicate HQ area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Marshal Barracks"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Marshal Barracks"],
+        regions["Citizen Apartments"],
+        rule=(
+            Has("Apartement Key (unlock the Citizen Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Marshal Barracks"],
+        regions["Syndicate Apartments"],
+        rule=(
+            Has("Master Key (unlock the Syndicate Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Reality Folding Drive
-    key_item_name = KEY_ID_TO_NAME[KEY_RFD]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-RFD", regions["Overworld"], regions["Reality Folding Drive"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-RFD", regions["Overworld"], regions["Reality Folding Drive"])
-    connect(world.player, "RFD-to-O", regions["Reality Folding Drive"], regions["Overworld"])
+    # From 'Mountain Gorge'
+    world.create_entrance(
+        regions["Mountain Gorge"],
+        regions["Court House"],
+        rule=(
+            Has("Letter of Jury Duty (unlock the Court House area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Mountain Gorge"],
+        regions["Deep Factory Entrance"],
+        rule=(
+            Has("Employee Card (unlock the Deep Factory Entrance area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Mountain Gorge"],
+        regions["Opulent Ziggurat"],
+        rule=(
+            Has("Holy Scriptures (unlock the Opulent Ziggurat area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Mountain Gorge"],
+        regions["K. HX's Workshop"],
+        rule=(
+            Has("HX's Spare Keys (unlock the K. HX's Workshop area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Mountain Gorge"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Secret Corridor
-    key_item_name = "Pile Bunker Gauntlets"
-    connect(world.player, "O-to-SC", regions["Overworld"], regions["Secret Corridor"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    connect(world.player, "SC-to-O", regions["Secret Corridor"], regions["Overworld"])
-    
-    # Syndicate Apartments
-    key_item_name = KEY_ID_TO_NAME[KEY_SA]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-SA", regions["Overworld"], regions["Syndicate Apartments"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-SA", regions["Overworld"], regions["Syndicate Apartments"])
-    connect(world.player, "SA-to-O", regions["Syndicate Apartments"], regions["Overworld"])
+    # From 'Mountain Gorge Tunnel'
+    world.create_entrance(
+        regions["Mountain Gorge Tunnel"],
+        regions["Citizen Housing"],
+        rule=(
+            Has("House Key (unlock the Citizen Housing area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("Starlight Upgrade: Cosmos"),
+    )
+    world.create_entrance(
+        regions["Mountain Gorge Tunnel"],
+        regions["Reality Folding Drive"],
+        rule=(
+            Has("Hard Hat (unlock the Reality Folding Drive area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("Starlight Upgrade: Cosmos"),
+    )
 
-    # Syndicate Graveyard
-    key_item_name = KEY_ID_TO_NAME[KEY_SG]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-SG", regions["Overworld"], regions["Syndicate Graveyard"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-SG", regions["Overworld"], regions["Syndicate Graveyard"])
-    connect(world.player, "SG-to-O", regions["Syndicate Graveyard"], regions["Overworld"])
+    # From 'Opulent Ziggurat'
+    world.create_entrance(
+        regions["Opulent Ziggurat"],
+        regions["Mountain Gorge"],
+        rule=(
+            Has("Goat, no not that goat (unlock the Mountain Gorge area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Opulent Ziggurat"],
+        regions["Dead Zone"],
+        rule=(
+            Has("Gas Mask (unlock the Dead Zone area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Opulent Ziggurat"],
+        regions["Syndicate Graveyard"],
+        rule=(
+            Has("Syndicate Tear (unlock the Syndicate Graveyard area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Syndicate HQ
-    key_item_name = KEY_ID_TO_NAME[KEY_SHQ]
-    if options.enable_mapping_requirements:
-        connect(world.player, "O-to-SHQ", regions["Overworld"], regions["Syndicate HQ"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    else:
-        connect(world.player, "O-to-SHQ", regions["Overworld"], regions["Syndicate HQ"])
-    connect(world.player, "SHQ-to-O", regions["Syndicate HQ"], regions["Overworld"])
+    # From 'Paradise Gates'
+    world.create_entrance(
+        regions["Paradise Gates"],
+        regions["Court House"],
+        rule=(
+            Has("Letter of Jury Duty (unlock the Court House area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
-    # Tunnel
-    key_item_name = UPGRADE_ID_TO_NAME[SU_COSMOS]
-    connect(world.player, "O-to-T", regions["Overworld"], regions["Tunnel"],
-            lambda state, ki=key_item_name: state.has(ki, world.player))
-    connect(world.player, "T-to-O", regions["Tunnel"], regions["Overworld"])
+    # From 'Pyramid'
+    world.create_entrance(
+        regions["Pyramid"],
+        regions["Doom Jazz's Yacht"],
+        rule=(
+            Has("Yacht License (unlock the Doom Jazz's Yacht area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+
+    # From 'Reality Folding Drive'
+    world.create_entrance(
+        regions["Reality Folding Drive"],
+        regions["Mountain Gorge Tunnel"],
+        rule=Has("Starlight Upgrade: Cosmos"),
+    )
+    world.create_entrance(
+        regions["Reality Folding Drive"],
+        regions["Agri Fields"],
+        rule=(
+            Has("Farming Supplies (unlock the Agri Fields area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Reality Folding Drive"],
+        regions["Deep Factory Entrance"],
+        rule=(
+            Has("Employee Card (unlock the Deep Factory Entrance area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+
+    # From 'Secret Bunker'
+    world.create_entrance(
+        regions["Secret Bunker"],
+        regions["Syndicate Graveyard"],
+        rule=(
+            Has("Syndicate Tear (unlock the Syndicate Graveyard area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Secret Bunker"],
+        regions["Secret Corridor"],
+        rule=Has("Corridor Key"),
+    )
+
+    # From 'Secret Corridor'
+    world.create_entrance(
+        regions["Secret Corridor"],
+        regions["Secret Bunker"],
+        rule=Has("Corridor Key"),
+    )
+    world.create_entrance(
+        regions["Secret Corridor"],
+        regions["Council Building"],
+        rule=(
+            Has("Syndicate Pamphlet (unlock the Council Building area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Secret Corridor"],
+        regions["Syndicate Apartments"],
+        rule=(
+            Has("Master Key (unlock the Syndicate Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+
+    # From 'Space'
+    world.create_entrance(
+        regions["Space"],
+        regions["Council Building"],
+        rule=(
+            Has("Syndicate Pamphlet (unlock the Council Building area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+
+    # From 'Syndicate Apartments'
+    world.create_entrance(
+        regions["Syndicate Apartments"],
+        regions["Gardens"],
+        rule=(
+            Has("Gardening Supplies (unlock the Gardens area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Syndicate Apartments"],
+        regions["Citizen Apartments"],
+        rule=(
+            Has("Apartement Key (unlock the Citizen Apartments area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+
+    # From 'Syndicate Graveyard'
+    world.create_entrance(
+        regions["Syndicate Graveyard"],
+        regions["Opulent Ziggurat"],
+        rule=(
+            Has("Holy Scriptures (unlock the Opulent Ziggurat area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Syndicate Graveyard"],
+        regions["Secret Bunker"],
+        rule=Has("Pile Bunker Gauntlets"),
+    )
+
+    # From 'Syndicate HQ'
+    world.create_entrance(
+        regions["Syndicate HQ"],
+        regions["Doom Jazz's Yacht"],
+        rule=(
+            Has("Yacht License (unlock the Doom Jazz's Yacht area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Syndicate HQ"],
+        regions["Council Building"],
+        rule=(
+            Has("Syndicate Pamphlet (unlock the Council Building area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Syndicate HQ"],
+        regions["Gardens"],
+        rule=(
+            Has("Gardening Supplies (unlock the Gardens area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Syndicate HQ"],
+        regions["Syndicate Apartments"],
+        rule=(
+            Has("Master Key (unlock the Syndicate Apartments area)")
+            if world.options.enable_mapping_requirements
+            else True_()
+        )
+        & Has("LLD Upgrade: Air Dash")
+        & Has("Glitched Logic"),
+    )
+    world.create_entrance(
+        regions["Syndicate HQ"],
+        regions["Marshal Barracks"],
+        rule=(
+            Has("Ensignia (unlock the Marshal Barracks area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
+    world.create_entrance(
+        regions["Syndicate HQ"],
+        regions["Court House"],
+        rule=(
+            Has("Letter of Jury Duty (unlock the Court House area)")
+            if world.options.enable_mapping_requirements
+            else None
+        ),
+    )
 
     return regions
-
-
-def connect(player: int, name: str, source_region: Region, target_region: Region, rule: Optional[Callable] = None):
-    connection = Entrance(player, name, source_region)
-
-    if rule is not None:
-        connection.access_rule = rule
-
-    source_region.exits.append(connection)
-    connection.connect(target_region)
-
-    return connection
