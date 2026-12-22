@@ -32,7 +32,7 @@ KEY_ITEMS = [
     ),
     ItemData(
         id=303,
-        name="Appartement Key (unlock the Citizen Apartments area)",
+        name="Apartement Key (unlock the Citizen Apartments area)",
         enabled_if=lambda options: options.enable_mapping_requirements,
     ),
     ItemData(
