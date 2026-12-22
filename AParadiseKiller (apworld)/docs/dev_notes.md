@@ -1,7 +1,7 @@
 # General build information
 | **Package**    | **Version** | **Metadata**         |
 |----------------|-------------|----------------------|
-| UE4SS          | V3.0.1      |                      |
+| UE4SS          | V4.0.0      |                      |
 | lua-apclientpp | V0.6.6      | lua54-clang64-static |
 
 
@@ -60,7 +60,6 @@
 # Internal area names
 | **Area name**         | **Internal area name**                      |
 |-----------------------|---------------------------------------------|
-| Idle Lands            | WorldAreaVolume_IdleLands                   |
 | Agri Fields           | WorldAreaVolume_Farm                        |
 | Beach                 | WorldAreaVolume_Beach_DanchiSide            |
 |                       | WorldAreaVolume_Beach_Main                  |
@@ -80,10 +79,12 @@
 |                       | WorldAreaVolume_DEadZone_Airlock            |
 |                       | WorldAreaVolume_DeadZone_AirLock_Secondary  |
 |                       | WorldAreaVolume_DeadZone_Roof               |
+| Dead Zone Tunnel      | WorldAreaVolume_SamsTunnel                  |
 | Deep Factory Entrance | WorldAreaVolume_Factory                     |
 | Desolation Cell       | WorldAreaVolume_Prison                      |
 | Doom Jazz's Yacht     | WorldAreaVolume_DoomJazz                    |
 | Gardens               | WorldAreaVolume_Gardens_Main                |
+| Idle Lands            | WorldAreaVolume_IdleLands                   |
 | K. HX's Workshop      | WorldAreaVolume_KHX                         |
 | Marshal Barracks      | WorldAreaVolume_Barracks                    |
 | Mountain Gorge        | WorldAreaVolume_MountainGorge               |
@@ -95,12 +96,10 @@
 | Reality Folding Drive | WorldAreaVolume_PowerStation                |
 | Secret Bunker         | WorldAreaVolume_Dainonigate                 |
 | Secret Corridor       | WorldAreaVolume_Corridors                   |
+| Space                 | WorldAreaVolume_Labyrinth                   |
 | Syndicate Apartments  | WorldAreaVolume_SyndicateApartments         |
 | Syndicate Graveyard   | WorldAreaVolume_Graveyard                   |
 | Syndicate HQ          | WorldAreaVolume_SyndicateHQ                 |
-| Tunnel                | WorldAreaVolume_SamsTunnel                  |
-| Mountain Tunnel       | WorldAreaVolume_MountainTunnel              |
-| Space                 | WorldAreaVolume_Labyrinth                   |
 
 
 
