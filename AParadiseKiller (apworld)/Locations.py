@@ -1,8 +1,8 @@
-from typing import Dict
+from typing import Dict, Callable
 
 from BaseClasses import Location, Region
 from ..AutoWorld import World
-from ..generic.Rules import add_rule
+from ..generic.Rules import add_rule, set_rule
 
 from . import ParadiseKillerOptions
 
@@ -11,97 +11,97 @@ from .ItemLists.Keys import *
 from .ItemLists.NebulaSodas import *
 from .ItemLists.Whiskys import *
 
-from .LocationLists.AgriFields import *
-from .LocationLists.Beach import *
-from .LocationLists.CitizenApartments import *
-from .LocationLists.CitizenHousing import *
-from .LocationLists.CouncilBuilding import *
-from .LocationLists.CourtHouse import *
-from .LocationLists.Danchi import *
-from .LocationLists.DeadZone import *
-from .LocationLists.DeepFactoryEntrance import *
-from .LocationLists.DesolationCell import *
-from .LocationLists.DoomJazzYacht import *
-from .LocationLists.Gardens import *
-from .LocationLists.IdleLands import *
-from .LocationLists.KHXWorkshop import *
-from .LocationLists.MarshalBarracks import *
-from .LocationLists.MountainGorge import *
-from .LocationLists.OpulentZiggurat import *
-from .LocationLists.Overworld import *
-from .LocationLists.ParadiseGates import *
-from .LocationLists.Pyramid import *
-from .LocationLists.RealityFoldingDrive import *
-from .LocationLists.SecretCorridor import *
-from .LocationLists.SyndicateApartments import *
-from .LocationLists.SyndicateGraveyard import *
-from .LocationLists.SyndicateHQ import *
-from .LocationLists.Tunnel import *
+from .LocationLists import (
+    AgriFields,
+    Beach,
+    CitizenApartments,
+    CitizenHousing,
+    CouncilBuilding,
+    CourtHouse,
+    Danchi,
+    DeadZone,
+    DeepFactoryEntrance,
+    DesolationCell,
+    DoomJazzYacht,
+    Gardens,
+    IdleLands,
+    KHXWorkshop,
+    MarshalBarracks,
+    MountainGorge,
+    MountainGorgeTunnel,
+    OpulentZiggurat,
+    ParadiseGates,
+    Pyramid,
+    RealityFoldingDrive,
+    SecretBunker,
+    SyndicateApartments,
+    SyndicateGraveyard,
+    SyndicateHQ,
+)
+
+from rule_builder.rules import Has, True_, Rule
+
 
 class ParadiseKillerLocation(Location):
     game: str = "Paradise Killer"
+
     def __init__(self, player, location_name, location_id, region):
         super().__init__(player, location_name, location_id, region)
 
+
 def get_location_dict():
-    return {
-        loc.name: loc.id
-        for loc in get_all_locations()
-    }
+    return {loc.name: loc.id for loc in get_all_locations()}
+
 
 def create_locations(world: World, regions: Dict[str, Region], options: ParadiseKillerOptions):
     for loc_data in get_enabled_locations(options):
         region = regions[loc_data.region]
-        loc = ParadiseKillerLocation(
-            world.player,
-            loc_data.name,
-            loc_data.id,
-            region
-        )
-        
-        if loc_data.rule:
-            add_rule(
-                loc,
-                lambda state, rule=loc_data.rule: rule(state, options, world.player)
-            )
-        
+        loc = ParadiseKillerLocation(world.player, loc_data.name, loc_data.id, region)
+
+        if loc_data.rule is not None:
+            world.set_rule(loc, loc_data.rule)
+            
         region.locations.append(loc)
 
-def get_enabled_settings(options):
-    return {name for name, value in vars(options).items() if value is True}
 
 def get_enabled_locations(options):
-    return [
-        loc for loc in get_all_locations()
-        if loc.enabled_if is None or loc.enabled_if(options)
-    ]
+    return [loc for loc in get_all_locations() if loc.enabled_if is None or loc.enabled_if(options)]
+
 
 def get_all_locations():
     ALL_LOCATIONS = (
-        AF_LOCATIONS
-        + IL_LOCATIONS
-        + DZ_LOCATIONS
-        + B_LOCATIONS
-        + CA_LOCATIONS
-        + CH_LOCATIONS
-        + CB_LOCATIONS
-        + CHC_LOCATIONS
-        + D_LOCATIONS
-        + DFE_LOCATIONS
-        + DC_LOCATIONS
-        + DJY_LOCATIONS
-        + G_LOCATIONS
-        + KHX_LOCATIONS
-        + MB_LOCATIONS
-        + MG_LOCATIONS
-        + OZ_LOCATIONS
-        + PG_LOCATIONS
-        + P_LOCATIONS
-        + RFD_LOCATIONS
-        + SC_LOCATIONS
-        + SA_LOCATIONS
-        + SG_LOCATIONS
-        + SHQ_LOCATIONS
-        + T_LOCATIONS
+        AgriFields.AF_LOCATIONS
+        + IdleLands.IL_LOCATIONS
+        + DeadZone.DZ_LOCATIONS
+        + Beach.B_LOCATIONS
+        + CitizenApartments.CA_LOCATIONS
+        + CitizenHousing.CH_LOCATIONS
+        + CouncilBuilding.CB_LOCATIONS
+        + CourtHouse.CHC_LOCATIONS
+        + Danchi.D_LOCATIONS
+        + DeepFactoryEntrance.DFE_LOCATIONS
+        + DesolationCell.DC_LOCATIONS
+        + DoomJazzYacht.DJY_LOCATIONS
+        + Gardens.G_LOCATIONS
+        + KHXWorkshop.KHX_LOCATIONS
+        + MarshalBarracks.MB_LOCATIONS
+        + MountainGorge.MG_LOCATIONS
+        + MountainGorgeTunnel.MGT_LOCATIONS
+        + OpulentZiggurat.OZ_LOCATIONS
+        + ParadiseGates.PG_LOCATIONS
+        + Pyramid.P_LOCATIONS
+        + RealityFoldingDrive.RFD_LOCATIONS
+        + SecretBunker.SB_LOCATIONS
+        + SyndicateApartments.SA_LOCATIONS
+        + SyndicateGraveyard.SG_LOCATIONS
+        + SyndicateHQ.SHQ_LOCATIONS
     )
+
+    if True:
+        print('["location_id_to_ingame_name"] = {')
+        for loc in ALL_LOCATIONS:
+            if loc.loc_type == "item":
+                print(f'    [{loc.id}] = "{loc.ingame_name}"')
+        print('},')
+
     return ALL_LOCATIONS
