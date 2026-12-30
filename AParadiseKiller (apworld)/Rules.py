@@ -1,12 +1,12 @@
 from BaseClasses import MultiWorld, CollectionState
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, override
+from typing import TYPE_CHECKING, override, Callable
 
-from . import Items, ParadiseKillerOptions
+from .Options import ParadiseKillerOptions
 from ..generic.Rules import add_rule
 
-from rule_builder.rules import Rule
-
+from rule_builder.rules import Rule, Has, OptionFilter
+from .Options import *
 
 def set_rules(multiworld: MultiWorld, world, player: int, options: ParadiseKillerOptions):
     set_goal(multiworld, world, player, options)
@@ -16,16 +16,19 @@ def set_goal(multiworld: MultiWorld, world, player: int, options: ParadiseKiller
     match options.goal.value:
         case options.goal.option_lady_soda_dies:
             multiworld.completion_condition[player] = lambda state: (
-                state.count_group_unique("Nebula Soda Drinks", player) >= options.number_nebula_drinks.value
+                state.count_group_unique("Nebula Soda Drinks", player)
+                >= options.number_nebula_drinks.value
             )
         case options.goal.option_lady_whisky_dies:
             multiworld.completion_condition[player] = lambda state: (
-                state.count_group_unique("Whisky Bottles", player) >= options.number_whisky_bottles.value
+                state.count_group_unique("Whisky Bottles", player)
+                >= options.number_whisky_bottles.value
             )
         case options.goal.option_lady_love_dies:
-            multiworld.completion_condition[player] = lambda state: (
-                has_required_relationships(state, world, player)
+            multiworld.completion_condition[player] = lambda state: has_required_relationships(
+                state, world, player
             )
+
 
 def has_required_relationships(state, world, player):
     count = 0
@@ -49,9 +52,17 @@ def has_required_relationships(state, world, player):
     for item in relationship_items:
         if state.count(item, player) >= required_level:
             count += 1
-            
+
     return count >= required_count
 
+
+soda_license_rule = Has("Soda License (unlock ability to buy soda cans)") | OptionFilter(EnableSodaLicense, False)
+alcohol_license_rule = Has("Alcohol License (unlock ability to get whisky bottles)") | OptionFilter(EnableAlcoholLicense, False)
+demon_translator_rule = Has("Demon Translator (unlocks Shinji locations)") | OptionFilter(EnableDemonTranslator, False)
+
+
+# I am gonna be honest here, I do not know exactly what this piece of code does.
+# I adapted it from the Funi Racoon Game archipelago and it appears to be working :).
 @dataclass
 class GlitchedLogic(Rule["ParadiseKillerWorld"], game="Paradise Killer"):
     class Resolved(Rule.Resolved):
