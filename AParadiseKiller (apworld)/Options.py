@@ -84,11 +84,11 @@ class EnableStarlightSkins(DefaultOnToggle):
     """
     display_name = "Enable Starlight Skins"
 
-class EnableIslandMomentos(DefaultOnToggle):
+class EnableIslandMementos(DefaultOnToggle):
     """
     Enable Island Mementos as items and locations.
     """
-    display_name = "Enable Island Momentos"
+    display_name = "Enable Island Mementos"
 
 class EnableMusicTracks(DefaultOnToggle):
     """
@@ -177,13 +177,13 @@ class ParadiseKillerOptions(PerGameCommonOptions):
     enable_whisky_bottles:       EnableWhiskyBottles
     enable_shinji_locations:     EnableShinjiLocations
     enable_starlight_skins:      EnableStarlightSkins
-    enable_island_momentos:      EnableIslandMomentos
+    enable_island_mementos:      EnableIslandMementos
     enable_music_tracks:         EnableMusicTracks
     enable_shrines:              EnableShrines
     enable_recordings:           EnableRecordings
     enable_relationships:        EnableRelationships
     
-    enable_alcohol_license:      EnableSodaLicense
-    enable_soda_license:         EnableAlcoholLicense
+    enable_alcohol_license:      EnableAlcoholLicense
+    enable_soda_license:         EnableSodaLicense
     enable_demon_translator:     EnableDemonTranslator
     enable_mapping_requirements: EnableMappingRequirement
