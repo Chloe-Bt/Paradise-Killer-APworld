@@ -36,7 +36,7 @@ class ParadiseKillerWeb(WebWorld):
             Options.EnableWhiskyBottles,
             Options.EnableShinjiLocations,
             Options.EnableStarlightSkins,
-            Options.EnableIslandMomentos,
+            Options.EnableIslandMementos,
             Options.EnableMusicTracks,
             Options.EnableShrines,
             Options.EnableRecordings,
@@ -85,6 +85,10 @@ class ParadiseKillerWorld(World):
         regions = Regions.create_regions(self, self.options)
         Locations.create_locations(self, regions, self.options)
         self.multiworld.regions.extend(regions.values())
+    
+    def create_item(self, name: str) -> Item:
+        item_id = self.item_name_to_id[name]
+        return ParadiseKillerItem(name, ItemClass.progression, item_id, self.player)
 
     def create_items(self) -> None:
         Items.populate_item_pool(self, self.options)
@@ -104,7 +108,7 @@ class ParadiseKillerWorld(World):
                 "enable_whisky_bottles": self.options.enable_whisky_bottles.value,
                 "enable_shinji_locations": self.options.enable_shinji_locations.value,
                 "enable_starlight_skins": self.options.enable_starlight_skins.value,
-                "enable_island_momentos": self.options.enable_island_momentos.value,
+                "enable_island_mementos": self.options.enable_island_mementos.value,
                 "enable_music_tracks": self.options.enable_music_tracks.value,
                 "enable_shrines": self.options.enable_shrines.value,
                 "enable_recordings": self.options.enable_recordings.value,
