@@ -1,62 +1,59 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Idle Lands"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Idle Lands Locations
+IL_ID = count(100)
 IL_LOCATIONS = [
     LocationData(
-        id = 101,
-        name="Idle Lands: Shinji (bedroom)",
-        tags = {"Shinji"},
+        id=next(IL_ID),
+        name="Shinji (bedroom)",
+        loc_type="shinji",
     ),
     LocationData(
-        id = 102,
-        name="Idle Lands: Wistful Photo",
-        tags = {"Relic"},
+        id=next(IL_ID),
+        name="Wistful Photo",
+        ingame_name="Collectable_LDPhoto",
+        loc_type="item",
     ),
     LocationData(
-        id = 103,
-        name="Idle Lands: Dulled Perculator",
-        tags = {"Relic"},
+        id=next(IL_ID),
+        name="Dulled Perculator",
+        ingame_name="Collectable_Percolator",
+        loc_type="item",
     ),
     LocationData(
-        id = 104,
-        name="Idle Lands: Well-read Book",
-        tags = {"Relic"},
+        id=next(IL_ID),
+        name="Well-read Book",
+        ingame_name="Collectable_wellreadbook",
+        loc_type="item",
     ),
     LocationData(
-        id = 105,
-        name="Idle Lands: Starlight Upgrade (Goat)",
-        tags = {"Starlight Upgrade"},
+        id=next(IL_ID),
+        name="Starlight Upgrade (Goat)",
+        ingame_name="starlight",
+        loc_type="item",
     ),
 ]
 
-IL_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in IL_LOCATIONS
-}
-
-IL_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in IL_LOCATIONS
-}
+IL_ID_TO_NAME = {loc.id: loc.name for loc in IL_LOCATIONS}
+IL_NAME_TO_ID = {loc.name: loc.id for loc in IL_LOCATIONS}

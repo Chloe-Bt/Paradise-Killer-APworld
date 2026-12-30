@@ -1,53 +1,49 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Desolation Cell"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Desolation Cell Locations
+DC_ID = count(1100)
 DC_LOCATIONS = [
     LocationData(
-        id = 1101,
-        name = "Desolation Cell: Henry's Safe Key",
-        tags = {"Key Item"},
+        id=next(DC_ID),
+        name="Henry's Safe Key",
+        ingame_name="HenryPossession_SafeKeyItem",
+        loc_type="item",
     ),
     LocationData(
-        id = 1102,
-        name = "Desolation Cell: Chivalrous War",
-        tags = {"Relic"},
+        id=next(DC_ID),
+        name="Chivalrous War",
+        ingame_name="Collectable_Akiko_relic",
+        loc_type="item",
     ),
     LocationData(
-        id = 1103,
-        name = "Desolation Cell: Starlight Skin (Bridge to Nowhere)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(DC_ID),
+        name="Starlight Skin (Bridge to Nowhere)",
+        ingame_name="StarlightSkin_18",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
 ]
 
-DC_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in DC_LOCATIONS
-}
-
-DC_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in DC_LOCATIONS
-}
+DC_ID_TO_NAME = {loc.id: loc.name for loc in DC_LOCATIONS}
+DC_NAME_TO_ID = {loc.name: loc.id for loc in DC_LOCATIONS}

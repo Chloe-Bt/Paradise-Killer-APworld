@@ -1,183 +1,181 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Syndicate HQ"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Syndicate HQ Locations
+SHQ_ID = count(2600)
 SHQ_LOCATIONS = [
     LocationData(
-        id = 2601,
-        name = "Syndicate HQ: Island Sequence Momento 001",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(SHQ_ID),
+        name="Island Sequence 001 Memento",
+        ingame_name="Collectable_Island001",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 2602,
-        name = "Syndicate HQ: Island Sequence Momento 002",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(SHQ_ID),
+        name="Island Sequence 002 Memento",
+        ingame_name="Collectable_Island002",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 2603,
-        name = "Syndicate HQ: red crest 1/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 1",
+        ingame_name="Crest_SyndicateArea_01",
+        loc_type="item",
     ),
     LocationData(
-        id = 2604,
-        name = "Syndicate HQ: red crest 2/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 2",
+        ingame_name="Crest_SyndicateArea_02",
+        loc_type="item",
     ),
     LocationData(
-        id = 2605,
-        name = "Syndicate HQ: red crest 3/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 3",
+        ingame_name="Crest_SyndicateArea_03",
+        loc_type="item",
     ),
     LocationData(
-        id = 2606,
-        name = "Syndicate HQ: red crest 4/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 4",
+        ingame_name="Crest_SyndicateArea_04",
+        loc_type="item",
     ),
     LocationData(
-        id = 2607,
-        name = "Syndicate HQ: red crest 5/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 5",
+        ingame_name="Crest_SyndicateArea_05",
+        loc_type="item",
     ),
     LocationData(
-        id = 2608,
-        name = "Syndicate HQ: red crest 6/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 6",
+        ingame_name="Crest_SyndicateArea_06",
+        loc_type="item",
     ),
     LocationData(
-        id = 2609,
-        name = "Syndicate HQ: red crest 7/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 7",
+        ingame_name="Crest_SyndicateArea_07",
+        loc_type="item",
     ),
     LocationData(
-        id = 2610,
-        name = "Syndicate HQ: red crest 8/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 8",
+        ingame_name="Crest_SyndicateArea_08",
+        loc_type="item",
     ),
     LocationData(
-        id = 2611,
-        name = "Syndicate HQ: red crest 9/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 9",
+        ingame_name="Crest_SyndicateArea_09",
+        loc_type="item",
     ),
     LocationData(
-        id = 2612,
-        name = "Syndicate HQ: red crest 10/10",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="red crest 10",
+        ingame_name="Crest_SyndicateArea_10",
+        loc_type="item",
     ),
     LocationData(
-        id = 2613,
-        name = "Syndicate HQ: blue crest",
-        tags = {"Key Item"},
+        id=next(SHQ_ID),
+        name="blue crest (Syndicate HQ)",
+        ingame_name="SuburbCrest_03",
+        loc_type="item",
     ),
     LocationData(
-        id = 2614,
-        name = "Syndicate HQ: Radio Control Tower (Leaving)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
+        id=next(SHQ_ID),
+        name="Radio Control Tower (Leaving)",
+        ingame_name="SoundTrack_Leaving",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
     ),
     LocationData(
-        id = 2615,
-        name = "Syndicate HQ: Radio Control Tower (End of the World)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
+        id=next(SHQ_ID),
+        name="Radio Control Tower (End of the World)",
+        ingame_name="SoundTrack_EndOfTheWorld",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
     ),
     LocationData(
-        id = 2616,
-        name = "Syndicate HQ: Nebula Drink (Angel Ward)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
+        id=next(SHQ_ID),
+        name="Nebula Drink (Angel Ward)",
+        ingame_name="Collectable_Drink_AngelWard2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
     ),
     LocationData(
-        id = 2617,
-        name = "Syndicate HQ: Shinji (Along the eastern face)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(SHQ_ID),
+        name="Shinji (Along the eastern face)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 2618,
-        name = "Syndicate HQ: Shinji (Along the eastern face)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(SHQ_ID),
+        name="Shinji (Along the eastern face)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 2619,
-        name = "Syndicate HQ: Shinji (plaza)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(SHQ_ID),
+        name="Shinji (plaza)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 2620,
-        name = "Syndicate HQ: Carving (Damned Harmony)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
+        id=next(SHQ_ID),
+        name="Carving (Damned Harmony)",
+        ingame_name="Collectable_ShrineCarving_DamnedHarmony",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
     ),
     LocationData(
-        id = 2621,
-        name = "Syndicate HQ: Starlight Skin (Symbols of Day Break)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(SHQ_ID),
+        name="Starlight Skin (Symbols of Day Break)",
+        ingame_name="StarlightSkin_26",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
     LocationData(
-        id = 2622,
-        name = "Syndicate HQ: Starlight Skin (Idol Starlight)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(SHQ_ID),
+        name="Starlight Skin (Idol Starlight)",
+        ingame_name="StarlightSkin_04",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
     LocationData(
-        id = 2623,
-        name = "Syndicate HQ: Starlight Skin (Bear the Shiba)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(SHQ_ID),
+        name="Starlight Skin (Bear the Shiba)",
+        ingame_name="StarlightSkin_40",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
 ]
 
-SHQ_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in SHQ_LOCATIONS
-}
-
-SHQ_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in SHQ_LOCATIONS
-}
+SHQ_ID_TO_NAME = {loc.id: loc.name for loc in SHQ_LOCATIONS}
+SHQ_NAME_TO_ID = {loc.name: loc.id for loc in SHQ_LOCATIONS}

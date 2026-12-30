@@ -1,184 +1,162 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Agri Fields"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Agri Fields Locations
+AF_ID = count(200)
 AF_LOCATIONS = [
-    #Island Momentos
+    # Island Mementos
     LocationData(
-        id = 201,
-        name="Agri Fields: Island Sequence Momento 010",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(AF_ID),
+        name="Island Sequence 010 Memento",
+        ingame_name="Collectable_Island010",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
-
     # Key Items
     LocationData(
-        id = 202,
-        name="Agri Fields: Protest Letter",
-        tags = {"Key Item"},
+        id=next(AF_ID),
+        name="Protest Letter",
+        ingame_name="Ghost_Protests_Item",
+        loc_type="item",
     ),
     LocationData(
-        id = 203,
-        name="Agri Fields: Valve Handle 1",
-        tags = {"Key Item"},
+        id=next(AF_ID),
+        name="Valve Handle 1",
+        ingame_name="Switch_FarmWaterfallValve_01",
+        loc_type="crest",
     ),
     LocationData(
-        id = 204,
-        name="Agri Fields: Valve Handle 2",
-        tags = {"Key Item"},
+        id=next(AF_ID),
+        name="Valve Handle 2",
+        ingame_name="Switch_FarmWaterfallValve_02",
+        loc_type="crest",
     ),
     LocationData(
-        id = 205,
-        name="Agri Fields: Valve Handle 3",
-        tags = {"Key Item"},
+        id=next(AF_ID),
+        name="Valve Handle 3",
+        ingame_name="Switch_FarmWaterfallValve_03",
+        loc_type="crest",
     ),
-
     # Radio Control Tower
     LocationData(
-        id = 206,
-        name="Agri Fields: Radio Control Tower (Go! Go! Style)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
+        id=next(AF_ID),
+        name="Radio Control Tower (Go! Go! Style)",
+        ingame_name="NewGhost_GoGoStyle",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
     ),
-
     # Nebula Drink
     LocationData(
-        id = 207,
-        name="Agri Fields: Nebula Drink (Bizarre Lychee)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
+        id=next(AF_ID),
+        name="Nebula Drink (Bizarre Lychee)",
+        ingame_name="Collectable_Drink_BizzareLychee_2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
     ),
-
-    #Recording
+    # Recording
     LocationData(
-        id = 210,
-        name="Agri Fields: Recording 004",
-        enabled_if = lambda options: options.enable_recordings,
-        tags = {"Recording"},
+        id=next(AF_ID),
+        name="Recording 004",
+        ingame_name="Collectable_Transmission_004",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_recordings,
     ),
-
-    #Whisky Bottle
+    # Whisky Bottle
     LocationData(
-        id = 218,
-        name="Agri Fields: Whisky Bottle (Seven Spies Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
+        id=next(AF_ID),
+        name="Whisky Bottle (Seven Spies Whisky)",
+        ingame_name="Whisky_007",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule,
     ),
-
     # Quests
     LocationData(
-        id = 208,
-        name="Agri Fields: Watering the Agri Fields",
-        rule = lambda state, options, player: state.has("Valve Handle", player, 3),
-        tags = {"Quest"},
+        id=next(AF_ID),
+        name="Watering the Agri Fields",
+        loc_type="quest",
+        rule=Has("Valve Handle", 3),
     ),
     LocationData(
-        id = 209,
-        name="Agri Fields: Activate the Comms Tower",
-        rule = lambda state, options, player: (
-            state.has("Starlight Upgrade: Goat", player)
-            and state.has("Starlight Upgrade: Cosmos", player)
-        ),
-        tags = {"Quest"},
+        id=next(AF_ID),
+        name="Activate the Comms Tower",
+        loc_type="quest",
+        rule=Has("Starlight Upgrade: Goat") & Has("Starlight Upgrade: Cosmos"),
     ),
-    
     # Relics
     LocationData(
-        id = 211,
-        name="Agri Fields: Covetable Workers Reward",
-        tags = {"Relic"},
+        id=next(AF_ID),
+        name="Covetable Workers Reward",
+        loc_type="item",
+        ingame_name="Collectable_Footbath",
     ),
-
     LocationData(
-        id = 212,
-        name="Agri Fields: Proud Pin Badge",
-        tags = {"Relic"},
+        id=next(AF_ID),
+        name="Proud Pin Badge",
+        ingame_name="Collectable_PinBadge",
+        loc_type="item",
     ),
-
     # Shinji
     LocationData(
-        id = 213,
-        name="Agri Fields: Shinji (crop patch)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(AF_ID),
+        name="Shinji (crop patch)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 214,
-        name="Agri Fields: Shinji (comms tower)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(AF_ID),
+        name="Shinji (comms tower)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
-    
     # Starlight Skins
     LocationData(
-        id = 215,
-        name="Agri Fields: Starlight Skin (Loquacious Jellyfish)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(AF_ID),
+        name="Starlight Skin (Loquacious Jellyfish)",
+        ingame_name="StarlightSkin_21",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
     LocationData(
-        id = 216,
-        name="Agri Fields: Starlight Skin (Fortified Desert)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(AF_ID),
+        name="Starlight Skin (Forfeited Desert)",
+        ingame_name="Update_StarlightSkin_004",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
     LocationData(
-        id = 217,
-        name="Agri Fields: Starlight Skin (Wonderful Skyline)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(AF_ID),
+        name="Starlight Skin (Wonderful Skyline)",
+        ingame_name="StarlightSkin_10",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
 ]
 
-AF_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in AF_LOCATIONS
-}
-
-AF_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in AF_LOCATIONS
-}
+AF_ID_TO_NAME = {loc.id: loc.name for loc in AF_LOCATIONS}
+AF_NAME_TO_ID = {loc.name: loc.id for loc in AF_LOCATIONS}

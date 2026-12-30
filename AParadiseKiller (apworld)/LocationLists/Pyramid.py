@@ -1,47 +1,37 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Pyramid"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Pyramid Locations
+P_ID = count(2000)
 P_LOCATIONS = [
     LocationData(
-        id = 2001,
-        name = "Pyramid: Shinji",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(P_ID),
+        name="Shinji (on top of Pyramid)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
 ]
 
-P_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in P_LOCATIONS
-}
-
-P_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in P_LOCATIONS
-}
+P_ID_TO_NAME = {loc.id: loc.name for loc in P_LOCATIONS}
+P_NAME_TO_ID = {loc.name: loc.id for loc in P_LOCATIONS}

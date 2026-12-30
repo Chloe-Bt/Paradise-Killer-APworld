@@ -1,133 +1,111 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Mountain Gorge"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Mountain Gorge Locations
+MG_ID = count(1600)
 MG_LOCATIONS = [
     LocationData(
-        id = 1601,
-        name = "Mountain Gorge: Island Sequence Momento 013",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(MG_ID),
+        name="Island Sequence Memento 013",
+        ingame_name="Collectable_Island013",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 1602,
-        name = "Mountain Gorge: Island Sequence Momento 021",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(MG_ID),
+        name="Island Sequence Memento 021",
+        ingame_name="Collectable_Island021",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 1603,
-        name = "Mountain Gorge: Radio Control Tower (Midori Eyes)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
+        id=next(MG_ID),
+        name="Radio Control Tower (Midori Eyes)",
+        ingame_name="SoundTrack_MidoriEyes",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
     ),
     LocationData(
-        id = 1604,
-        name = "Mountain Gorge: Nebula Drink (Dead Moon)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
+        id=next(MG_ID),
+        name="Nebula Drink (Dead Moon)",
+        ingame_name="Collectable_Drink_DeadMoon_2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(MG_ID),
+        name="Recording 001",
+        ingame_name="Collectable_Transmission_001",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_recordings,
+    ),
+    LocationData(
+        id=next(MG_ID),
+        name="Recording 002",
+        ingame_name="Collectable_Transmission_002",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_recordings,
+    ),
+    LocationData(
+        id=next(MG_ID),
+        name="Shinji (large Silent Goat statue)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(MG_ID),
+        name="Shinji (Below Foot Bath)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(MG_ID),
+        name="Shinji (lower foundations)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(MG_ID),
+        name="Shinji (rocky cliffs overlooking path)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(MG_ID),
+        name="Whisky Bottle (Dead Man's Ambition Whisky)",
+        ingame_name="Whisky_002",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 1605,
-        name = "Mountain Gorge: Recording 001",
-        enabled_if = lambda options: options.enable_recordings,
-        tags = {"Recording"},
-    ),
-    LocationData(
-        id = 1606,
-        name = "Mountain Gorge: Recording 002",
-        enabled_if = lambda options: options.enable_recordings,
-        tags = {"Recording"},
-    ),
-    LocationData(
-        id = 1607,
-        name = "Mountain Gorge: Shinji (large Silent Goat statue)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 1608,
-        name = "Mountain Gorge: Shinji (Below Foot Bath)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 1609,
-        name = "Mountain Gorge: Shinji (lower foundations)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 1610,
-        name = "Mountain Gorge: Shinji (rocky cliffs overlooking path)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 1611,
-        name = "Mountain Gorge: Whisky Bottle (Dead Man's Ambitious Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule,
     ),
 ]
 
-MG_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in MG_LOCATIONS
-}
-
-MG_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in MG_LOCATIONS
-}
+MG_ID_TO_NAME = {loc.id: loc.name for loc in MG_LOCATIONS}
+MG_NAME_TO_ID = {loc.name: loc.id for loc in MG_LOCATIONS}

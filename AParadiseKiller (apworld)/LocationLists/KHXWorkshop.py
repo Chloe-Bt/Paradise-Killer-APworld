@@ -1,75 +1,62 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "K. HX's Workshop"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# K. HX's Workshop Locations
+KHX_ID = count(1400)
 KHX_LOCATIONS = [
     LocationData(
-        id = 1401,
-        name = "K. HX's Workshop: Radio Control Tower (About That...)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
+        id=next(KHX_ID),
+        name="Radio Control Tower (About That...)",
+        ingame_name="SoundTrack_AboutThat",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
     ),
     LocationData(
-        id = 1402,
-        name = "K. HX's Workshop: Nebula Drink (Angel Nebula)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
+        id=next(KHX_ID),
+        name="K. HX's Workshop: Nebula Drink (Angel Nebula)",
+        ingame_name="Collectable_Drink_AngelNebula",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
     ),
     LocationData(
-        id = 1403,
-        name = "K. HX's Workshop: Starlight Skin (Symbols of Medication)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(KHX_ID),
+        name="K. HX's Workshop: Starlight Skin (Symbols of Medication)",
+        ingame_name="StarlightSkin_27",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
     LocationData(
-        id = 1404,
-        name = "K. HX's Workshop: Whisky Bottle (No Warning Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
+        id=next(KHX_ID),
+        name="K. HX's Workshop: Whisky Bottle (No Warning Whisky)",
+        ingame_name="Whisky_008",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule,
     ),
 ]
 
-KHX_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in KHX_LOCATIONS
-}
-
-KHX_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in KHX_LOCATIONS
-}
+KHX_ID_TO_NAME = {loc.id: loc.name for loc in KHX_LOCATIONS}
+KHX_NAME_TO_ID = {loc.name: loc.id for loc in KHX_LOCATIONS}

@@ -1,127 +1,120 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Opulent Ziggurat"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Opulent Ziggurat Locations
+OZ_ID = count(1700)
 OZ_LOCATIONS = [
     LocationData(
-        id = 1701,
-        name = "Opulent Ziggurat: Island Sequence Momento 014",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(OZ_ID),
+        name="Island Sequence 014 Memento",
+        ingame_name="Collectable_Island014",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 1702,
-        name = "Opulent Ziggurat: Nebula Drink (Statue Mind)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
+        id=next(OZ_ID),
+        name="Nebula Drink (Statue Mind)",
+        ingame_name="Collectable_Drink_Statue",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
     ),
     LocationData(
-        id = 1703,
-        name = "Opulent Ziggurat: Lucky Doll",
-        tags = {"Relic"},
+        id=next(OZ_ID),
+        name="Lucky Doll",
+        ingame_name="Collectable_CrimsonAcidDoll",
+        loc_type="item",
     ),
     LocationData(
-        id = 1704,
-        name = "Opulent Ziggurat: Time Worn Blood Bowl",
-        tags = {"Relic"},
+        id=next(OZ_ID),
+        name="Time Worn Blood Bowl",
+        ingame_name="Collectable_Bowl",
+        loc_type="item",
     ),
     LocationData(
-        id = 1705,
-        name = "Opulent Ziggurat: Faulty Worship Stamp",
-        tags = {"Relic"},
+        id=next(OZ_ID),
+        name="Faulty Worship Stamp",
+        ingame_name="Collectable_WorshipStamp",
+        loc_type="item",
     ),
     LocationData(
-        id = 1706,
-        name = "Opulent Ziggurat: Shinji",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(OZ_ID),
+        name="Shinji",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 1707,
-        name = "Opulent Ziggurat: Carving (Moonlight Petal)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
+        id=next(OZ_ID),
+        name="Carving (Moonlight Petal)",
+        ingame_name="Collectable_ShrineCarving_MoonlightPetal",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
     ),
     LocationData(
-        id = 1708,
-        name = "Opulent Ziggurat: Carving (Shadow Zero)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
+        id=next(OZ_ID),
+        name="Carving (Shadow Zero)",
+        ingame_name="Collectable_ShrineCarving_ShadowZero",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
     ),
     LocationData(
-        id = 1709,
-        name = "Opulent Ziggurat: Carving (Vile Embrace)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
+        id=next(OZ_ID),
+        name="Carving (Vile Embrace)",
+        ingame_name="Collectable_ShrineCarving_VileEmbrace",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
     ),
     LocationData(
-        id = 1710,
-        name = "Opulent Ziggurat: Carving (Beautiful Spectre)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
+        id=next(OZ_ID),
+        name="Carving (Beautiful Spectre)",
+        ingame_name="Collectable_ShrineCarving_BeautifulSpectre",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
     ),
     LocationData(
-        id = 1711,
-        name = "Opulent Ziggurat: Carving (Destroyed Eden)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
+        id=next(OZ_ID),
+        name="Carving (Destroyed Eden)",
+        ingame_name="Collectable_ShrineCarving_DestroyedEden",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
     ),
     LocationData(
-        id = 1712,
-        name = "Opulent Ziggurat: Starlight Skin (Inverted Pyramid)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(OZ_ID),
+        name="Starlight Skin (Inverted Pyramid)",
+        ingame_name="StarlightSkin_38",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
     LocationData(
-        id = 1713,
-        name = "Opulent Ziggurat: Starlight Skin (Holy Refinery)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        rule = lambda state, options, player: (
-            state.has("LLD Upgrade: Air Dash", player)
-            and state.has("LLD Upgrade: Double Jump", player)
-        ),
-        tags = {"Starlight Skin"},
+        id=next(OZ_ID),
+        name="Starlight Skin (Holy Refinery)",
+        ingame_name="Update_StarlightSkin_002",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+        rule=Has("LLD Upgrade: Air Dash") & Has("LLD Upgrade: Double Jump"),
     ),
 ]
 
-OZ_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in OZ_LOCATIONS
-}
-
-OZ_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in OZ_LOCATIONS
-}
+OZ_ID_TO_NAME = {loc.id: loc.name for loc in OZ_LOCATIONS}
+OZ_NAME_TO_ID = {loc.name: loc.id for loc in OZ_LOCATIONS}

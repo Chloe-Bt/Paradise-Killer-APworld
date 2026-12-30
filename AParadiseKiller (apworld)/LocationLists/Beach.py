@@ -1,174 +1,146 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Beach"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Beach Locations
+B_ID = count(300)
 B_LOCATIONS = [
     LocationData(
-        id = 301,
-        name = "Beach: Complete Ghost Quest (Horrified Ghost)",
-        rule = lambda state, options, player: (
-            state.has("Vampire Report", player)
+        id=next(B_ID),
+        name="Complete Horrified Ghost Quest",
+        loc_type="quest",
+        rule=Has("Vampire Report"),
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Activate Obelish Control Panel",
+        loc_type="quest",
+        rule=Has("Starlight Upgrade: Cosmos") & Has("Starlight Upgrade: Pyramids"),
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Island Sequence 019 Memento ",
+        ingame_name="Collectable_Island019",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Radio Control Tower (Headlights on the Shore)",
+        ingame_name="SoundTrack_HeadlightsOnTheShore",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Nubula Drink (Pillar Flower)",
+        ingame_name="Collectable_Drink_Pillar",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Nebula Drink (Power of Goat Soda)",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Recording 005",
+        ingame_name="Collectable_Transmission_005",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_recordings,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Quivering Jellyfish",
+        ingame_name="Collectable_Jellyfish",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Playful Stones",
+        ingame_name="Collectable_Stones",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Shinji (beach)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Shinji (up on the cliffs)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Carving (Lost Pain)",
+        ingame_name="Collectable_ShrineCarving_LostPain",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Starlight Skin (Aspirational View)",
+        ingame_name="StarlightSkin_06",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Starlight Skin (Ancient Text)",
+        ingame_name="StarlightSkin_37",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Starlight Skin (Tropical Starlight)",
+        ingame_name="StarlightSkin_07",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Starlight Skin (End of Day)",
+        ingame_name="Update_StarlightSkin_001",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+        rule=Has("LLD Upgrade: Air Dash") & Has("LLD Upgrade: Double Jump"),
+    ),
+    LocationData(
+        id=next(B_ID),
+        name="Whisky Bottle (Code Whisky)",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        tags = {"Quest"},
-    ),
-    LocationData(
-        id = 304,
-        name = "Beach: Activate Obelish Control Panel",
-        rule = lambda state, options, player: (
-            state.has("Starlight Upgrade: Cosmos", player)
-            and state.has("Starlight Upgrade: Pyramids", player)
-        ),
-        tags = {"Quest"},
-    ),
-    LocationData(
-        id = 305,
-        name = "Beach: Island Sequence Momento 019",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
-    ),
-    LocationData(
-        id = 306,
-        name = "Beach: Radio Control Tower (Headlights on the Shore)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
-    ),
-    LocationData(
-        id = 307,
-        name="Beach: Nubula Drink (Pillar Flower)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 308,
-        name="Beach: Nebula Drink (Power of Goat Soda)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 309,
-        name="Beach: Recording 005",
-        enabled_if = lambda options: options.enable_recordings,
-        tags = {"Recording"},
-    ),
-    LocationData(
-        id = 310,
-        name="Beach: Quivering Jellyfish",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 311,
-        name="Beach: Playful Stones",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 312,
-        name="Beach: Shinji (beach)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 313,
-        name="Beach: Shinji (up on the cliffs)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 314,
-        name="Beach: Carving (Lost Pain)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
-    ),
-    LocationData(
-        id = 315,
-        name="Beach: Starlight Skin (Aspirational View)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 316,
-        name="Beach: Starlight Skin (Ancient Text)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 317,
-        name="Beach: Starlight Skin (Tropical Starlight)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 318,
-        name="Beach: Starlight Skin (End of Day)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        rule = lambda state, options, player: (
-            state.has("LLD Upgrade: Air Dash", player)
-            or state.has("LLD Upgrade: Double Jump", player)
-        ),
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 319,
-        name="Beach: Whisky Bottle (Code Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule,
     ),
 ]
-B_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in B_LOCATIONS
-}
-
-B_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in B_LOCATIONS
-}
+B_ID_TO_NAME = {loc.id: loc.name for loc in B_LOCATIONS}
+B_NAME_TO_ID = {loc.name: loc.id for loc in B_LOCATIONS}

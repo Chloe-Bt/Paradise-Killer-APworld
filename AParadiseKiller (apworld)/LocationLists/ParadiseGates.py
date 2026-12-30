@@ -1,61 +1,56 @@
 from dataclasses import dataclass, field
+from itertools import count
 from typing import Callable
 
+from rule_builder.rules import Has, Rule, CanReachRegion
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Paradise Gates"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
-
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    rule: Rule | None = None
+    
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Paradise Gates Locations
+PG_ID = count(1900)
 PG_LOCATIONS = [
     LocationData(
-        id = 1901,
-        name = "Paradise Gates: Death Scream Device",
-        tags = {"Key Item"},
+        id=next(PG_ID),
+        name="Death Scream Device",
+        ingame_name="HenrysEscape_Witness_AuralDeathScreamDevice",
+        loc_type="item",
+        rule=CanReachRegion("Danchi"),
     ),
     LocationData(
-        id = 1902,
-        name = "Paradise Gates: Carving (Zealous)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
+        id=next(PG_ID),
+        name="Carving (Zealous)",
+        ingame_name="Collectable_HolyFeeding",
+        loc_type="item",
+        rule=CanReachRegion("Danchi"),
+        enabled_if=lambda options: options.enable_shrines,
     ),
     LocationData(
-        id = 1903,
-        name = "Paradise Gates: Whisky Bottle (Hair Trigger Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
+        id=next(PG_ID),
+        name="Whisky Bottle (Hair Trigger Whisky)",
+        ingame_name="Whisky_012",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule & CanReachRegion("Danchi"),
     ),
 ]
 
-PG_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in PG_LOCATIONS
-}
-
-PG_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in PG_LOCATIONS
-}
+PG_ID_TO_NAME = {loc.id: loc.name for loc in PG_LOCATIONS}
+PG_NAME_TO_ID = {loc.name: loc.id for loc in PG_LOCATIONS}

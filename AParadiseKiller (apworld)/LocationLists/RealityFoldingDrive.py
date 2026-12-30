@@ -1,138 +1,117 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Reality Folding Drive"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Reality Folding Drive Locations
+RFD_ID = count(2100)
 RFD_LOCATIONS = [
     LocationData(
-        id = 2101,
-        name = "Reality Folding Drive: Complete Ghost Quest (Wayward Ghost)",
-        rule = lambda state, options, player: state.has("Creased Employee Card", player),
-        tags = {"Quest"},
+        id=next(RFD_ID),
+        name="Complete Wayward Ghost Quest",
+        loc_type="quest",
+        rule=Has("Creased Employee Card"),
     ),
     LocationData(
-        id = 2102,
-        name = "Reality Folding Drive: Island Sequence Momento 011",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(RFD_ID),
+        name="Island Sequence 011 Memento",
+        ingame_name="Collectable_Island011",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 2103,
-        name = "Reality Folding Drive: Lyrics",
-        tags = {"Key Item"},
+        id=next(RFD_ID),
+        name="Lyrics",
+        ingame_name="LydiaAndSamMotive_SongLyrics",
+        loc_type="item",
     ),
     LocationData(
-        id = 2105,
-        name = "Reality Folding Drive: Nebula Drink (Provocative Flower)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
+        id=next(RFD_ID),
+        name="Nebula Drink (Provocative Flower)",
+        ingame_name="Collectable_Drink_Provocative",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Deader Nebula",
+        ingame_name="Collectable_Drink_DeaderNebula",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Shinji (Under concrete bridge)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Shinji (on roof RFD)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule & Has("LLD Upgrade: Double Jump"),
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Starlight Skin (Symbols of the Witness)",
+        ingame_name="StarlightSkin_33",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Starlight Skin (Symbol of a Bar Master)",
+        ingame_name="StarlightSkin_32",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Starlight Skin (Transmission Tower)",
+        ingame_name="Update_StarlightSkin_003",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Starlight Upgrade (Pyramids)",
+        ingame_name="SymbolSDCard_Pyramids",
+        loc_type="item",
+        rule=Has("Locker Code"),
+    ),
+    LocationData(
+        id=next(RFD_ID),
+        name="Whisky Bottle (Mikami's Masterpiece 4 Whisky)",
+        ingame_name="Whisky_006",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 2106,
-        name = "Reality Folding Drive: Deader Nebula",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 2107,
-        name = "Reality Folding Drive: Shinji (Under concrete bridge)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 2108,
-        name = "Reality Folding Drive: Shinji (on roof RFD)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            (not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player))
-            and state.has("LLD Upgrade: Double Jump", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 2109,
-        name = "Reality Folding Drive: Starlight Skin (Symbols of the Witness)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 2110,
-        name = "Reality Folding Drive: Starlight Skin (Symbol of a Bar Master)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 2111,
-        name = "Reality Folding Drive: Starlight Skin (Transmission Tower)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 2112,
-        name = "Reality Folding Drive: Starlight Upgrade (Pyramids)",
-        rule = lambda state, options, player: state.has("Locker Code", player),
-        tags = {"Starlight Upgrade"},
-    ),
-    LocationData(
-        id = 2113,
-        name = "Reality Folding Drive: Whisky Bottle (Mikami's Masterpiece 4 Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule,
     ),
 ]
 
-RFD_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in RFD_LOCATIONS
-}
-
-RFD_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in RFD_LOCATIONS
-}
+RFD_ID_TO_NAME = {loc.id: loc.name for loc in RFD_LOCATIONS}
+RFD_NAME_TO_ID = {loc.name: loc.id for loc in RFD_LOCATIONS}

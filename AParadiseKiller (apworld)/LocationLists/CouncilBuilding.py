@@ -1,152 +1,135 @@
 from dataclasses import dataclass, field
+from itertools import count
 from typing import Callable
 
+from rule_builder.rules import Has, Rule, CanReachRegion
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Council Building"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Council Building Locations
+CB_ID = count(600)
 CB_LOCATIONS = [
     LocationData(
-        id = 601,
-        name = "Council Building: Island Sequence Momento 003",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CB_ID),
+        name="Island Sequence 003 Memento",
+        ingame_name="Collectable_Island003",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 602,
-        name = "Council Building: Customised Space Helmet",
-        tags = {"Key Item"},
+        id=next(CB_ID),
+        name="Customised Space Helmet",
+        ingame_name="LD_space_helmet",
+        loc_type="item",
     ),
     LocationData(
-        id = 603,
-        name = "Council Building: Radio Control Tower (To The Heart)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
+        id=next(CB_ID),
+        name="Radio Control Tower (To The Heart)",
+        ingame_name="SoundTrack_ToTheHeart",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
     ),
     LocationData(
-        id = 604,
-        name = "Council Building: Grotesque Pyramid Charms",
-        tags = {"Relic"},
+        id=next(CB_ID),
+        name="Grotesque Pyramid Charms",
+        ingame_name="Collectable_PyramidCharm",
+        loc_type="item",
     ),
     LocationData(
-        id = 605,
-        name = "Council Building: Haunting Sculpture",
-        tags = {"Relic"},
+        id=next(CB_ID),
+        name="Haunting Sculpture",
+        ingame_name="Collectable_Sculpture",
+        loc_type="item",
     ),
     LocationData(
-        id = 606,
-        name = "Council Building: Nauseating Offering Gems",
-        tags = {"Relic"},
+        id=next(CB_ID),
+        name="Nauseating Offering Gems",
+        ingame_name="Collectable_OfferingGems",
+        loc_type="item",
     ),
     LocationData(
-        id = 607,
-        name = "Council Building: Discarded Bottle",
-        tags = {"Relic"},
+        id=next(CB_ID),
+        name="Shinji (Lobby)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 608,
-        name = "Council Building: Lydia's Knife",
-        tags = {"Relic"},
+        id=next(CB_ID),
+        name="Shinji (Walkway to gate)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 609,
-        name = "Council Building: Shinji (Lobby)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
+        id=next(CB_ID),
+        name="Shinji (Roof)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(CB_ID),
+        name="Carving (Exclusive Silent Goat)",
+        ingame_name="Collectable_SilentTowerCarving",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
+    ),
+    LocationData(
+        id=next(CB_ID),
+        name="Starlight Skin (Forbidden City)",
+        ingame_name="StarlightSkin_12",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CB_ID),
+        name="Starlight Skin (Blazing Sunset)",
+        ingame_name="StarlightSkin_13",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CB_ID),
+        name="Starlight Skin (Symbols of an Architect)",
+        ingame_name="StarlightSkin_24",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CB_ID),
+        name="Starlight Skin (Silent Watchers')",
+        ingame_name="Update_StarlightSkin_005",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CB_ID),
+        name="Whiskey Bottle (Grinning Helper Whisky)",
+        ingame_name="Whisky_011",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 610,
-        name = "Council Building: Shinji (Walkway to gate)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 611,
-        name = "Council Building: Shinji (Roof)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 612,
-        name = "Council Building: Carving (Exclusive Silent Goat)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
-    ),
-    LocationData(
-        id = 613,
-        name = "Council Building: Starlight Skin (Forbidden City)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 614,
-        name = "Council Building: Starlight Skin (Blazing Sunset)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 615,
-        name = "Council Building: Starlight Skin (Symbols of an Architect)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 616,
-        name = "Council Building: Starlight Skin (Silent Watchers)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 617,
-        name = "Council Building: Whiskey Bottle (Grinning Helper Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule,
     ),
 ]
 
-CB_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in CB_LOCATIONS
-}
-
-CB_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in CB_LOCATIONS
-}
+CB_ID_TO_NAME = {loc.id: loc.name for loc in CB_LOCATIONS}
+CB_NAME_TO_ID = {loc.name: loc.id for loc in CB_LOCATIONS}

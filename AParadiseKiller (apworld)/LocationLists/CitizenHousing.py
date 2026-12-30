@@ -1,346 +1,337 @@
 from dataclasses import dataclass, field
+from itertools import count
 from typing import Callable
 
+from rule_builder.rules import Has, Rule, CanReachRegion
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Citizen Housing"
+    ingame_name: str = ""
+    loc_type: str = ""
+
+    # Requirements
     enabled_if: Callable | None = None
-    rule: Callable | None = None
-    tags: set[str] = field(default_factory=set)
+    rule: Rule | None = None
+
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-
-# Citizen Housing Locations
+CH_ID = count(500)
 CH_LOCATIONS = [
     LocationData(
-        id = 501,
-        name = "Citizen Housing: Island Sequence Momento 005",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CH_ID),
+        name="Island Sequence 005 Memento",
+        ingame_name="Collectable_Island005",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 502,
-        name = "Citizen Housing: Island Sequence Momento 006",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CH_ID),
+        name="Island Sequence 006 Memento",
+        ingame_name="Collectable_Island006",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 503,
-        name = "Citizen Housing: Island Sequence Momento 015",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CH_ID),
+        name="Island Sequence 015 Memento",
+        ingame_name="Collectable_Island015",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 504,
-        name = "Citizen Housing: Island Sequence Momento 018",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CH_ID),
+        name="Island Sequence 018 Memento",
+        ingame_name="Collectable_Island018",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 505,
-        name = "Citizen Housing: Island Sequence Momento 022",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CH_ID),
+        name="Island Sequence 022 Memento",
+        ingame_name="Collectable_Island022",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 506,
-        name = "Citizen Housing: Island Sequence Momento 023",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CH_ID),
+        name="Island Sequence 023 Memento",
+        ingame_name="Collectable_Island023",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 507,
-        name = "Citizen Housing: Island Sequence Momento 024",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id=next(CH_ID),
+        name="Island Sequence 024 Memento",
+        ingame_name="Collectable_Island024",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 508,
-        name = "Citizen Housing: Blue Crest (Behind Convenience Store)",
-        tags = {"Key Item"},
+        id=next(CH_ID),
+        name="Blue Crest (Behind Convenience Store)",
+        ingame_name="SuburbCrest_02",
+        loc_type="item",
     ),
     LocationData(
-        id = 509,
-        name = "Citizen Housing: Blue Crest (In River)",
-        tags = {"Key Item"},
+        id=next(CH_ID),
+        name="Blue Crest (In River)",
+        ingame_name="SuburbCrest_01",
+        loc_type="item",
     ),
     LocationData(
-        id = 510,
-        name = "Citizen Housing: Dog Treats",
-        tags = {"Key Item"},
+        id=next(CH_ID),
+        name="Dog Treats",
+        ingame_name="dog_treat",
+        loc_type="item",
     ),
     LocationData(
-        id = 511,
-        name = "Citizen Housing: Creased Employee Card",
-        tags = {"Key Item"},
+        id=next(CH_ID),
+        name="Creased Employee Card",
+        ingame_name="ghost_powerstation_item",
+        loc_type="item",
     ),
     LocationData(
-        id = 512,
-        name = "Citizen Housing: Pile Bunker Gauntlets",
-        rule = lambda state, options, player: (
-            state.has("Starlight Upgrade: Worship", player)
-            and state.has("Starlight Upgrade: Pyramids", player)
+        id=next(CH_ID),
+        name="Pile Bunker Gauntlets",
+        ingame_name="PileBunkerGauntlets",
+        loc_type="item",
+        rule=Has("Starlight Upgrade: Worship") & Has("Starlight Upgrade: Pyramids"),
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Radio Control Tower (8th Street Rose)",
+        ingame_name="SoundTrack_8thStreetRose",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Radio Control Tower (House of Bliss)",
+        ingame_name="SoundTrack_HouseOfBliss",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_music_tracks,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Nebula Drink (Sanitea)",
+        ingame_name="Collectable_Drink_Sanity_2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Nebula Drink (Crystal Sparkling Water)",
+        ingame_name="Collectable_Drink_Crystal_2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Nebula Drink (O.O.O.)",
+        ingame_name="Collectable_Drink_OOO_2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Give Dog Treats to Bear",
+        loc_type="quest",
+        rule=Has("Dog Treats"),
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Inaccurate Alarm Clock",
+        ingame_name="Collectable_alarmclock",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Coveted Loyalty Card",
+        ingame_name="Collectable_LoyaltyCard",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Obsequious Love Letter",
+        ingame_name="Collectable_RailgunLoveLetter",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Duplicated Rotten Eggs",
+        ingame_name="Collectable_RottenEgg",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Fashionable Dead Nebula Phone Charm",
+        ingame_name="phonecharm_deadnebula",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Idiotic Loyalty Levels",
+        ingame_name="Collectable_Loyalty_Levels",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Wretched CD",
+        ingame_name="Collectable_Music_EmbryonicGreatestHits",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Unavoidable Pain Pills",
+        ingame_name="Collectable_PainPills",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Glittering Sequin Ward",
+        ingame_name="Collectable_Sequins",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Shameful Fake Golden Crown",
+        ingame_name="Collectable_BrokenGoldenCrown",
+        loc_type="item",
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Shinji (river behind park)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Shinji (two-storey apartment leading to Mountain Gorge)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Shinji (ladders atop deep factory)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Shinji (Atop a house oposite of Dead Zone)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Shinji (Leading to Dead Zone)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Carving (Endless Moon)",
+        ingame_name="Collectable_ShrineCarving_EndlessMoon",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Carving (Nightmare Revival)",
+        ingame_name="Collectable_ShrineCarving_NightmareRevival",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_shrines,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Starlight Skin (Blissful Sky)",
+        ingame_name="StarlightSkin_09",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Starlight Skin (Vibing)",
+        ingame_name="StarlightSkin_08",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Starlight Skin (Mysterious Carp)",
+        ingame_name="StarlightSkin_11",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Starlight Skin (Hallowed Bamboo)",
+        ingame_name="StarlightSkin_17",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Starlight Skin (Escape to the City)",
+        ingame_name="StarlightSkin_36",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Starlight Skin (The Day Breaks)",
+        ingame_name="Update_StarlightSkin_006",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Whisky Bottle (An Answer Lost Whisky)",
+        ingame_name="Whisky_010",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        tags = {"Key Item"},
+        rule=alcohol_license_rule,
     ),
     LocationData(
-        id = 515,
-        name = "Citizen Housing: Radio Control Tower (8th Street Rose)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
-    ),
-    LocationData(
-        id = 516,
-        name = "Citizen Housing: Radio Control Tower (House of Bliss)",
-        enabled_if = lambda options: options.enable_music_tracks,
-        tags = {"Radio Control Tower"},
-    ),
-    LocationData(
-        id = 517,
-        name = "Citizen Housing: Nebula Drink (Sanitea)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
+        id=next(CH_ID),
+        name="Whisky Bottle (Chaos Domain Whisky)",
+        ingame_name="Whisky_004",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
+        rule=alcohol_license_rule,
+    ),
+    LocationData(
+        id=next(CH_ID),
+        name="Whisky Bottle (A Gothic Second Whisky)",
+        ingame_name="Whisky_003",
+        loc_type="item",
+        enabled_if=lambda options: (
+            options.enable_whisky_bottles or options.goal == "lady_whisky_dies"
         ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 518,
-        name = "Citizen Housing: Nebula Drink (Crystal Sparkling Water)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 519,
-        name = "Citizen Housing: Nebula Drink (O.O.O.)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
-    ),
-    LocationData(
-        id = 520,
-        name = "Citizen Housing: Give Dog Treats to Bear",
-        rule = lambda state, options, player: state.has("Dog Treats", player),
-        tags = {"Quest"},
-    ),
-    LocationData(
-        id = 521,
-        name = "Citizen Housing: Inaccurate Alarm Clock",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 522,
-        name = "Citizen Housing: Coveted Loyalty Card",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id =523 ,
-        name = "Citizen Housing: Obsequious Love Letter",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 524,
-        name = "Citizen Housing: Duplicated Rotten Eggs",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id =525 ,
-        name = "Citizen Housing: Fashionable Dead Nebula Phone Charm",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 526,
-        name = "Citizen Housing: Idiotic Loyalty Levels",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 527,
-        name = "Citizen Housing: Wretched CD",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 528,
-        name = "Citizen Housing: Unavoidable Pain Pills",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 529,
-        name = "Citizen Housing: Glittering Sequin Ward",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 530,
-        name = "Citizen Housing: Shameful Fake Golden Crown",
-        tags = {"Relic"},
-    ),
-    LocationData(
-        id = 531,
-        name = "Citizen Housing: Shinji (river behind park)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 532,
-        name = "Citizen Housing: Shinji (two-storey apartment leading to Mountain Gorge)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 533,
-        name = "Citizen Housing: Shinji (ladders atop deep factory)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 534,
-        name = "Citizen Housing: Shinji (Atop a house oposite of Dead Zone)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 535,
-        name = "Citizen Housing: Shinji (Leading to Dead Zone)",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
-    ),
-    LocationData(
-        id = 538,
-        name = "Citizen Housing: Carving (Endless Moon)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
-    ),
-    LocationData(
-        id = 539,
-        name = "Citizen Housing: Carving (Nightmare Revival)",
-        enabled_if = lambda options: options.enable_shrines,
-        tags = {"Carving"},
-    ),
-    LocationData(
-        id = 540,
-        name = "Citizen Housing: Starlight Skin (Blissful Sky)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 541,
-        name = "Citizen Housing: Starlight Skin (Vibing)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 542,
-        name = "Citizen Housing: Starlight Skin (Mysterious Carp)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 543,
-        name = "Citizen Housing: Starlight Skin (Hallowed Bamboo)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 544,
-        name = "Citizen Housing: Starlight Skin (Escape to the City)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 545,
-        name = "Citizen Housing: Starlight Skin (The Day Breaks)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
-    ),
-    LocationData(
-        id = 546,
-        name = "Citizen Housing: Whisky Bottle (An Answer Lost Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
-    ),
-    LocationData(
-        id = 547,
-        name = "Citizen Housing: Whisky Bottle (Chaos Domain Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
-    ),
-    LocationData(
-        id = 548,
-        name = "Citizen Housing: Whisky Bottle (A Gothic Second Whisky)",
-        enabled_if = lambda options: (
-            options.enable_whisky_bottles
-            or options.goal == "lady_whisky_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_alcohol_license
-            or state.has("Alcohol License (unlock ability to get whisky bottles)", player)
-        ),
-        tags = {"Whisky Bottle"},
+        rule=alcohol_license_rule,
     ),
 ]
 
-CH_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in CH_LOCATIONS
-}
+CH_ID_TO_NAME = {loc.id: loc.name for loc in CH_LOCATIONS}
 
-CH_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in CH_LOCATIONS
-}
+CH_NAME_TO_ID = {loc.name: loc.id for loc in CH_LOCATIONS}

@@ -1,50 +1,62 @@
 from dataclasses import dataclass, field
+from itertools import count
 from typing import Callable
 
+from rule_builder.rules import Has, Rule, CanReachRegion
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Court House"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
-
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    rule: Rule | None = None
+    
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Court House Locations
+CHC_ID = count(700)
 CHC_LOCATIONS = [
     LocationData(
-        id = 701,
-        name = "Court House: Island Sequence Momento 020",
-        enabled_if = lambda options: options.enable_island_momentos,
-        tags = {"Island Momento"},
+        id = next(CHC_ID),
+        name = "Island Sequence 020 Memento",
+        ingame_name="Collectable_Island020",
+        loc_type="item",
+        enabled_if = lambda options: options.enable_island_mementos,
     ),
     LocationData(
-        id = 702,
-        name = "Court House: Shinji",
+        id = next(CHC_ID),
+        name = "Shinji (outside Court House)",
+        loc_type="shinji",
         enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        rule = demon_translator_rule,
     ),
     LocationData(
-        id = 703,
-        name = "Court House: Starlight Skin (Symbols of Justice)",
+        id = next(CHC_ID),
+        name = "Starlight Skin (Symbols of Justice)",
+        ingame_name="StarlightSkin_29",
+        loc_type="item",
         enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+    ),
+    LocationData(
+        id = next(CHC_ID),
+        name = "LLD's blood Vial",
+        ingame_name="LD_BloodVial",
+        loc_type="item",
+    ),
+    LocationData(
+        id = next(CHC_ID),
+        name = "Henry Division Blood Sample",
+        ingame_name="SealThird_HenryBloodSample",
+        loc_type="item",
     ),
 ]
 

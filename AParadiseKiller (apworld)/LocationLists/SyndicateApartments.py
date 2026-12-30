@@ -1,86 +1,81 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Syndicate Apartments"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Syndicate Apartments Locations
+SA_ID = count(2400)
 SA_LOCATIONS = [
     LocationData(
-        id = 2401,
-        name = "Syndicate Apartments: Nebula Drink (Parasol)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
+        id=next(SA_ID),
+        name="Nebula Drink (Parasol)",
+        ingame_name="Collectable_Drink_Parasol_2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
     ),
     LocationData(
-        id = 2402,
-        name = "Syndicate Apartments: Maddening Rare Plant",
-        tags = {"Relic"},
+        id=next(SA_ID),
+        name="Maddening Rare Plant",
+        ingame_name="Collectable_PlantWitness",
+        loc_type="item",
     ),
     LocationData(
-        id = 2403,
-        name = "Syndicate Apartments: Aromatic Mushrooms",
-        tags = {"Relic"},
+        id=next(SA_ID),
+        name="Aromatic Mushrooms",
+        ingame_name="Collectable_mushroom",
+        loc_type="item",
     ),
     LocationData(
-        id = 2404,
-        name = "Syndicate Apartments: Ill-Fated Pleading Letter",
-        tags = {"Relic"},
+        id=next(SA_ID),
+        name="Ill-Fated Pleading Letter",
+        ingame_name="Collectable_PleadingLetter",
+        loc_type="item",
     ),
     LocationData(
-        id = 2405,
-        name = "Syndicate Apartments: Ultimate Tea",
-        tags = {"Relic"},
+        id=next(SA_ID),
+        name="Ultimate Tea",
+        ingame_name="Collectable_Tea",
+        loc_type="item",
     ),
     LocationData(
-        id = 2406,
-        name = "Syndicate Apartments: Well Loved Secateurs",
-        tags = {"Relic"},
+        id=next(SA_ID),
+        name="Well-Loved Secateurs",
+        ingame_name="Collectable_secateurs",
+        loc_type="item",
     ),
     LocationData(
-        id = 2407,
-        name = "Syndicate Apartments: Polite Luxury Chocolates",
-        tags = {"Relic"},
+        id=next(SA_ID),
+        name="Polite Luxury Chocolates",
+        ingame_name="Collectable_Luxury_Chocolates",
+        loc_type="item",
     ),
     LocationData(
-        id = 2408,
-        name = "Syndicate Apartments: Starlight Skin (Dead Nebula)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(SA_ID),
+        name="Starlight Skin (Dead Nebula)",
+        ingame_name="StarlightSkin_39",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
 ]
 
-SA_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in SA_LOCATIONS
-}
-
-SA_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in SA_LOCATIONS
-}
+SA_ID_TO_NAME = {loc.id: loc.name for loc in SA_LOCATIONS}
+SA_NAME_TO_ID = {loc.name: loc.id for loc in SA_LOCATIONS}

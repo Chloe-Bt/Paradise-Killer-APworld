@@ -1,86 +1,72 @@
 from dataclasses import dataclass, field
-from typing import Callable
+from itertools import count
 
+from rule_builder.rules import Has, Rule
+from ..Rules import *
 
 
 @dataclass(frozen=True)
 class LocationData:
     id: int
     name: str
-
-    # Optional metadata
     region: str = "Syndicate Graveyard"
+    ingame_name: str = ""
+    loc_type: str = ""
 
-    # YAML/settings requirements
+    # Requirements
     enabled_if: Callable | None = None
+    rule: Rule | None = None
 
-    # Archipelago access rule
-    rule: Callable | None = None
-
-    # Optional categorization tags
-    tags: set[str] = field(default_factory=set)
-
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"{self.region}: {self.name}")
 
 
-# Syndicate Graveyard Locations
+SG_ID = count(2500)
 SG_LOCATIONS = [
     LocationData(
-        id = 2501,
-        name = "Syndicate Graveyard: Eyes Kiwami's Blood Vial",
-        rule = lambda state, options, player: (
-            state.has("Starlight Upgrade: Worship", player)
-            and state.has("Starlight Upgrade: Pyramids", player)
-        ),
-        tags = {"Key Item"},
+        id=next(SG_ID),
+        name="Eyes Kiwami Blood Sample",
+        ingame_name="SealThird_KiwamiBloodSample",
+        loc_type="item",
+        rule=Has("Starlight Upgrade: Worship") & Has("Starlight Upgrade: Pyramids"),
     ),
     LocationData(
-        id = 2502,
-        name = "Syndicate Graveyard: Grace Bloodlines' Blood Vial",
-        rule = lambda state, options, player: state.has("Starlight Upgrade: Cosmos", player),
-        tags = {"Key Item"},
+        id=next(SG_ID),
+        name="Grace Bloodlines' Blood Vial",
+        ingame_name="GraceBloodlines_GraveNote",
+        loc_type="item",
+        rule=Has("Starlight Upgrade: Cosmos"),
     ),
     LocationData(
-        id = 2503,
-        name = "Syndicate Graveyard: Nebula Drink (The Elusive Chocolate)",
-        enabled_if = lambda options: (
-            options.enable_nebula_drinks
-            or options.goal == "lady_soda_dies"
-        ),
-        rule = lambda state, options, player: (
-            not options.enable_soda_license
-            or state.has("Soda License (unlock ability to buy soda cans)", player)
-        ),
-        tags = {"Nebula Drink"},
+        id=next(SG_ID),
+        name="Nebula Drink (The Elusive Chocolate)",
+        ingame_name="Collectable_Drink_ElusiveChocolate_2",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_nebula_drinks or options.goal == "lady_soda_dies",
+        rule=soda_license_rule,
     ),
     LocationData(
-        id = 2504,
-        name = "Syndicate Graveyard: Vintage Watch",
-        tags = {"Relic"},
+        id=next(SG_ID),
+        name="Vintage Watch",
+        ingame_name="Collectable_OLK_Watch",
+        loc_type="item",
     ),
     LocationData(
-        id = 2505,
-        name = "Syndicate Graveyard: Shinji",
-        enabled_if = lambda options: options.enable_shinji_locations,
-        rule = lambda state, options, player: (
-            not options.enable_demon_translator
-            or state.has("Demon Translator (unlocks Shinji locations)", player)
-        ),
-        tags = {"Shinji"},
+        id=next(SG_ID),
+        name="Shinji (behind some plants)",
+        loc_type="shinji",
+        enabled_if=lambda options: options.enable_shinji_locations,
+        rule=demon_translator_rule,
     ),
     LocationData(
-        id = 2506,
-        name = "Syndicate Graveyard: Starlight Skin (Symbols of Secrets)",
-        enabled_if = lambda options: options.enable_starlight_skins,
-        tags = {"Starlight Skin"},
+        id=next(SG_ID),
+        name="Starlight Skin (Symbols of Secrets)",
+        ingame_name="StarlightSkin_25",
+        loc_type="item",
+        enabled_if=lambda options: options.enable_starlight_skins,
     ),
 ]
 
-SG_ID_TO_NAME = {
-    loc.id: loc.name
-    for loc in SG_LOCATIONS
-}
-
-SG_NAME_TO_ID = {
-    loc.name: loc.id
-    for loc in SG_LOCATIONS
-}
+SG_ID_TO_NAME = {loc.id: loc.name for loc in SG_LOCATIONS}
+SG_NAME_TO_ID = {loc.name: loc.id for loc in SG_LOCATIONS}
