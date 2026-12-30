@@ -22,7 +22,7 @@
 | RLS              | Relationship        | ---------------- |
 | WB               | Whisky Bottle       | 2xy              |
 | RK               | Region Key          | 3xy              |
-| IM               | Island Momento      | 5xy              |
+| IM               | Island Memento      | 5xy              |
 | C                | Carving             | 7xy              |
 | CR               | Crests              | 6xy              |
  
@@ -45,6 +45,7 @@
 | KHX              | K. HX's Workshop      | 14xy                 |
 | MB               | Marshal Barracks      | 15xy                 |
 | MG               | Mountain Gorge        | 16xy                 |
+| MGT              | Mountain Gorge Tunnel | 27xy                 |
 | OZ               | Opulent Ziggurat      | 17xy                 |
 | O                | Overworld             | 18xy                 |
 | PG               | Paradise Gates        | 19xy                 |
@@ -55,7 +56,6 @@
 | SA               | Syndicate Apartments  | 24xy                 |
 | SG               | Syndicate Graveyard   | 25xy                 |
 | SHQ              | Syndicate HQ          | 26xy                 |
-| T                | Tunnel                | 27xy                 |
 
 # Internal area names
 | **Area name**         | **Internal area name**                      |
