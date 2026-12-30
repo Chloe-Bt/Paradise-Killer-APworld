@@ -8,7 +8,7 @@ from .ItemLists.Whiskys import *
 from .ItemLists.Relics import *
 from .ItemLists.BloodCrystals import *
 from .ItemLists.Crests import *
-from .ItemLists.IslandMomentos import *
+from .ItemLists.IslandMementos import *
 from .ItemLists.Carvings import *
 from .ItemLists.Recordings import *
 from .ItemLists.StarlightSkins import *
