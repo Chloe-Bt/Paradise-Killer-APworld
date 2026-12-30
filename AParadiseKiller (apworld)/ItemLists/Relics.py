@@ -314,7 +314,7 @@ RELIC_ITEMS = [
     ),
     ItemData(
         id = 1375,
-        name = "Well Loved Secateurs",
+        name = "Well-Loved Secateurs",
     ),
     ItemData(
         id = 1376,
