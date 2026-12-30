@@ -10,6 +10,7 @@ from .ItemLists.Upgrades import *
 
 from .Rules import GlitchedLogic
 
+
 def create_regions(world, options: ParadiseKillerOptions):
     regions: Dict[str, Region] = {
         "Menu": Region("Menu", world.player, world.multiworld),
@@ -52,7 +53,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Farming Supplies (unlock the Agri Fields area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -61,7 +62,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("House Key (unlock the Citizen Housing area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -70,7 +71,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Fishing Rod (unlock the Danchi area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -81,7 +82,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("House Key (unlock the Citizen Housing area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -90,7 +91,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Fishing Rod (unlock the Danchi area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -109,7 +110,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Gardening Supplies (unlock the Gardens area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -118,7 +119,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Master Key (unlock the Syndicate Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -129,7 +130,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Beach Towel (unlock the Beach area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -138,7 +139,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Fishing Rod (unlock the Danchi area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -147,7 +148,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Apartement Key (unlock the Citizen Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -156,7 +157,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Goat, no not that goat (unlock the Mountain Gorge area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -178,8 +179,7 @@ def create_regions(world, options: ParadiseKillerOptions):
     world.create_entrance(
         regions["Citizen Housing"],
         regions["Dead Zone Tunnel"],
-        rule=(Has("LLD Upgrade: Double Jump") | Has("LLD Upgrade: Air Dash"))
-        | (GlitchedLogic()),
+        rule=(Has("LLD Upgrade: Double Jump") | Has("LLD Upgrade: Air Dash")) | (GlitchedLogic()),
     )
 
     # From 'Council Building'
@@ -189,7 +189,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Yacht License (unlock the Doom Jazz's Yacht area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -198,7 +198,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Gardening Supplies (unlock the Gardens area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -212,7 +212,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Control Room Access (unlock the Syndicate HQ area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -223,7 +223,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Employee Card (unlock the Deep Factory Entrance area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -232,7 +232,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Goat, no not that goat (unlock the Mountain Gorge area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -241,7 +241,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Ensignia (unlock the Marshal Barracks area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -250,7 +250,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Control Room Access (unlock the Syndicate HQ area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -271,7 +271,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Beach Towel (unlock the Beach area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -280,7 +280,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Apartement Key (unlock the Citizen Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -289,7 +289,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("House Key (unlock the Citizen Housing area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -300,7 +300,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("House Key (unlock the Citizen Housing area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -316,7 +316,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Gas Mask (unlock the Dead Zone area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -348,7 +348,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Goat, no not that goat (unlock the Mountain Gorge area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -357,7 +357,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Hard Hat (unlock the Reality Folding Drive area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -368,9 +368,7 @@ def create_regions(world, options: ParadiseKillerOptions):
             if world.options.enable_mapping_requirements
             else True_()
         )
-        & (
-            GlitchedLogic() | (Has("LLD Upgrade: Double Jump") & Has("LLD Upgrade: Air Dash"))
-        ),
+        & (GlitchedLogic() | (Has("LLD Upgrade: Double Jump") & Has("LLD Upgrade: Air Dash"))),
     )
 
     # From 'Desolation Cell'
@@ -392,7 +390,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Jetsky (unlock the Pyramid area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -401,7 +399,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Control Room Access (unlock the Syndicate HQ area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -423,7 +421,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Control Room Access (unlock the Syndicate HQ area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -432,7 +430,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Master Key (unlock the Syndicate Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -441,7 +439,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Apartement Key (unlock the Citizen Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -452,8 +450,9 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("The Great Key (unlock the Paradise Gates area)")
             if world.options.enable_mapping_requirements
-            else None
-        ),
+            else True_()
+        )
+        & Has("Starlight Upgrade: Goat"),
     )
 
     # From 'K. HX's Workshop'
@@ -463,7 +462,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Goat, no not that goat (unlock the Mountain Gorge area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -472,7 +471,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Farming Supplies (unlock the Agri Fields area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -481,7 +480,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Beach Towel (unlock the Beach area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -492,7 +491,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Goat, no not that goat (unlock the Mountain Gorge area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -501,7 +500,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Letter of Jury Duty (unlock the Court House area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -510,7 +509,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Control Room Access (unlock the Syndicate HQ area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -519,7 +518,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("House Key (unlock the Citizen Housing area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -528,7 +527,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Apartement Key (unlock the Citizen Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -537,7 +536,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Master Key (unlock the Syndicate Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -548,7 +547,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Letter of Jury Duty (unlock the Court House area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -557,7 +556,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Employee Card (unlock the Deep Factory Entrance area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -566,7 +565,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Holy Scriptures (unlock the Opulent Ziggurat area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -575,7 +574,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("HX's Spare Keys (unlock the K. HX's Workshop area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -584,7 +583,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("House Key (unlock the Citizen Housing area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -617,7 +616,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Goat, no not that goat (unlock the Mountain Gorge area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -626,7 +625,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Gas Mask (unlock the Dead Zone area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -635,7 +634,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Syndicate Tear (unlock the Syndicate Graveyard area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -646,7 +645,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Letter of Jury Duty (unlock the Court House area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -657,7 +656,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Yacht License (unlock the Doom Jazz's Yacht area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -673,7 +672,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Farming Supplies (unlock the Agri Fields area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -682,7 +681,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Employee Card (unlock the Deep Factory Entrance area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -693,7 +692,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Syndicate Tear (unlock the Syndicate Graveyard area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -714,7 +713,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Syndicate Pamphlet (unlock the Council Building area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -723,7 +722,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Master Key (unlock the Syndicate Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -734,7 +733,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Syndicate Pamphlet (unlock the Council Building area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -745,7 +744,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Gardening Supplies (unlock the Gardens area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -754,7 +753,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Apartement Key (unlock the Citizen Apartments area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
@@ -765,7 +764,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Holy Scriptures (unlock the Opulent Ziggurat area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -781,7 +780,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Yacht License (unlock the Doom Jazz's Yacht area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -790,7 +789,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Syndicate Pamphlet (unlock the Council Building area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -799,7 +798,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Gardening Supplies (unlock the Gardens area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -819,7 +818,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Ensignia (unlock the Marshal Barracks area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
     world.create_entrance(
@@ -828,7 +827,7 @@ def create_regions(world, options: ParadiseKillerOptions):
         rule=(
             Has("Letter of Jury Duty (unlock the Court House area)")
             if world.options.enable_mapping_requirements
-            else None
+            else True_()
         ),
     )
 
