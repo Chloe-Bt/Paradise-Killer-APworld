@@ -35,9 +35,9 @@ RegisterKeyBind(Key.THREE, { ModifierKey.CONTROL }, function()
             local ok, internalName, itemName, itemDescription = pcall(function()
                 local className = obj:GetClass():GetFName():ToString()
 
-                if className ~= ItemDataType then
-                    return nil
-                end
+                --if className ~= ItemDataType then
+                --    return nil
+                --end
 
                 local name = obj:GetFName():ToString()
 
