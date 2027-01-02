@@ -21,6 +21,7 @@ from .Locations import *
 
 from ..AutoWorld import World
 
+
 class ParadiseKillerItem(Item):
     game = "Paradise Killer"
 
@@ -33,10 +34,10 @@ def get_item_dict():
 
 
 def populate_item_pool(world: World, options: ParadiseKillerOptions):
-    enabled_items  = get_enabled_items(options)
-    
+    enabled_items = get_enabled_items(options)
+
     location_count = len(get_enabled_locations(options))
-    item_count     = sum(item.copies for item in get_enabled_items(options))
+    item_count = sum(item.copies for item in get_enabled_items(options))
 
     soda_item_ids = {item.id for item in SODA_ITEMS}
     whisky_item_ids = {item.id for item in WHISKY_ITEMS}
@@ -49,22 +50,21 @@ def populate_item_pool(world: World, options: ParadiseKillerOptions):
         case options.goal.option_lady_whisky_dies:
             whisky_ids = get_required_whisky_ids(world, options, enabled_items)
 
-
     itempool = []
 
     for item_data in enabled_items:
-        if options.goal.value == options.goal.option_lady_soda_dies and item_data.id in soda_item_ids:
-            classification = (
-                ItemClass.progression
-                if item_data.id in soda_ids
-                else ItemClass.useful
-            )
+        if (
+            options.goal.value == options.goal.option_lady_soda_dies
+            and item_data.id in soda_item_ids
+        ):
+            classification = ItemClass.progression if item_data.id in soda_ids else ItemClass.useful
 
-        elif options.goal.value == options.goal.option_lady_whisky_dies and item_data.id in whisky_item_ids:
+        elif (
+            options.goal.value == options.goal.option_lady_whisky_dies
+            and item_data.id in whisky_item_ids
+        ):
             classification = (
-                ItemClass.progression
-                if item_data.id in whisky_ids
-                else ItemClass.useful
+                ItemClass.progression if item_data.id in whisky_ids else ItemClass.useful
             )
 
         else:
@@ -74,44 +74,35 @@ def populate_item_pool(world: World, options: ParadiseKillerOptions):
                 else item_data.classification
             )
 
-
         for _ in range(item_data.copies):
             itempool.append(
-                ParadiseKillerItem(
-                    item_data.name, 
-                    classification, 
-                    item_data.id, 
-                    world.player
-                )
+                ParadiseKillerItem(item_data.name, classification, item_data.id, world.player)
             )
-            
+
     excess = item_count - location_count
+    world.removed_relics = []
 
     if excess > 0:
         relic_names = {item.name for item in RELIC_ITEMS}
-        
+
         removable = [
-            item for item in itempool
-            if (
-                item.name in relic_names and item.classification == ItemClass.filler
-            )
+            item
+            for item in itempool
+            if (item.name in relic_names and item.classification == ItemClass.filler)
         ]
         world.random.shuffle(removable)
-        
+
         for item in removable[:excess]:
             itempool.remove(item)
+            world.removed_relics.append(item.name)
             print(f"Removed filler Relic: {item.name}")
-            
+
     elif excess < 0:
-        for _ in range(-1*excess):
-            itempool.append(ParadiseKillerItem(
-                "Blood Crystal",
-                ItemClass.filler, 
-                1000, 
-                world.player
+        for _ in range(-1 * excess):
+            itempool.append(
+                ParadiseKillerItem("Blood Crystal", ItemClass.filler, 1000, world.player)
             )
-        )
-        
+
     world.multiworld.itempool.extend(itempool)
 
 
@@ -120,10 +111,7 @@ def ItemClassification(options):
 
 
 def get_enabled_items(options):
-    return [
-        item for item in get_all_items()
-        if item.enabled_if is None or item.enabled_if(options)
-    ]
+    return [item for item in get_all_items() if item.enabled_if is None or item.enabled_if(options)]
 
 
 def get_all_items():
@@ -142,6 +130,61 @@ def get_all_items():
         + RELIC_ITEMS
         + RADIO_ITEMS
     )
+    
+    if False:
+        print("return {")
+
+        print('    ["item_id_to_ingame_item_name"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "item":
+                print(f'        [{item.id}] = "{item.ingame_name}",')
+        print('    },')
+
+        print('    ["ingame_item_name_to_item_id"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "item":
+                print(f'        ["{item.ingame_name}"] = {item.id},')
+        print('    },')
+        
+        print('    ["item_id_to_ingame_crest_name"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "crest":
+                print(f'        [{item.id}] = ', f'{item.ingame_name},'.replace('[', '{').replace(']', '}'))
+        print('    },')
+
+        print('    ["ingame_crest_name_to_item_id"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "crest":
+                for name in item.ingame_name:
+                    print(f'        ["{name}"] = {item.id},')
+        print('    },')
+
+        print('    ["item_id_to_ingame_knowledge_name"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "knowledge":
+                print(f'        [{item.id}] = "{item.ingame_name}",')
+        print('    },')
+
+        print('    ["ingame_knowledge_name_to_item_id"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "knowledge":
+                print(f'        ["{item.ingame_name}"] = {item.id},')
+        print('    },')
+
+        print('    ["item_id_to_custom_item_name"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "custom item":
+                print(f'        [{item.id}] = "{item.name}",')
+        print('    },')
+
+        print('    ["custom_item_name_to_item_id"] = {')
+        for item in ALL_ITEMS:
+            if item.item_type == "custom item":
+                print(f'        ["{item.name}"] = {item.id},')
+        print('    },')
+        
+        print('}')
+
     return ALL_ITEMS
 
 
@@ -153,10 +196,13 @@ def get_required_soda_ids(world: World, options: ParadiseKillerOptions, enabled_
     soda_progression_ids = {item.id for item in world.random.sample(soda_candidates, required_soda)}
     return soda_progression_ids
 
+
 def get_required_whisky_ids(world: World, options: ParadiseKillerOptions, enabled_items):
     whisky_progression_ids = set()
     whisky_ids = {item.id for item in WHISKY_ITEMS}
     required_whisky = options.number_whisky_bottles.value
     whisky_candidates = [item for item in enabled_items if item.id in whisky_ids]
-    whisky_progression_ids = {item.id for item in world.random.sample(whisky_candidates, required_whisky)}
+    whisky_progression_ids = {
+        item.id for item in world.random.sample(whisky_candidates, required_whisky)
+    }
     return whisky_progression_ids
