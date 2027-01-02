@@ -4,7 +4,6 @@
 | UE4SS          | V4.0.0      |                      |
 | lua-apclientpp | V0.6.6      | lua54-clang64-static |
 
-
 # Abbreviations in dev
 ## Locations / items
 | **Abbreviation** | **Meaning**         | **item ID code** |
