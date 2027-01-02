@@ -72,11 +72,13 @@ class ParadiseKillerWorld(World):
 
     item_name_to_id: ClassVar[Dict[str, int]] = Items.get_item_dict()
     item_id_to_name: ClassVar[Dict[int, str]] = {item_id: name for name, item_id in item_name_to_id.items()}
-    # print(item_id_to_name)
+    #print(item_id_to_name)
+    #print(item_name_to_id)
     
     location_name_to_id: ClassVar[Dict[str, int]] = Locations.get_location_dict()
     location_id_to_name: ClassVar[Dict[int, str]] = {location_id: name for name, location_id in location_name_to_id.items()}
-    # print(location_id_to_name)
+    #print(location_id_to_name)
+    #print(location_name_to_id)
     
     item_name_groups = item_name_groups
     location_name_groups = location_name_groups
@@ -97,7 +99,7 @@ class ParadiseKillerWorld(World):
         return "Blood Crystal"
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        return {
+         return {
             "options": {
                 "goal": self.options.goal.value,
                 "number_nebula_drinks": self.options.number_nebula_drinks.value,
@@ -117,7 +119,9 @@ class ParadiseKillerWorld(World):
                 "enable_soda_license": self.options.enable_soda_license.value,
                 "enable_demon_translator": self.options.enable_demon_translator.value,
                 "enable_mapping_requirements": self.options.enable_mapping_requirements.value,
-            }
+            },
+            "removed_relics": self.removed_relics,
+            "apworld_version": [0,1,0]
         }
 
     def set_rules(self) -> None:
@@ -147,7 +151,7 @@ class ParadiseKillerWorld(World):
 
         match self.options.goal.value:
             case self.options.goal.option_lady_soda_dies:
-                self.options.enable_nebula_drinks.value = True
+                self.options.enable_nebula_drinks.value = 1
             case self.options.goal.option_lady_whisky_dies:
-                self.options.enable_whisky_bottles.value = True
+                self.options.enable_whisky_bottles.value = 1
     
