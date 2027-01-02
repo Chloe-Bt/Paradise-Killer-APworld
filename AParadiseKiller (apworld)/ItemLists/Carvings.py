@@ -1,108 +1,119 @@
 from dataclasses import dataclass, field
 from typing import Callable
+from itertools import count
 
 from BaseClasses import ItemClassification
-
 
 
 @dataclass(frozen=True)
 class ItemData:
     id: int
     name: str
+    ingame_name: str
 
     # Optional metadata
+    item_type: str = "item"
     copies: int = 1
     classification: ItemClassification = ItemClassification.filler
+
+    # Requirements
     enabled_if: Callable = lambda options: options.enable_shrines
-    tags: set[str] = field(default_factory=lambda: {"Carving"})
 
 
-
-# Carving Items
+CARVING_ID = count(700)
 CARVING_ITEMS = [
     ItemData(
-        id=701,
+        id=next(CARVING_ID),
         name="Damned Harmony carving",
+        ingame_name="Collectable_ShrineCarving_DamnedHarmony",
     ),
     ItemData(
-        id=702,
+        id=next(CARVING_ID),
         name="Silent Goat carving",
+        ingame_name="Collectable_ShrineCarving_SilentGoat",
     ),
     ItemData(
-        id=703,
+        id=next(CARVING_ID),
         name="Blood Dancer carving",
+        ingame_name="Collectable_ShrineCarving_BloodDancer",
     ),
     ItemData(
-        id=704,
+        id=next(CARVING_ID),
         name="Dire Rose carving",
+        ingame_name="Collectable_ShrineCarving_DireRose",
     ),
     ItemData(
-        id=705,
+        id=next(CARVING_ID),
         name="Cosmic Deceit carving",
+        ingame_name="Collectable_ShrineCarving_CosmicDeceit",
     ),
     ItemData(
-        id=706,
+        id=next(CARVING_ID),
         name="Endless Moon carving",
+        ingame_name="Collectable_ShrineCarving_EndlessMoon",
     ),
     ItemData(
-        id=707,
+        id=next(CARVING_ID),
         name="Nightmare Revival carving",
+        ingame_name="Collectable_ShrineCarving_NightmareRevival",
     ),
     ItemData(
-        id=708,
+        id=next(CARVING_ID),
         name="Enchanted Blue carving",
+        ingame_name="YuriMotive_EnchantedBlueCarving",
     ),
-    
-    
     ItemData(
-        id=710,
+        id=next(CARVING_ID),
         name="New Night carving",
+        ingame_name="Collectable_ShrineCarving_NewNight",
     ),
     ItemData(
-        id=711,
+        id=next(CARVING_ID),
         name="Dying From Sadness carving",
+        ingame_name="Collectable_ShrineCarving_DyingFromSadness",
     ),
     ItemData(
-        id=712,
+        id=next(CARVING_ID),
         name="Crying Grudge carving",
+        ingame_name="Collectable_ShrineCarving_CryingGrudge",
     ),
     ItemData(
-        id=713,
+        id=next(CARVING_ID),
         name="Lost Pain carving",
+        ingame_name="Collectable_ShrineCarving_LostPain",
     ),
     ItemData(
-        id=714,
+        id=next(CARVING_ID),
         name="Zealous carving",
-        classification = ItemClassification.progression
+        ingame_name="Collectable_HolyFeeding",
+        classification=ItemClassification.progression,
     ),
     ItemData(
-        id=715,
+        id=next(CARVING_ID),
         name="Beautiful Spectre carving",
+        ingame_name="Collectable_ShrineCarving_BeautifulSpectre",
     ),
     ItemData(
-        id=716,
+        id=next(CARVING_ID),
         name="Destroyed Eden carving",
+        ingame_name="Collectable_ShrineCarving_DestroyedEden",
     ),
     ItemData(
-        id=717,
+        id=next(CARVING_ID),
         name="Moonlight Petal carving",
+        ingame_name="Collectable_ShrineCarving_MoonlightPetal",
     ),
     ItemData(
-        id=718,
+        id=next(CARVING_ID),
         name="Shadow Zero carving",
+        ingame_name="Collectable_ShrineCarving_ShadowZero",
     ),
     ItemData(
-        id=719,
+        id=next(CARVING_ID),
         name="Vile Embrace carving",
+        ingame_name="Collectable_ShrineCarving_VileEmbrace",
     ),
 ]
 
-CARVING_ID_TO_NAME = {
-    item.id: item.name
-    for item in CARVING_ITEMS
-}
-
-CARVING_NAME_TO_ID = {
-    item.name: item.id
-    for item in CARVING_ITEMS
-}
+CARVING_ID_TO_NAME = {item.id: item.name for item in CARVING_ITEMS}
+CARVING_NAME_TO_ID = {item.name: item.id for item in CARVING_ITEMS}

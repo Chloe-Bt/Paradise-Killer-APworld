@@ -1,340 +1,398 @@
 from dataclasses import dataclass, field
 from typing import Callable
+from itertools import count
 
 from BaseClasses import ItemClassification
-
 
 
 @dataclass(frozen=True)
 class ItemData:
     id: int
     name: str
+    ingame_name: str
 
     # Optional metadata
+    item_type: str = "item"
     copies: int = 1
     classification: ItemClassification = ItemClassification.filler
+
+    # Requirements
     enabled_if: Callable | None = None
-    tags: set[str] = field(default_factory=lambda: {"Relic"})
+
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"Relic: {self.name}")
 
 
-
-# Relic Items
+RELIC_ID = count(1300)
 RELIC_ITEMS = [
     ItemData(
-    id = 1301,
-    name = "Locker Code",
-    classification = ItemClassification.progression
+        id=next(RELIC_ID),
+        name="Imperfect Dominoes",
+        ingame_name="Collectable_dominoes",
+        classification=ItemClassification.progression,
     ),
     ItemData(
-        id = 1302,
-        name = "Protest Letter",
-        classification = ItemClassification.progression
+        id=next(RELIC_ID),
+        name="Fascinating Grasshopper",
+        ingame_name="Collectable_Grasshopper",
     ),
     ItemData(
-        id = 1303,
-        name = "Vampire Report",
-        classification = ItemClassification.progression
+        id=next(RELIC_ID),
+        name="Playful Stones",
+        ingame_name="Collectable_Stones",
     ),
     ItemData(
-        id = 1304,
-        name = "Imperfect Dominoes",
-        classification = ItemClassification.progression
+        id=next(RELIC_ID),
+        name="Quivering Jellyfish Corpse",
+        ingame_name="Collectable_Jellyfish",
     ),
     ItemData(
-        id = 1305,
-        name = "Fascinating Grasshopper",
+        id=next(RELIC_ID),
+        name="Wistful Photo",
+        ingame_name="Collectable_LDPhoto",
     ),
     ItemData(
-        id = 1306,
-        name = "Playful Stones",
+        id=next(RELIC_ID),
+        name="Dulled Percolator",
+        ingame_name="Collectable_Percolator",
     ),
     ItemData(
-        id = 1307,
-        name = "Quivering Jellyfish",
+        id=next(RELIC_ID),
+        name="Well-read Book",
+        ingame_name="Collectable_wellreadbook",
     ),
     ItemData(
-        id = 1308,
-        name = "Wistful Photo",
+        id=next(RELIC_ID),
+        name="Desirable Bear Chan Phone Charm",
+        ingame_name="Collectable_PhoneCharm",
     ),
     ItemData(
-        id = 1309,
-        name = "Dulled Percolator",
+        id=next(RELIC_ID),
+        name="Grubby Skimming Runes",
+        ingame_name="Collectable_SkimmingRune",
     ),
     ItemData(
-        id = 1310,
-        name = "Well-read Book",
+        id=next(RELIC_ID),
+        name="DEVIL NEBULA",
+        ingame_name="Collectable_Drink_DevilNebula",
     ),
     ItemData(
-        id = 1311,
-        name = "Desirable Bear Chan Phone Charm",
+        id=next(RELIC_ID),
+        name="DEADER NEBULA",
+        ingame_name="Collectable_Drink_DeaderNebula",
     ),
     ItemData(
-        id = 1312,
-        name = "Grubby Skimming Runes",
+        id=next(RELIC_ID),
+        name="ANGEL NEBULA",
+        ingame_name="Collectable_Drink_AngelNebula",
     ),
     ItemData(
-        id = 1313,
-        name = "Devil Nebula",
+        id=next(RELIC_ID),
+        name="Inquisitive Apartment Murder Report",
+        ingame_name="Collectable_ApartmentMurderReport",
     ),
     ItemData(
-        id = 1314,
-        name = "Inquisitive Apartment Murder Report",
+        id=next(RELIC_ID),
+        name="Efficacious Chillies",
+        ingame_name="Collectable_Chillies",
     ),
     ItemData(
-        id = 1315,
-        name = "Efficacious Chillies",
+        id=next(RELIC_ID),
+        name="Discarded Pistachios",
+        ingame_name="Collectable_pistachios",
     ),
     ItemData(
-        id = 1316,
-        name = "Discarded Pistachios",
+        id=next(RELIC_ID),
+        name="Gleaming Male Idol Card",
+        ingame_name="Collectable_MaleIdol",
     ),
     ItemData(
-        id = 1317,
-        name = "Gleaming Male Idol Card",
+        id=next(RELIC_ID),
+        name="Joyous Fish Food",
+        ingame_name="Collectable_FishFood",
     ),
     ItemData(
-        id = 1318,
-        name = "Joyous Fish Food",
+        id=next(RELIC_ID),
+        name="Glinting Golden Crown",
+        ingame_name="Collectable_GoldenCrown",
     ),
     ItemData(
-        id = 1319,
-        name = "Glinting Golden Crown",
+        id=next(RELIC_ID),
+        name="Gaudy Blood Pendant",
+        ingame_name="Collectable_BloodPendant",
     ),
     ItemData(
-        id = 1320,
-        name = "Gaudy Blood Pendant",
+        id=next(RELIC_ID),
+        name="Suspicious Video Tape",
+        ingame_name="Collectable_videotape",
     ),
     ItemData(
-        id = 1321,
-        name = "Suspicious Video Tape",
+        id=next(RELIC_ID),
+        name="Cheerful Children's Book",
+        ingame_name="Collectable_ChildrenBook",
     ),
     ItemData(
-        id = 1322,
-        name = "Cheerful Children's Book",
+        id=next(RELIC_ID),
+        name="Fancy Playing Cards",
+        ingame_name="Collectable_PlayingCards",
     ),
     ItemData(
-        id = 1323,
-        name = "Fancy Playing Cards",
+        id=next(RELIC_ID),
+        name="Extrinsic Fossil",
+        ingame_name="Collectable_Fossil",
     ),
     ItemData(
-        id = 1324,
-        name = "Extrinsic Fossil",
+        id=next(RELIC_ID),
+        name="Absurd Message Stones",
+        ingame_name="Collectable_MessageStones",
     ),
     ItemData(
-        id = 1325,
-        name = "Dazzling Obelisk charm",
+        id=next(RELIC_ID),
+        name="Malicious Secretive Cassette",
+        ingame_name="Collectable_SecretiveCassette",
     ),
     ItemData(
-        id = 1326,
-        name = "Absurd Message Stones",
+        id=next(RELIC_ID),
+        name="Ill-fated Ring Pulls",
+        ingame_name="Collectable_RingPulls",
     ),
     ItemData(
-        id = 1327,
-        name = "Malicious Secretive Cassette",
+        id=next(RELIC_ID),
+        name="Righteous Monserrat T-Shirt",
+        ingame_name="Collectable_MonserratTshirt",
     ),
     ItemData(
-        id = 1328,
-        name = "Ill-fated Ring Pulls",
+        id=next(RELIC_ID),
+        name="Enchanting Blood Charm",
+        ingame_name="Collectable_BloodCharm",
     ),
     ItemData(
-        id = 1329,
-        name = "Righteous Monserrat T-Shirt",
+        id=next(RELIC_ID),
+        name="Covetable Workers Reward",
+        ingame_name="Collectable_Footbath",
     ),
     ItemData(
-        id = 1330,
-        name = "Enchanting Blood Charm",
+        id=next(RELIC_ID),
+        name="Proud Pin Badge",
+        ingame_name="Collectable_PinBadge",
     ),
     ItemData(
-        id = 1331,
-        name = "Covetable Workers Reward",
+        id=next(RELIC_ID),
+        name="Lurid Crimson Acid Phone Charm",
+        ingame_name="phonecharm_crimson",
     ),
     ItemData(
-        id = 1332,
-        name = "Proud Pin Badge",
+        id=next(RELIC_ID),
+        name="Questionable Donation",
+        ingame_name="Collectable_droppedcoins",
     ),
     ItemData(
-        id = 1333,
-        name = "Lurid Crimson Acid Phone Charm",
+        id=next(RELIC_ID),
+        name="Resonant Photo of a Man",
+        ingame_name="Collectable_PhotoOfMan",
     ),
     ItemData(
-        id = 1334,
-        name = "Questionable Donation",
+        id=next(RELIC_ID),
+        name="Wonderful Crystallised Tears",
+        ingame_name="Collectable_CrystallizedTears",
     ),
     ItemData(
-        id = 1335,
-        name = "Resonant Photo of a Man",
+        id=next(RELIC_ID),
+        name="Nostalgic Fallen Rose",
+        ingame_name="Collectable_FallenRose",
     ),
     ItemData(
-        id = 1336,
-        name = "Wonderful Crystallized Tears",
+        id=next(RELIC_ID),
+        name="Abnormal Butterfly",
+        ingame_name="Collectable_Butterfly",
     ),
     ItemData(
-        id = 1337,
-        name = "Nostalgic Fallen Rose",
+        id=next(RELIC_ID),
+        name="Polished Badge",
+        ingame_name="Collectable_CrimeClanBadge",
     ),
     ItemData(
-        id = 1338,
-        name = "Abnormal Butterfly",
+        id=next(RELIC_ID),
+        name="Wistful Lovers Padlock",
+        ingame_name="Collectable_LoversPadlock",
     ),
     ItemData(
-        id = 1339,
-        name = "Polished Badge",
+        id=next(RELIC_ID),
+        name="Incoherent Abandoned Diary",
+        ingame_name="Collectable_AbandonedDiary",
     ),
     ItemData(
-        id = 1340,
-        name = "Wistful Lovers Padlock",
+        id=next(RELIC_ID),
+        name="Recondite Ornate Book",
+        ingame_name="Collectable_ornatebook",
     ),
     ItemData(
-        id = 1341,
-        name = "Incoherent Abandoned Diary",
+        id=next(RELIC_ID),
+        name="Knowledgeable Listening Device",
+        ingame_name="Collectable_ListeningDevice",
     ),
     ItemData(
-        id = 1342,
-        name = "Recondite Ornate Book",
+        id=next(RELIC_ID),
+        name="Tawdry Poster",
+        ingame_name="Collectable_CrimsonAcidPoster",
     ),
     ItemData(
-        id = 1343,
-        name = "Knowledgeable Listening Device",
+        id=next(RELIC_ID),
+        name="Dazzling Obelisk Charm",
+        ingame_name="Collectable_ObeliskCharm",
     ),
     ItemData(
-        id = 1344,
-        name = "Tawdry Poster",
+        id=next(RELIC_ID),
+        name="Descriptive River Power Station Schedule",
+        ingame_name="Collectable_River_Power_Schedule",
     ),
     ItemData(
-        id = 1345,
-        name = "Dazzling Obelisk Charm",
+        id=next(RELIC_ID),
+        name="Exclusive Silent Goat Carving",
+        ingame_name="Collectable_SilentTowerCarving",
     ),
     ItemData(
-        id = 1346,
-        name = "Descriptive River Power Station Schedule",
+        id=next(RELIC_ID),
+        name="Inaccurate Alarm Clock",
+        ingame_name="Collectable_alarmclock",
     ),
     ItemData(
-        id = 1347,
-        name = "Exclusive Silent Goat Carving",
+        id=next(RELIC_ID),
+        name="Coveted Loyalty Card",
+        ingame_name="Collectable_LoyaltyCard",
     ),
     ItemData(
-        id = 1348,
-        name = "Inaccurate Alarm Clock",
+        id=next(RELIC_ID),
+        name="Obsequious Love Letter",
+        ingame_name="Collectable_RailgunLoveLetter",
     ),
     ItemData(
-        id = 1349,
-        name = "Coveted Loyalty Card",
+        id=next(RELIC_ID),
+        name="Duplicated Rotten Eggs",
+        ingame_name="Collectable_RottenEgg",
     ),
     ItemData(
-        id = 1350,
-        name = "Obsequious Love Letter",
+        id=next(RELIC_ID),
+        name="Fashionable Dead Nebula Phone Charm",
+        ingame_name="phonecharm_deadnebula",
     ),
     ItemData(
-        id = 1351,
-        name = "Duplicated Rotten Eggs",
+        id=next(RELIC_ID),
+        name="Idiotic Loyalty Levels",
+        ingame_name="Collectable_Loyalty_Levels",
     ),
     ItemData(
-        id = 1352,
-        name = "Fashionable Dead Nebula Phone Charm",
+        id=next(RELIC_ID),
+        name="Wretched CD",
+        ingame_name="Collectable_Music_EmbryonicGreatestHits",
     ),
     ItemData(
-        id = 1353,
-        name = "Idiotic Loyalty Levels",
+        id=next(RELIC_ID),
+        name="Unavoidable Pain Pills",
+        ingame_name="Collectable_PainPills",
     ),
     ItemData(
-        id = 1354,
-        name = "Wretched CD",
+        id=next(RELIC_ID),
+        name="Glittering Sequin Ward",
+        ingame_name="Collectable_Sequins",
     ),
     ItemData(
-        id = 1355,
-        name = "Unavoidable Pain Pills",
+        id=next(RELIC_ID),
+        name="Shameful Fake Golden Crown",
+        ingame_name="Collectable_BrokenGoldenCrown",
     ),
     ItemData(
-        id = 1356,
-        name = "Glittering Sequin Ward",
+        id=next(RELIC_ID),
+        name="Grotesque Pyramid Charms",
+        ingame_name="Collectable_PyramidCharm",
     ),
     ItemData(
-        id = 1357,
-        name = "Shameful Fake Golden Crown",
+        id=next(RELIC_ID),
+        name="Haunting Sculpture",
+        ingame_name="Collectable_Sculpture",
     ),
     ItemData(
-        id = 1358,
-        name = "Grotesque Pyramid Charms",
+        id=next(RELIC_ID),
+        name="Nauseating Offering Gems",
+        ingame_name="Collectable_OfferingGems",
     ),
     ItemData(
-        id = 1359,
-        name = "Haunting Sculpture",
+        id=next(RELIC_ID),
+        name="Contemplative Painting",
+        ingame_name="Collectable_Lydia_Painting",
     ),
     ItemData(
-        id = 1360,
-        name = "Nauseating Offering Gems",
+        id=next(RELIC_ID),
+        name="Cute Tamago Phone Charm",
+        ingame_name="phonecharm_tamago",
     ),
     ItemData(
-        id = 1363,
-        name = "Contemplative Painting",
+        id=next(RELIC_ID),
+        name="Tremendous Game Cart",
+        ingame_name="Collectable_GameCart_Wonton51",
     ),
     ItemData(
-        id = 1364,
-        name = "Cute Tamago Phone Charm",
+        id=next(RELIC_ID),
+        name="Vapid Book",
+        ingame_name="Collectable_Yuri_Book",
     ),
     ItemData(
-        id = 1365,
-        name = "Tremendous Game Cart",
+        id=next(RELIC_ID),
+        name="Splendid Pamphlet",
+        ingame_name="Collectable_CelebratoryGardens",
     ),
     ItemData(
-        id = 1366,
-        name = "Vapid Book",
+        id=next(RELIC_ID),
+        name="Fantastic Crystallised Tear Necklace",
+        ingame_name="Collectable_CrystallizedTearsNecklace",
     ),
     ItemData(
-        id = 1367,
-        name = "Splendid Pamphlet",
+        id=next(RELIC_ID),
+        name="Lucky Doll",
+        ingame_name="Collectable_CrimsonAcidDoll",
     ),
     ItemData(
-        id = 1368,
-        name = "Fantastic Crystallized Tear Necklace",
+        id=next(RELIC_ID),
+        name="Time Worn Blood Bowl",
+        ingame_name="Collectable_Bowl",
     ),
     ItemData(
-        id = 1369,
-        name = "Lucky Doll",
+        id=next(RELIC_ID),
+        name="Maddening Rare Plant",
+        ingame_name="Collectable_PlantWitness",
     ),
     ItemData(
-        id = 1370,
-        name = "Time Worn Blood Bowl",
+        id=next(RELIC_ID),
+        name="Aromatic Mushroom",
+        ingame_name="Collectable_mushroom",
     ),
     ItemData(
-        id = 1371,
-        name = "Maddening Rare Plant",
+        id=next(RELIC_ID),
+        name="Ill-Fated Pleading Letter",
+        ingame_name="Collectable_PleadingLetter",
     ),
     ItemData(
-        id = 1372,
-        name = "Aromatic Mushrooms",
+        id=next(RELIC_ID),
+        name="Ultimate Tea",
+        ingame_name="Collectable_Tea",
     ),
     ItemData(
-        id = 1373,
-        name = "Ill-Fated Pleading Letter",
+        id=next(RELIC_ID),
+        name="Well-Loved Secateurs",
+        ingame_name="Collectable_secateurs",
     ),
     ItemData(
-        id = 1374,
-        name = "Ultimate Tea",
+        id=next(RELIC_ID),
+        name="Polite Luxury Chocolates",
+        ingame_name="Collectable_Luxury_Chocolates",
     ),
     ItemData(
-        id = 1375,
-        name = "Well-Loved Secateurs",
-    ),
-    ItemData(
-        id = 1376,
-        name = "Polite Luxury Chocolates",
-    ),
-    ItemData(
-        id = 1377,
-        name = "Despairing Diary",
+        id=next(RELIC_ID),
+        name="Despairing Diary",
+        ingame_name="Collectable_WorkersDiary",
     ),
 ]
 
-RELIC_ID_TO_NAME = {
-    item.id: item.name
-    for item in RELIC_ITEMS
-}
-
-RELIC_NAME_TO_ID = {
-    item.name: item.id
-    for item in RELIC_ITEMS
-}
-
-
-
+RELIC_ID_TO_NAME = {item.id: item.name for item in RELIC_ITEMS}
+RELIC_NAME_TO_ID = {item.name: item.id for item in RELIC_ITEMS}

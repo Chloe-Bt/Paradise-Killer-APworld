@@ -1,40 +1,70 @@
 from dataclasses import dataclass, field
 from typing import Callable
+from itertools import count
 
 from BaseClasses import ItemClassification
-
 
 
 @dataclass(frozen=True)
 class ItemData:
     id: int
     name: str
+    item_type: str
 
     # Optional metadata
+    ingame_name: str
     copies: int = 1
     classification: ItemClassification = ItemClassification.progression
+
+    # Requirements
     enabled_if: Callable | None = None
-    tags: set[str] = field(default_factory=lambda: {"Upgrades"})
 
 
-
-# Upgrades Items
+UPGRADE_ID = count(400)
 UPGRADE_ITEMS = [
-    ItemData(401,       "Starlight Upgrade: Goat"),
-    ItemData(402,     "Starlight Upgrade: Cosmos"),
-    ItemData(403,    "Starlight Upgrade: Worship"),
-    ItemData(404,   "Starlight Upgrade: Pyramids"),
-    ItemData(405,   "LLD Upgrade: Meditate"),
-    ItemData(406,       "LLD Upgrade: Air Dash"),
-    ItemData(407,      "LLD Upgrade: Double Jump"),
+    ItemData(
+        id=next(UPGRADE_ID),
+        name="Starlight Upgrade: Goat",
+        item_type="item",
+        ingame_name="starlight",
+    ),
+    ItemData(
+        id=next(UPGRADE_ID),
+        name="Starlight Upgrade: Cosmos",
+        item_type="item",
+        ingame_name="SymbolSDCard_Sky",
+    ),
+    ItemData(
+        id=next(UPGRADE_ID),
+        name="Starlight Upgrade: Worship",
+        item_type="item",
+        ingame_name="SymbolSDCard_Worship_FromVending",
+    ),
+    ItemData(
+        id=next(UPGRADE_ID),
+        name="Starlight Upgrade: Pyramids",
+        item_type="item",
+        ingame_name="SymbolSDCard_Pyramids",
+    ),
+    ItemData(
+        id=next(UPGRADE_ID),
+        name="LLD Upgrade: Meditate",
+        item_type="knowledge",
+        ingame_name="MeditationKnowledge",
+    ),
+    ItemData(
+        id=next(UPGRADE_ID),
+        name="LLD Upgrade: Air Dash",
+        item_type="knowledge",
+        ingame_name="DashKnowledge",
+    ),
+    ItemData(
+        id=next(UPGRADE_ID),
+        name="LLD Upgrade: Double Jump",
+        item_type="knowledge",
+        ingame_name="DoubleJumpKnowledge",
+    ),
 ]
 
-UPGRADE_ID_TO_NAME = {
-    item.id: item.name
-    for item in UPGRADE_ITEMS
-}
-
-UPGRADE_NAME_TO_ID = {
-    item.name: item.id
-    for item in UPGRADE_ITEMS
-}
+UPGRADE_ID_TO_NAME = {item.id: item.name for item in UPGRADE_ITEMS}
+UPGRADE_NAME_TO_ID = {item.name: item.id for item in UPGRADE_ITEMS}

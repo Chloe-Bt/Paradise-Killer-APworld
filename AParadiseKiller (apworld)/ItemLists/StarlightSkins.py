@@ -1,254 +1,307 @@
 from dataclasses import dataclass, field
 from typing import Callable
+from itertools import count
 
 from BaseClasses import ItemClassification
-
-
 
 
 @dataclass(frozen=True)
 class ItemData:
     id: int
     name: str
+    ingame_name: str
 
     # Optional metadata
+    item_type: str = "item"
     copies: int = 1
     classification: ItemClassification = ItemClassification.filler
+
+    # Requirements
     enabled_if: Callable = lambda options: options.enable_starlight_skins
-    tags: set[str] = field(default_factory=lambda: {"Starlight Skins"})
+
+    # Initialization
+    def __post_init__(self):
+        object.__setattr__(self, "name", f"Starlight Skin: {self.name}")
 
 
-
-# Starlight Skins Items
+STARLIGHTS_ID = count(900)
 STARLIGHTS_ITEMS = [
     ItemData(
-        id = 901,
-        name = "Starlight Skin: A Billion Stars",
+        id=next(STARLIGHTS_ID),
+        name="A Billion Stars",
+        ingame_name="StarlightSkin_44",
     ),
     ItemData(
-        id = 902,
-        name = "Starlight Skin: Ancient Battlefield",
+        id=next(STARLIGHTS_ID),
+        name="Ancient Battlefield",
+        ingame_name="Update_StarlightSkin_008",
     ),
     ItemData(
-        id = 903,
-        name = "Starlight Skin: Ancient Text",
+        id=next(STARLIGHTS_ID),
+        name="Ancient Text",
+        ingame_name="StarlightSkin_37",
     ),
     ItemData(
-        id = 904,
-        name = "Starlight Skin: Aspirational View",
+        id=next(STARLIGHTS_ID),
+        name="Aspirational View",
+        ingame_name="StarlightSkin_06",
     ),
     ItemData(
-        id = 905,
-        name = "Starlight Skin: Bathed Towers",
+        id=next(STARLIGHTS_ID),
+        name="Bathed Towers",
+        ingame_name="StarlightSkin_15",
     ),
     ItemData(
-        id = 906,
-        name = "Starlight Skin: Bear the Shiba",
+        id=next(STARLIGHTS_ID),
+        name="Bear the Shiba",
+        ingame_name="StarlightSkin_40",
     ),
     ItemData(
-        id = 907,
-        name = "Starlight Skin: Beautiful Blossom",
+        id=next(STARLIGHTS_ID),
+        name="Beautiful Blossom",
+        ingame_name="StarlightSkin_14",
     ),
     ItemData(
-        id = 908,
-        name = "Starlight Skin: Blazing Sunset",
+        id=next(STARLIGHTS_ID),
+        name="Blazing Sunset",
+        ingame_name="StarlightSkin_13",
     ),
     ItemData(
-        id = 909,
-        name = "Starlight Skin: Blissful Sky",
+        id=next(STARLIGHTS_ID),
+        name="Blissful Sky",
+        ingame_name="StarlightSkin_09",
     ),
     ItemData(
-        id = 910,
-        name = "Starlight Skin: Bridge to Nowhere",
+        id=next(STARLIGHTS_ID),
+        name="Bridge to Nowhere",
+        ingame_name="StarlightSkin_18",
     ),
     ItemData(
-        id = 911,
-        name = "Starlight Skin: CD Soundtrack Cover",
+        id=next(STARLIGHTS_ID),
+        name="CD Soundtrack Cover",
+        ingame_name="Update_StarlightSkin_CDCover",
     ),
     ItemData(
-        id = 912,
-        name = "Starlight Skin: Creeping Flora",
+        id=next(STARLIGHTS_ID),
+        name="Creeping Flora",
+        ingame_name="StarlightSkin_03",
     ),
     ItemData(
-        id = 913,
-        name = "Starlight Skin: Dead Nebula",
+        id=next(STARLIGHTS_ID),
+        name="Dead Nebula",
+        ingame_name="StarlightSkin_39",
     ),
     ItemData(
-        id = 914,
-        name = "Starlight Skin: Dimensional Breakdown",
+        id=next(STARLIGHTS_ID),
+        name="Dimensional Breakdown",
+        ingame_name="Update_StarlightSkin_007",
     ),
     ItemData(
-        id = 915,
-        name = "Starlight Skin: End of Day",
+        id=next(STARLIGHTS_ID),
+        name="End of Day",
+        ingame_name="Update_StarlightSkin_001",
     ),
     ItemData(
-        id = 916,
-        name = "Starlight Skin: Escape to the City",
+        id=next(STARLIGHTS_ID),
+        name="Escape to the City",
+        ingame_name="StarlightSkin_36",
     ),
     ItemData(
-        id = 917,
-        name = "Starlight Skin: Final Moments",
+        id=next(STARLIGHTS_ID),
+        name="Final Moments",
+        ingame_name="StarlightSkin_22",
     ),
     ItemData(
-        id = 918,
-        name = "Starlight Skin: Fleeing Moon",
+        id=next(STARLIGHTS_ID),
+        name="Fleeing Moon",
+        ingame_name="StarlightSkin_45",
     ),
     ItemData(
-        id = 919,
-        name = "Starlight Skin: Forbidden City",
+        id=next(STARLIGHTS_ID),
+        name="Forbidden City",
+        ingame_name="StarlightSkin_12",
     ),
     ItemData(
-        id = 920,
-        name = "Starlight Skin: Fortified Desert",
+        id=next(STARLIGHTS_ID),
+        name="Forfeited Desert",
+        ingame_name="Update_StarlightSkin_004",
     ),
     ItemData(
-        id = 921,
-        name = "Starlight Skin: Glimpse of Serenity",
+        id=next(STARLIGHTS_ID),
+        name="Glimpse of Serenity",
+        ingame_name="StarlightSkin_41",
     ),
     ItemData(
-        id = 922,
-        name = "Starlight Skin: Grim Lotus",
+        id=next(STARLIGHTS_ID),
+        name="Grim Lotus",
+        ingame_name="StarlightSkin_16",
     ),
     ItemData(
-        id = 923,
-        name = "Starlight Skin: Hallowed Bamboo",
+        id=next(STARLIGHTS_ID),
+        name="Hallowed Bamboo",
+        ingame_name="StarlightSkin_17",
     ),
     ItemData(
-        id = 924,
-        name = "Starlight Skin: Holy Refinery",
+        id=next(STARLIGHTS_ID),
+        name="Holy Refinery",
+        ingame_name="Update_StarlightSkin_002",
     ),
     ItemData(
-        id = 925,
-        name = "Starlight Skin: Idol Starlight",
+        id=next(STARLIGHTS_ID),
+        name="Idol Starlight",
+        ingame_name="StarlightSkin_04",
     ),
     ItemData(
-        id = 926,
-        name = "Starlight Skin: Idyllic Beach",
+        id=next(STARLIGHTS_ID),
+        name="Idyllic Beach",
+        ingame_name="StarlightSkin_19",
     ),
     ItemData(
-        id = 927,
-        name = "Starlight Skin: Impassable Space",
+        id=next(STARLIGHTS_ID),
+        name="Impassable Space",
+        ingame_name="StarlightSkin_42",
     ),
     ItemData(
-        id = 928,
-        name = "Starlight Skin: Incomprehensible Starlight",
+        id=next(STARLIGHTS_ID),
+        name="Incomprehensible Starlight",
+        ingame_name="StarlightSkin_35",
     ),
     ItemData(
-        id = 929,
-        name = "Starlight Skin: Inscribed in the Surface",
+        id=next(STARLIGHTS_ID),
+        name="Inscribed in the Surface",
+        ingame_name="StarlightSkin_Default",
     ),
     ItemData(
-        id = 930,
-        name = "Starlight Skin: Inverted Pyramid",
+        id=next(STARLIGHTS_ID),
+        name="Inverted Pyramid",
+        ingame_name="StarlightSkin_38",
     ),
     ItemData(
-        id = 931,
-        name = "Starlight Skin: Investigation Freak",
+        id=next(STARLIGHTS_ID),
+        name="Investigation Freak",
+        ingame_name="StarlightSkin_cbedford_lovedies",
     ),
     ItemData(
-        id = 932,
-        name = "Starlight Skin: Loquacious Jellyfish",
+        id=next(STARLIGHTS_ID),
+        name="Loquacious Jellyfish",
+        ingame_name="StarlightSkin_21",
     ),
     ItemData(
-        id = 933,
-        name = "Starlight Skin: Mysterious Carp",
+        id=next(STARLIGHTS_ID),
+        name="Mysterious Carp",
+        ingame_name="StarlightSkin_11",
     ),
     ItemData(
-        id = 934,
-        name = "Starlight Skin: Pop Art",
+        id=next(STARLIGHTS_ID),
+        name="Pop Art",
+        ingame_name="StarlightSkin_46",
     ),
     ItemData(
-        id = 935,
-        name = "Starlight Skin: Possible Crucible",
+        id=next(STARLIGHTS_ID),
+        name="Possible Crucible",
+        ingame_name="StarlightSkin_43",
     ),
     ItemData(
-        id = 936,
-        name = "Starlight Skin: Silent Watchers",
+        id=next(STARLIGHTS_ID),
+        name="Silent Watchers",
+        ingame_name="Update_StarlightSkin_005",
     ),
     ItemData(
-        id = 937,
-        name = "Starlight Skin: Symbol of a Bar Master",
+        id=next(STARLIGHTS_ID),
+        name="Symbol of a Bar Master",
+        ingame_name="StarlightSkin_32",
     ),
     ItemData(
-        id = 938,
-        name = "Starlight Skin: Symbol of a Kiss",
+        id=next(STARLIGHTS_ID),
+        name="Symbol of a Kiss",
+        ingame_name="StarlightSkin_31",
     ),
     ItemData(
-        id = 939,
-        name = "Starlight Skin: Symbol of the Secretary",
+        id=next(STARLIGHTS_ID),
+        name="Symbol of the Secretary",
+        ingame_name="StarlightSkin_34",
     ),
     ItemData(
-        id = 940,
-        name = "Starlight Skin: Symbols of a Warrior",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of a Warrior",
+        ingame_name="StarlightSkin_23",
     ),
     ItemData(
-        id = 941,
-        name = "Starlight Skin: Symbols of an Architect",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of an Architect",
+        ingame_name="StarlightSkin_24",
     ),
     ItemData(
-        id = 942,
-        name = "Starlight Skin: Symbols of Day Break",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of Day Break",
+        ingame_name="StarlightSkin_26",
     ),
     ItemData(
-        id = 943,
-        name = "Starlight Skin: Symbols of Justice",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of Justice",
+        ingame_name="StarlightSkin_29",
     ),
     ItemData(
-        id = 944,
-        name = "Starlight Skin: Symbols of Medication",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of Medication",
+        ingame_name="StarlightSkin_27",
     ),
     ItemData(
-        id = 945,
-        name = "Starlight Skin: Symbols of Secrets",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of Secrets",
+        ingame_name="StarlightSkin_25",
     ),
     ItemData(
-        id = 946,
-        name = "Starlight Skin: Symbols of the Possessed",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of the Possessed",
+        ingame_name="StarlightSkin_28",
     ),
     ItemData(
-        id = 947,
-        name = "Starlight Skin: Symbols of the Witness",
+        id=next(STARLIGHTS_ID),
+        name="Symbols of the Witness",
+        ingame_name="StarlightSkin_33",
     ),
     ItemData(
-        id = 948,
-        name = "Starlight Skin: Terrifying Shallows",
+        id=next(STARLIGHTS_ID),
+        name="Terrifying Shallows",
+        ingame_name="StarlightSkin_20",
     ),
     ItemData(
-        id = 949,
-        name = "Starlight Skin: The Day Breaks",
+        id=next(STARLIGHTS_ID),
+        name="The Day Breaks",
+        ingame_name="Update_StarlightSkin_006",
     ),
     ItemData(
-        id = 950,
-        name = "Starlight Skin: Transmission Tower",
+        id=next(STARLIGHTS_ID),
+        name="Transmission Tower",
+        ingame_name="Update_StarlightSkin_003",
     ),
     ItemData(
-        id = 951,
-        name = "Starlight Skin: Tropical Starlight",
+        id=next(STARLIGHTS_ID),
+        name="Tropical Starlight",
+        ingame_name="StarlightSkin_07",
     ),
     ItemData(
-        id = 952,
-        name = "Starlight Skin: Verdant",
+        id=next(STARLIGHTS_ID),
+        name="Verdant",
+        ingame_name="StarlightSkin_02",
     ),
     ItemData(
-        id = 953,
-        name = "Starlight Skin: Vibing",
+        id=next(STARLIGHTS_ID),
+        name="Vibing",
+        ingame_name="StarlightSkin_08",
     ),
     ItemData(
-        id = 954,
-        name = "Starlight Skin: Warmth of the Moon",
+        id=next(STARLIGHTS_ID),
+        name="Warmth of the Moon",
+        ingame_name="StarlightSkin_05",
     ),
     ItemData(
-        id = 955,
-        name = "Starlight Skin: Wonderful Skyline",
+        id=next(STARLIGHTS_ID),
+        name="Wonderful Skyline",
+        ingame_name="StarlightSkin_10",
     ),
 ]
 
-STARLIGHTS_ID_TO_NAME = {
-    item.id: item.name
-    for item in STARLIGHTS_ITEMS
-}
-
-STARLIGHTS_NAME_TO_ID = {
-    item.name: item.id
-    for item in STARLIGHTS_ITEMS
-}
+STARLIGHTS_ID_TO_NAME = {item.id: item.name for item in STARLIGHTS_ITEMS}
+STARLIGHTS_NAME_TO_ID = {item.name: item.id for item in STARLIGHTS_ITEMS}
