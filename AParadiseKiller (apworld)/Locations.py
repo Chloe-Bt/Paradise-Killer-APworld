@@ -97,11 +97,19 @@ def get_all_locations():
         + SyndicateHQ.SHQ_LOCATIONS
     )
 
-    if True:
-        print('["location_id_to_ingame_name"] = {')
+    if False:
+        print("return {")
+        print('    ["location_id_to_ingame_name"] = {')
         for loc in ALL_LOCATIONS:
             if loc.loc_type == "item":
-                print(f'    [{loc.id}] = "{loc.ingame_name}"')
-        print('},')
+                print(f'        [{loc.id}] = "{loc.ingame_name}",')
+        print('    },')
+
+        print('    ["ingame_name_to_location_id"] = {')
+        for loc in ALL_LOCATIONS:
+            if loc.loc_type == "item":
+                print(f'        ["{loc.ingame_name}"] = {loc.id},')
+        print('    },')
+        print('}')
 
     return ALL_LOCATIONS
